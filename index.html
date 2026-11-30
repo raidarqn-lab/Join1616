@@ -18,6 +18,52 @@
   <link rel="stylesheet" href="home-simple.css?v=1" />
   <script src="why1616-translations.js?v=4"></script>
   <link rel="stylesheet" href="transfer-evidence.css">
+
+<style id="hero-power-guide-styles">
+body.stats-guide-open #question-fab {visibility:hidden;}
+.hero-power-help {font-size:1rem;line-height:1.6;border-left:0;border-inline-start:3px solid #c9a454;padding:18px;}
+.hero-power-help ol {padding-inline-start:1.4rem;padding-inline-end:0;}
+.hero-power-help li+li {margin-top:.65rem;}
+.hero-guide-demo {margin:0;display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:14px;color:#292e3b;font-size:1rem;line-height:1.4;}
+.hero-guide-demo figcaption {grid-column:1/-1;color:#f7e6cc;font-size:.9rem;margin:0 0 4px;}
+.hero-guide-screen {min-width:0;border:1px solid #8893a5;border-radius:14px;overflow:hidden;background:#f4f1ed;box-shadow:0 8px 20px #0003;}
+.hero-guide-screen-title {padding:14px;background:#606b82;color:#fff;font-size:1rem;line-height:1.4;}
+.hero-guide-avatar {display:flex;align-items:flex-start;gap:12px;padding:16px;}
+.hero-guide-avatar svg {flex:0 0 48px;background:#dee4ef;border:1px solid #a4aec1;border-radius:12px;padding:5px;color:#465874;}
+.hero-guide-avatar p {margin:0;font-size:1rem;line-height:1.5;color:#292e3b;}
+.hero-guide-profile-power {display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin:0 10px 14px;padding:12px;border:2px solid #9a6b1d;background:#fff0cb;border-radius:10px;}
+.hero-guide-profile-power>div {flex:1 1 120px;min-width:0;}
+.hero-guide-profile-power strong {display:block;font-size:1rem;}
+.hero-guide-profile-power bdi {display:block;font-size:1.1rem;font-weight:750;margin-top:4px;}
+.hero-guide-tap {display:block;width:100%;font-size:.9rem;color:#684506;font-weight:650;}
+.hero-guide-marker {display:inline-grid;place-items:center;flex:0 0 28px;width:28px;height:28px;background:#303e56;color:#fff;border-radius:50%;font-size:1rem;font-weight:800;direction:ltr;}
+.hero-guide-profile-stat {display:flex;flex-wrap:wrap;align-items:center;gap:9px;padding:12px;border-top:1px solid #d3d5dc;}
+.hero-guide-profile-stat>span:not(.hero-guide-marker) {flex:1 1 100px;}
+.hero-guide-profile-stat bdi {font-weight:750;}
+.hero-guide-highlight {display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:12px 10px 0;padding:12px;border:3px solid #176c52;background:#e4f6eb;border-radius:10px;color:#154c3c;}
+.hero-guide-highlight strong {flex:1 1 100px;font-size:1rem;}
+.hero-guide-total-value {display:block;flex:1 0 100%;font-size:clamp(1.45rem,2.2vw,1.9rem);font-weight:850;letter-spacing:-.025em;text-align:start;}
+.hero-guide-copy-tag {display:inline-block;padding:5px 9px;border-radius:5px;background:#176c52;color:#fff;font-size:.9rem;font-weight:750;}
+.hero-guide-components {padding:6px 14px;margin:0;}
+.hero-guide-components>div {display:flex;gap:10px;justify-content:space-between;padding:7px 0;border-bottom:1px solid #d9d7d5;font-size:.9rem;line-height:1.4;}
+.hero-guide-components dt {min-width:0;overflow-wrap:anywhere;}
+.hero-guide-components dd {margin:0;flex:0 0 auto;font-variant-numeric:tabular-nums;}
+.hero-guide-breakdown-note {margin:0;padding:10px 14px 16px;font-size:.9rem;line-height:1.5;color:#515565;}
+.hero-guide-tip {margin:16px 0;padding:16px;border:1px solid #d6ae6c55;border-inline-start:3px solid #e2ba75;border-radius:8px;background:#171c28;color:#f4eee5;font-size:1rem;line-height:1.6;}
+.hero-guide-tip strong {color:#f8d79b;font-size:1rem;}
+.hero-guide-tip p {margin:7px 0 0;color:inherit;font-size:1rem;line-height:1.6;}
+.hero-guide-copy-example {display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin-top:16px;padding:14px;background:#e4f6eb;color:#154c3c;border:2px solid #176c52;border-radius:10px;}
+.hero-guide-copy-example bdi {font-size:1.25rem;font-weight:800;}
+.hero-guide-example-caption {font-size:.9rem;line-height:1.5;margin:8px 0;}
+.hero-guide-demo bdi,.hero-guide-copy-example bdi {direction:ltr;unicode-bidi:isolate;}
+#stats-guide-modal .stats-guide-accordion-body p {font-size:1rem;line-height:1.6;}
+@media(max-width:600px) {
+ .hero-guide-demo {grid-template-columns:minmax(0,1fr);}
+ .hero-guide-total-value {font-size:1.8rem;}
+ .hero-guide-components>div {font-size:1rem;}
+ .hero-power-help {padding:14px;}
+}
+</style>
 </head>
 <body>
 
@@ -308,20 +354,18 @@
                 <label for="hero-power"><span data-i18n="heroPower">What is your total HERO power?</span> <em>*</em></label>
                 <div style="display:flex; gap:8px; align-items:center;">
                   <button class="mini-info-button" type="button" data-open-stats-guide aria-label="Open visual guide">i</button>
-                  <button class="help-toggle" type="button" data-help-toggle="hero-help" data-i18n="howToFind">How to find this</button>
+                  <button class="help-toggle" type="button" data-help-toggle="hero-help" aria-controls="hero-help" aria-expanded="false" data-i18n="howToFind">How to find this</button>
                 </div>
               </div>
-              <input id="hero-power" name="heroPower" type="text" inputmode="numeric" data-numeric="full" data-required="true" placeholder="113,246,715" />
-              <p class="field-help" data-i18n="heroPowerHelp">Enter HERO Power only, not Total Power.</p>
+              <input id="hero-power" name="heroPower" type="text" inputmode="numeric" data-numeric="full" data-required="true" placeholder="113,246,715" aria-describedby="hero-power-hint" />
+              <p class="field-help" id="hero-power-hint" data-i18n="heroPowerHelp">Enter the full number beside Hero Power in Power Details.</p>
             <p class="field-location" data-i18n="powerDetailsPath">Profile → Total Power → Power Details</p>
               <p class="field-error" data-error-for="hero-power"></p>
-              <div class="inline-help" id="hero-help" hidden>
-                <ol>
-                  <li data-i18n="heroHelp1">Open your profile.</li>
-                  <li data-i18n="heroHelp2">Tap your Total Power badge.</li>
-                  <li data-i18n="heroHelp3">Open Power Details and find Hero Power.</li>
-                  <li data-i18n="heroHelp4">Report the full Hero Power number only.</li>
-                </ol>
+              <div class="inline-help hero-power-help" id="hero-help" hidden>
+                <ol><li data-i18n="heroHelp1">Tap your profile picture in the top-left corner of the game.</li><li data-i18n="heroHelp2">Tap the power number beside the shield with crossed swords, or its Power Details / Info button.</li><li data-i18n="heroHelp3">Find the Hero Power header. The number beside that header is the total to enter.</li><li data-i18n="heroHelp4">Copy the full number, without M or K. Do not add the category values underneath.</li></ol>
+                <div class="hero-guide-copy-example"><svg viewBox="0 0 36 36" width="28" height="28" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.5"><path d="m5 9 7 6 6-10 6 10 7-6-4 20H9Z"/></svg><strong data-i18n="heroGuideRow">Hero Power</strong><bdi>110,203,377</bdi><span data-i18n="heroGuideUse" class="hero-guide-copy-tag">Enter this total</span></div>
+                <p data-i18n="heroGuideExample" class="hero-guide-example-caption">Illustration only. Use your own in-game numbers.</p>
+                <div class="hero-guide-tip"><strong data-i18n="heroGuideTipTitle">Hero Power and overall power</strong><p data-i18n="heroGuideTip">The large power number on your main screen and profile includes your troops and can change as your troop count changes. Hero Power measures your heroes without troop count. Use the Hero Power header total for this application.</p></div>
               </div>
             </div>
           </div>
@@ -860,17 +904,39 @@
       <div class="stats-guide-header">
         <p class="stats-guide-eyebrow" data-i18n="statsGuideEyebrow">Sample visual guide</p>
         <h2 id="stats-guide-title" data-i18n="statsGuideTitle">Where to find your stats</h2>
-        <p data-i18n="statsGuideIntro">Use the numbered sample profile and the instructions beside it.</p>
+        <p data-i18n="statsGuideIntro">Start with your profile picture in the top-left of the game. Follow the numbered diagram below.</p>
       </div>
 
       <div class="stats-guide-layout">
         <div class="stats-guide-figure-wrap">
-          <div class="stats-guide-image-frame">
-            <img class="stats-guide-image" src="stats-visual-guide-sample.png" alt="" />
-          </div>
+          <figure class="hero-guide-demo">
+            <figcaption data-i18n="heroGuideExample">Illustration only. Use your own in-game numbers.</figcaption>
+            <section class="hero-guide-screen">
+              <div class="hero-guide-screen-title"><strong data-i18n="heroGuideProfile">Your profile</strong></div>
+              <div class="hero-guide-avatar"><svg viewBox="0 0 48 48" width="48" height="48" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.5"><circle cx="24" cy="16" r="8"/><path d="M8 42c0-18 32-18 32 0"/></svg><p data-i18n="heroHelp1">Tap your profile picture in the top-left corner of the game.</p></div>
+              <div class="hero-guide-profile-power">
+                <span class="hero-guide-marker">1</span><svg viewBox="0 0 48 48" width="36" height="36" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M14 8h20v16c0 8-10 15-10 15S14 32 14 24Z"/><path d="m5 5 38 38M43 5 5 43M3 34l11 11m20 0 11-11"/></svg>
+                <div><strong data-i18n="heroGuideTotal">Individual / Total Power</strong><bdi>300,000,000</bdi></div>
+                <span data-i18n="heroGuideTap" class="hero-guide-tap">Tap to open Power Details</span>
+              </div>
+              <div class="hero-guide-profile-stat"><span class="hero-guide-marker">2</span><span data-i18n="statsGuideItem2Title">Profession Level</span><bdi>93</bdi></div>
+              <div class="hero-guide-profile-stat"><span class="hero-guide-marker">3</span><span data-i18n="statsGuideItem3Title">Kill Count</span><bdi>26,000,000</bdi></div>
+            </section>
+            <section class="hero-guide-screen">
+              <div class="hero-guide-screen-title"><strong data-i18n="heroGuidePower">Power Details</strong></div>
+              <div class="hero-guide-highlight">
+                <span class="hero-guide-marker">4</span><svg viewBox="0 0 36 36" width="28" height="28" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.5"><path d="m5 9 7 6 6-10 6 10 7-6-4 20H9Z"/></svg><strong data-i18n="heroGuideRow">Hero Power</strong>
+                <bdi class="hero-guide-total-value">110,203,377</bdi>
+                <span data-i18n="heroGuideUse" class="hero-guide-copy-tag">Enter this total</span>
+              </div>
+              <dl class="hero-guide-components"><div><dt data-i18n="heroGuideLevel">Hero Level</dt><dd><bdi>63,007,088</bdi></dd></div><div><dt data-i18n="heroGuideDecorations">Decorations & Building Stats</dt><dd><bdi>20,867,071</bdi></dd></div><div><dt data-i18n="heroGuideGear">Gear</dt><dd><bdi>7,900,523</bdi></dd></div><div><dt data-i18n="heroGuideSkill">Hero Skill</dt><dd><bdi>5,991,030</bdi></dd></div><div><dt data-i18n="heroGuideTier">Hero Tier</dt><dd><bdi>5,844,769</bdi></dd></div><div><dt data-i18n="heroGuideWeapon">Exclusive Weapon</dt><dd><bdi>4,660,821</bdi></dd></div><div><dt data-i18n="heroGuideHonor">Hall of Honor</dt><dd><bdi>1,932,075</bdi></dd></div></dl>
+              <p data-i18n="heroGuideBreakdown" class="hero-guide-breakdown-note">These rows explain the total above. Do not add them again.</p>
+            </section>
+          </figure>
+          <div class="hero-guide-tip"><strong data-i18n="heroGuideTipTitle">Hero Power and overall power</strong><p data-i18n="heroGuideTip">The large power number on your main screen and profile includes your troops and can change as your troop count changes. Hero Power measures your heroes without troop count. Use the Hero Power header total for this application.</p></div>
         </div>
 
-        <aside class="stats-guide-instructions" aria-label="Guide instructions">
+        <aside class="stats-guide-instructions" aria-label="Guide instructions" data-i18n-aria-label="statsGuideInstructionsTitle">
           <h3 data-i18n="statsGuideInstructionsTitle">What each number means</h3>
 
           <details class="stats-guide-accordion instruction-one" open>
@@ -880,7 +946,7 @@
               <span class="stats-guide-chevron" aria-hidden="true"></span>
             </summary>
             <div class="stats-guide-accordion-body">
-              <p data-i18n="statsGuideOverlayLine1">Tap the area labeled (1) to access your Power Details screen. Your Total Power includes troops in your base, so do not enter this number as Hero Power.</p>
+              <p data-i18n="statsGuideOverlayLine1">Tap your profile picture, then the power number beside the shield with crossed swords, or its Power Details / Info button. This opens the breakdown; the overall power number is not the Hero Power value to enter.</p>
             </div>
           </details>
 
@@ -909,11 +975,11 @@
           <details class="stats-guide-accordion instruction-four">
             <summary>
               <span class="stats-guide-instruction-num">4</span>
-              <strong data-i18n="statsGuideItem4Title">Power Details</strong>
+              <strong data-i18n="statsGuideItem4Title">Hero Power total</strong>
               <span class="stats-guide-chevron" aria-hidden="true"></span>
             </summary>
             <div class="stats-guide-accordion-body">
-              <p data-i18n="statsGuideOverlayLine4">After tapping (1), the screen labeled (4) opens. Enter the full Hero Power number shown there.</p>
+              <p data-i18n="statsGuideOverlayLine4">Copy the total beside the Hero Power header, highlighted at (4). In this example it is 110,203,377. The rows below are its breakdown, not additional amounts to add.</p>
             </div>
           </details>
         </aside>
@@ -1040,11 +1106,28 @@ const I18N = {
     "fullNumberHelp": "Enter the full number. Do not use M, K, or abbreviations. Maximum 9 digits.",
     "heroPower": "What is your total HERO power?",
     "howToFind": "How to find this",
-    "heroPowerHelp": "Enter HERO Power only, not Total Power.",
-    "heroHelp1": "Open your profile.",
-    "heroHelp2": "Tap your Total Power badge.",
-    "heroHelp3": "Open Power Details and find Hero Power.",
-    "heroHelp4": "Report the full Hero Power number only.",
+    "heroPowerHelp": "Enter the full number beside Hero Power in Power Details.",
+    "heroHelp1": "Tap your profile picture in the top-left corner of the game.",
+    "heroHelp2": "Tap the power number beside the shield with crossed swords, or its Power Details / Info button.",
+    "heroHelp3": "Find the Hero Power header. The number beside that header is the total to enter.",
+    "heroHelp4": "Copy the full number, without M or K. Do not add the category values underneath.",
+    "heroGuideProfile": "Your profile",
+    "heroGuidePower": "Power Details",
+    "heroGuideRow": "Hero Power",
+    "heroGuideTotal": "Individual / Total Power",
+    "heroGuideTap": "Tap to open Power Details",
+    "heroGuideUse": "Enter this total",
+    "heroGuideExample": "Illustration only. Use your own in-game numbers.",
+    "heroGuideBreakdown": "These rows explain the total above. Do not add them again.",
+    "heroGuideTipTitle": "Hero Power and overall power",
+    "heroGuideTip": "The large power number on your main screen and profile includes your troops and can change as your troop count changes. Hero Power measures your heroes without troop count. Use the Hero Power header total for this application.",
+    "heroGuideLevel": "Hero Level",
+    "heroGuideDecorations": "Decorations & Building Stats",
+    "heroGuideGear": "Gear",
+    "heroGuideSkill": "Hero Skill",
+    "heroGuideTier": "Hero Tier",
+    "heroGuideWeapon": "Exclusive Weapon",
+    "heroGuideHonor": "Hall of Honor",
     "seatColour": "Anticipated seat colour",
     "gold": "Gold",
     "purple": "Purple",
@@ -1313,17 +1396,17 @@ const I18N = {
     "statsGuideItem2Text": "The crossed-weapons number on the top-right shows your current Kill Count.",
     "statsGuideItem3Title": "Kill Count",
     "statsGuideItem3Text": "The helmet icon shows your current Profession Level.",
-    "statsGuideItem4Title": "Power Details",
+    "statsGuideItem4Title": "Hero Power total",
     "statsGuideItem4Text": "On the next screen, copy the values for Hero, Building, Technology, Drone, and Decoration Power.",
     "statsGuideItem5Title": "Power breakdown",
     "statsGuideItem5Text": "On the Power Details screen, copy the values for Hero, Building, Technology, Drone, and Decoration Power.",
     "statsGuideFootnote": "The guide image stays the same, but the notes below it change with your selected language.",
     "closeGuide": "Close",
-    "statsGuideIntro": "Use the numbered sample profile and the instructions beside it.",
-    "statsGuideOverlayLine1": "Tap the area labeled (1) to access your Power Details screen. Your Total Power includes troops in your base, so do not enter this number as Hero Power.",
+    "statsGuideIntro": "Start with your profile picture in the top-left of the game. Follow the numbered diagram below.",
+    "statsGuideOverlayLine1": "Tap your profile picture, then the power number beside the shield with crossed swords, or its Power Details / Info button. This opens the breakdown; the overall power number is not the Hero Power value to enter.",
     "statsGuideOverlayLine2": "The area labeled (2) shows your Profession Level. Enter the level shown beside the helmet icon. The maximum profession level is 100.",
     "statsGuideOverlayLine3": "The area labeled (3) shows your Kill Count. Enter the full number shown beside the crossed-weapons icon. Do not use M, K, or other abbreviations.",
-    "statsGuideOverlayLine4": "After tapping (1), the screen labeled (4) opens. Enter the full Hero Power number shown there."
+    "statsGuideOverlayLine4": "Copy the total beside the Hero Power header, highlighted at (4). In this example it is 110,203,377. The rows below are its breakdown, not additional amounts to add."
   },
   "es": {
     "serverTransferApplication": "SOLICITUD DE TRANSFERENCIA",
@@ -1419,11 +1502,28 @@ const I18N = {
     "fullNumberHelp": "Introduce el número completo. No uses M, K ni abreviaturas.",
     "heroPower": "¿Cuál es tu poder total de HÉROES?",
     "howToFind": "Cómo encontrarlo",
-    "heroPowerHelp": "Introduce solo el Poder de Héroes, no el Poder Total.",
-    "heroHelp1": "Abre tu perfil.",
-    "heroHelp2": "Toca la insignia de Poder Total.",
-    "heroHelp3": "Abre Detalles de Poder y busca Poder de Héroes.",
-    "heroHelp4": "Introduce solo el número completo de Poder de Héroes.",
+    "heroPowerHelp": "Introduce el número completo junto a Poder de Héroes en Detalles de Poder.",
+    "heroHelp1": "Toca tu foto de perfil en la esquina superior izquierda del juego.",
+    "heroHelp2": "Toca el número de poder junto al escudo con espadas cruzadas, o su botón de Detalles de Poder / Información.",
+    "heroHelp3": "Busca el encabezado Poder de Héroes. El número junto a ese encabezado es el total que debes introducir.",
+    "heroHelp4": "Copia el número completo, sin M ni K. No sumes los valores de las categorías que aparecen debajo.",
+    "heroGuideProfile": "Tu perfil",
+    "heroGuidePower": "Detalles de Poder",
+    "heroGuideRow": "Poder de Héroes",
+    "heroGuideTotal": "Poder individual / total",
+    "heroGuideTap": "Toca para abrir Detalles de Poder",
+    "heroGuideUse": "Introduce este total",
+    "heroGuideExample": "Solo es una ilustración. Usa tus propios números del juego.",
+    "heroGuideBreakdown": "Estas filas explican el total de arriba. No las sumes otra vez.",
+    "heroGuideTipTitle": "Poder de Héroes y poder total",
+    "heroGuideTip": "El número grande de poder en la pantalla principal y en tu perfil incluye tus tropas y puede cambiar cuando cambia su cantidad. El Poder de Héroes mide a tus héroes sin contar las tropas. Para esta solicitud, usa el total del encabezado Poder de Héroes.",
+    "heroGuideLevel": "Nivel de héroe",
+    "heroGuideDecorations": "Estadísticas de decoraciones y edificios",
+    "heroGuideGear": "Equipo",
+    "heroGuideSkill": "Habilidad de héroe",
+    "heroGuideTier": "Rango de héroe",
+    "heroGuideWeapon": "Arma exclusiva",
+    "heroGuideHonor": "Salón de Honor",
     "seatColour": "Color de asiento previsto",
     "gold": "Dorado",
     "purple": "Morado",
@@ -1660,17 +1760,17 @@ const I18N = {
     "statsGuideItem2Text": "El número con las armas cruzadas en la parte superior derecha muestra tu conteo actual de bajas.",
     "statsGuideItem3Title": "Bajas",
     "statsGuideItem3Text": "El icono del casco muestra tu nivel actual de profesión.",
-    "statsGuideItem4Title": "Detalles de poder",
+    "statsGuideItem4Title": "Total de Poder de Héroes",
     "statsGuideItem4Text": "En la siguiente pantalla, copia los valores de Poder de Héroes, Construcción, Tecnología, Dron y Decoración.",
     "statsGuideItem5Title": "Desglose de poder",
     "statsGuideItem5Text": "En la pantalla Detalles de Poder, copia los valores de Poder de Héroes, Construcción, Tecnología, Dron y Decoración.",
     "statsGuideFootnote": "La imagen guía permanece igual, pero las notas cambian según el idioma seleccionado.",
     "closeGuide": "Cerrar",
-    "statsGuideIntro": "Usa el perfil de ejemplo numerado y las instrucciones que aparecen a su lado.",
-    "statsGuideOverlayLine1": "Toca el área marcada con (1) para acceder a la pantalla Detalles de Poder. Tu Poder Total incluye tropas en tu base, así que no introduzcas este número como Poder de Héroes.",
+    "statsGuideIntro": "Empieza por tu foto de perfil en la esquina superior izquierda del juego. Sigue el diagrama numerado de abajo.",
+    "statsGuideOverlayLine1": "Toca tu foto de perfil y luego el número de poder junto al escudo con espadas cruzadas, o su botón de Detalles de Poder / Información. Así se abre el desglose; el poder total no es el valor de Poder de Héroes que debes introducir.",
     "statsGuideOverlayLine2": "El área marcada con (2) muestra tu Nivel de Profesión. Introduce el nivel que aparece junto al icono del casco. El nivel máximo de profesión es 100.",
     "statsGuideOverlayLine3": "El área marcada con (3) muestra tu número de bajas. Introduce el número completo que aparece junto al icono de armas cruzadas. No uses M, K ni otras abreviaturas.",
-    "statsGuideOverlayLine4": "Después de tocar (1), se abre la pantalla marcada con (4). Introduce el número completo de Poder de Héroes que aparece allí.",
+    "statsGuideOverlayLine4": "Copia el total junto al encabezado Poder de Héroes, resaltado en (4). En este ejemplo es 110,203,377. Las filas de abajo son su desglose, no cantidades adicionales que debas sumar.",
     "memberSeatColour": "Color de asiento previsto",
     "selectSeatColour": "Selecciona el color de asiento",
     "allianceTagMaxError": "La etiqueta de alianza debe tener como máximo 4 caracteres.",
@@ -1798,11 +1898,28 @@ const I18N = {
     "fullNumberHelp": "Digite o número completo. Não use M, K ou abreviações.",
     "heroPower": "Qual é o seu poder total de HERÓIS?",
     "howToFind": "Como encontrar",
-    "heroPowerHelp": "Digite apenas o Poder de Heróis, não o Poder Total.",
-    "heroHelp1": "Abra seu perfil.",
-    "heroHelp2": "Toque no selo de Poder Total.",
-    "heroHelp3": "Abra Detalhes de Poder e encontre Poder de Heróis.",
-    "heroHelp4": "Informe somente o número completo do Poder de Heróis.",
+    "heroPowerHelp": "Informe o número completo ao lado de Poder de Heróis em Detalhes de Poder.",
+    "heroHelp1": "Toque na sua foto de perfil no canto superior esquerdo do jogo.",
+    "heroHelp2": "Toque no número de poder ao lado do escudo com espadas cruzadas, ou no botão Detalhes de Poder / Informações.",
+    "heroHelp3": "Encontre o cabeçalho Poder de Heróis. O número ao lado dele é o total que você deve informar.",
+    "heroHelp4": "Copie o número completo, sem M ou K. Não some os valores das categorias abaixo.",
+    "heroGuideProfile": "Seu perfil",
+    "heroGuidePower": "Detalhes de Poder",
+    "heroGuideRow": "Poder de Heróis",
+    "heroGuideTotal": "Poder individual / total",
+    "heroGuideTap": "Toque para abrir Detalhes de Poder",
+    "heroGuideUse": "Informe este total",
+    "heroGuideExample": "Apenas uma ilustração. Use seus próprios números do jogo.",
+    "heroGuideBreakdown": "Estas linhas explicam o total acima. Não as some novamente.",
+    "heroGuideTipTitle": "Poder de Heróis e poder total",
+    "heroGuideTip": "O número grande de poder na tela principal e no perfil inclui suas tropas e pode mudar conforme a quantidade delas muda. O Poder de Heróis mede seus heróis sem contar as tropas. Nesta inscrição, use o total do cabeçalho Poder de Heróis.",
+    "heroGuideLevel": "Nível de herói",
+    "heroGuideDecorations": "Atributos de decorações e construções",
+    "heroGuideGear": "Equipamento",
+    "heroGuideSkill": "Habilidade de herói",
+    "heroGuideTier": "Grau de herói",
+    "heroGuideWeapon": "Arma exclusiva",
+    "heroGuideHonor": "Salão de Honra",
     "seatColour": "Cor de assento prevista",
     "gold": "Dourado",
     "purple": "Roxo",
@@ -2039,17 +2156,17 @@ const I18N = {
     "statsGuideItem2Text": "O número com armas cruzadas no canto superior direito mostra sua contagem atual de abates.",
     "statsGuideItem3Title": "Abates",
     "statsGuideItem3Text": "O ícone de capacete mostra seu nível atual de profissão.",
-    "statsGuideItem4Title": "Detalhes de poder",
+    "statsGuideItem4Title": "Total de Poder de Heróis",
     "statsGuideItem4Text": "Na tela seguinte, copie os valores de Poder de Heróis, Construções, Tecnologia, Drone e Decoração.",
     "statsGuideItem5Title": "Detalhamento de poder",
     "statsGuideItem5Text": "Na tela Detalhes de Poder, copie os valores de Poder de Heróis, Construções, Tecnologia, Drone e Decoração.",
     "statsGuideFootnote": "A imagem permanece a mesma, mas as notas mudam conforme o idioma selecionado.",
     "closeGuide": "Fechar",
-    "statsGuideIntro": "Use o perfil de exemplo numerado e as instruções ao lado dele.",
-    "statsGuideOverlayLine1": "Toque na área marcada com (1) para acessar a tela Detalhes de Poder. Seu Poder Total inclui tropas na base, então não informe esse número como Poder de Heróis.",
+    "statsGuideIntro": "Comece pela sua foto de perfil no canto superior esquerdo do jogo. Siga o diagrama numerado abaixo.",
+    "statsGuideOverlayLine1": "Toque na sua foto de perfil e depois no número de poder ao lado do escudo com espadas cruzadas, ou no botão Detalhes de Poder / Informações. Isso abre o detalhamento; o poder total não é o valor de Poder de Heróis que você deve informar.",
     "statsGuideOverlayLine2": "A área marcada com (2) mostra seu Nível de Profissão. Informe o nível exibido ao lado do ícone de capacete. O nível máximo de profissão é 100.",
     "statsGuideOverlayLine3": "A área marcada com (3) mostra sua contagem de abates. Informe o número completo exibido ao lado do ícone de armas cruzadas. Não use M, K ou outras abreviações.",
-    "statsGuideOverlayLine4": "Depois de tocar em (1), a tela marcada com (4) será aberta. Informe o número completo de Poder de Heróis exibido ali.",
+    "statsGuideOverlayLine4": "Copie o total ao lado do cabeçalho Poder de Heróis, destacado em (4). Neste exemplo, é 110,203,377. As linhas abaixo são o detalhamento, não valores adicionais a somar.",
     "memberSeatColour": "Cor de assento prevista",
     "selectSeatColour": "Selecione a cor do assento",
     "allianceTagMaxError": "A tag da aliança deve ter no máximo 4 caracteres.",
@@ -2177,11 +2294,28 @@ const I18N = {
     "fullNumberHelp": "Saisissez le nombre complet. N’utilisez pas M, K ni d’abréviations.",
     "heroPower": "Quelle est votre puissance totale de HÉROS ?",
     "howToFind": "Comment la trouver",
-    "heroPowerHelp": "Saisissez uniquement la puissance des HÉROS, pas la puissance totale.",
-    "heroHelp1": "Ouvrez votre profil.",
-    "heroHelp2": "Touchez votre badge de puissance totale.",
-    "heroHelp3": "Ouvrez les détails de puissance et trouvez la puissance des héros.",
-    "heroHelp4": "Indiquez uniquement le nombre complet de puissance des héros.",
+    "heroPowerHelp": "Saisissez le nombre complet à côté de Puissance des héros dans Détails de puissance.",
+    "heroHelp1": "Touchez votre photo de profil en haut à gauche du jeu.",
+    "heroHelp2": "Touchez le nombre de puissance à côté du bouclier avec les épées croisées, ou le bouton Détails de puissance / Informations.",
+    "heroHelp3": "Repérez l’en-tête Puissance des héros. Le nombre à côté est le total à saisir.",
+    "heroHelp4": "Copiez le nombre complet, sans M ni K. N’additionnez pas les valeurs des catégories en dessous.",
+    "heroGuideProfile": "Votre profil",
+    "heroGuidePower": "Détails de puissance",
+    "heroGuideRow": "Puissance des héros",
+    "heroGuideTotal": "Puissance individuelle / totale",
+    "heroGuideTap": "Touchez pour ouvrir les détails",
+    "heroGuideUse": "Saisissez ce total",
+    "heroGuideExample": "Illustration uniquement. Utilisez vos propres nombres dans le jeu.",
+    "heroGuideBreakdown": "Ces lignes détaillent le total ci-dessus. Ne les additionnez pas à nouveau.",
+    "heroGuideTipTitle": "Puissance des héros et puissance totale",
+    "heroGuideTip": "Le grand nombre de puissance sur l’écran principal et le profil inclut vos troupes et peut varier avec leur nombre. La Puissance des héros mesure vos héros sans compter les troupes. Pour cette demande, utilisez le total de l’en-tête Puissance des héros.",
+    "heroGuideLevel": "Niveau des héros",
+    "heroGuideDecorations": "Statistiques des décorations et bâtiments",
+    "heroGuideGear": "Équipement",
+    "heroGuideSkill": "Compétences des héros",
+    "heroGuideTier": "Rang des héros",
+    "heroGuideWeapon": "Arme exclusive",
+    "heroGuideHonor": "Panthéon",
     "seatColour": "Couleur de siège prévue",
     "gold": "Or",
     "purple": "Violet",
@@ -2418,17 +2552,17 @@ const I18N = {
     "statsGuideItem2Text": "Le nombre avec les armes croisées en haut à droite indique votre nombre actuel de kills.",
     "statsGuideItem3Title": "Nombre de kills",
     "statsGuideItem3Text": "L’icône de casque indique votre niveau de profession actuel.",
-    "statsGuideItem4Title": "Détails de puissance",
+    "statsGuideItem4Title": "Total de Puissance des héros",
     "statsGuideItem4Text": "Sur l’écran suivant, copiez les valeurs de Puissance des héros, Bâtiments, Technologie, Drone et Décoration.",
     "statsGuideItem5Title": "Répartition de puissance",
     "statsGuideItem5Text": "Dans l’écran Détails de puissance, copiez les valeurs de Puissance des héros, Bâtiments, Technologie, Drone et Décoration.",
     "statsGuideFootnote": "L’image reste la même, mais les notes changent selon la langue choisie.",
     "closeGuide": "Fermer",
-    "statsGuideIntro": "Utilisez le profil d’exemple numéroté et les instructions affichées à côté.",
-    "statsGuideOverlayLine1": "Touchez la zone indiquée (1) pour accéder à l’écran Détails de puissance. Votre Puissance totale inclut les troupes dans votre base, alors n’entrez pas ce nombre comme Puissance des héros.",
+    "statsGuideIntro": "Commencez par votre photo de profil en haut à gauche du jeu. Suivez le schéma numéroté ci-dessous.",
+    "statsGuideOverlayLine1": "Touchez votre photo de profil, puis le nombre de puissance à côté du bouclier avec les épées croisées, ou le bouton Détails de puissance / Informations. Le détail s’ouvre ; la puissance totale n’est pas la Puissance des héros à saisir.",
     "statsGuideOverlayLine2": "La zone indiquée (2) montre votre Niveau de profession. Entrez le niveau affiché à côté de l’icône du casque. Le niveau de profession maximal est 100.",
     "statsGuideOverlayLine3": "La zone indiquée (3) montre votre nombre de kills. Entrez le nombre complet affiché à côté de l’icône des armes croisées. N’utilisez pas M, K ou d’autres abréviations.",
-    "statsGuideOverlayLine4": "Après avoir touché (1), l’écran indiqué (4) s’ouvre. Entrez le nombre complet de Puissance des héros qui y est affiché.",
+    "statsGuideOverlayLine4": "Copiez le total à côté de l’en-tête Puissance des héros, mis en évidence en (4). Ici, il s’agit de 110,203,377. Les lignes en dessous détaillent ce total ; ce ne sont pas des valeurs supplémentaires à ajouter.",
     "memberSeatColour": "Couleur de siège prévue",
     "selectSeatColour": "Choisir la couleur de place",
     "allianceTagMaxError": "Le sigle de l’alliance ne doit pas dépasser 4 caractères.",
@@ -2556,11 +2690,28 @@ const I18N = {
     "fullNumberHelp": "أدخل الرقم كاملًا. لا تستخدم M أو K أو الاختصارات.",
     "heroPower": "ما هو إجمالي قوة الأبطال لديك؟",
     "howToFind": "كيفية العثور عليه",
-    "heroPowerHelp": "أدخل قوة الأبطال فقط، وليس القوة الإجمالية.",
-    "heroHelp1": "افتح ملفك الشخصي.",
-    "heroHelp2": "اضغط على شارة القوة الإجمالية.",
-    "heroHelp3": "افتح تفاصيل القوة وابحث عن قوة الأبطال.",
-    "heroHelp4": "أدخل رقم قوة الأبطال كاملًا فقط.",
+    "heroPowerHelp": "أدخل الرقم الكامل بجانب قوة الأبطال في تفاصيل القوة.",
+    "heroHelp1": "اضغط على صورة ملفك الشخصي في الزاوية العلوية اليسرى من اللعبة.",
+    "heroHelp2": "اضغط على رقم القوة بجانب الدرع ذي السيفين المتقاطعين، أو على زر تفاصيل القوة / المعلومات بجانبه.",
+    "heroHelp3": "ابحث عن عنوان قوة الأبطال. الرقم بجانب هذا العنوان هو الإجمالي المطلوب إدخاله.",
+    "heroHelp4": "انسخ الرقم كاملًا دون M أو K. لا تجمع قيم الفئات الموجودة تحته.",
+    "heroGuideProfile": "ملفك الشخصي",
+    "heroGuidePower": "تفاصيل القوة",
+    "heroGuideRow": "قوة الأبطال",
+    "heroGuideTotal": "القوة الفردية / الإجمالية",
+    "heroGuideTap": "اضغط لفتح تفاصيل القوة",
+    "heroGuideUse": "أدخل هذا الإجمالي",
+    "heroGuideExample": "رسم توضيحي فقط. استخدم أرقامك الخاصة من اللعبة.",
+    "heroGuideBreakdown": "توضح هذه الصفوف مكونات الإجمالي أعلاه. لا تجمعها مرة أخرى.",
+    "heroGuideTipTitle": "قوة الأبطال والقوة الإجمالية",
+    "heroGuideTip": "يشمل رقم القوة الكبير في الشاشة الرئيسية وملفك الشخصي قواتك، وقد يتغير بتغير عددها. تقيس قوة الأبطال أبطالك دون احتساب عدد القوات. استخدم إجمالي عنوان قوة الأبطال في هذا الطلب.",
+    "heroGuideLevel": "مستوى الأبطال",
+    "heroGuideDecorations": "إحصائيات الزينة والمباني",
+    "heroGuideGear": "العتاد",
+    "heroGuideSkill": "مهارات الأبطال",
+    "heroGuideTier": "رتبة الأبطال",
+    "heroGuideWeapon": "السلاح الحصري",
+    "heroGuideHonor": "قاعة الشرف",
     "seatColour": "لون المقعد المتوقع",
     "gold": "ذهبي",
     "purple": "بنفسجي",
@@ -2797,17 +2948,17 @@ const I18N = {
     "statsGuideItem2Text": "الرقم بجانب رمز الأسلحة المتقاطعة في أعلى اليمين هو عدد القتلات الحالي.",
     "statsGuideItem3Title": "عدد القتلات",
     "statsGuideItem3Text": "أيقونة الخوذة تعرض مستوى مهنتك الحالي.",
-    "statsGuideItem4Title": "تفاصيل القوة",
+    "statsGuideItem4Title": "إجمالي قوة الأبطال",
     "statsGuideItem4Text": "في الشاشة التالية، انسخ قيم قوة الأبطال والمباني والتقنية والطائرة المسيّرة والزينة.",
     "statsGuideItem5Title": "تفصيل القوة",
     "statsGuideItem5Text": "في شاشة تفاصيل القوة، انسخ قيم قوة الأبطال والمباني والتقنية والطائرة المسيّرة والزينة.",
     "statsGuideFootnote": "تبقى صورة الدليل كما هي، لكن الملاحظات تتغيّر حسب اللغة التي اخترتها.",
     "closeGuide": "إغلاق",
-    "statsGuideIntro": "استخدم ملف اللاعب النموذجي المرقّم أدناه. يتغيّر النص داخل الدليل حسب اللغة التي اخترتها.",
-    "statsGuideOverlayLine1": "اضغط على المنطقة المعلّمة بالرقم (1) للوصول إلى شاشة تفاصيل القوة. تشمل القوة الإجمالية القوات الموجودة في قاعدتك، لذلك لا تُدخل هذا الرقم على أنه قوة الأبطال.",
+    "statsGuideIntro": "ابدأ بصورة ملفك الشخصي في الزاوية العلوية اليسرى من اللعبة. اتبع الرسم المرقّم أدناه.",
+    "statsGuideOverlayLine1": "اضغط على صورة ملفك الشخصي ثم رقم القوة بجانب الدرع ذي السيفين المتقاطعين، أو زر تفاصيل القوة / المعلومات. ستفتح تفاصيل القوة؛ رقم القوة الإجمالية ليس قيمة قوة الأبطال المطلوبة.",
     "statsGuideOverlayLine2": "تُظهر المنطقة المعلّمة بالرقم (2) مستوى مهنتك. أدخل المستوى الظاهر بجانب أيقونة الخوذة. الحد الأقصى لمستوى المهنة هو 100.",
     "statsGuideOverlayLine3": "تُظهر المنطقة المعلّمة بالرقم (3) عدد القتلات. أدخل الرقم الكامل الظاهر بجانب أيقونة الأسلحة المتقاطعة. لا تستخدم M أو K أو أي اختصارات أخرى.",
-    "statsGuideOverlayLine4": "بعد الضغط على (1)، ستفتح الشاشة المعلّمة بالرقم (4). أدخل الرقم الكامل لقوة الأبطال الظاهر هناك.",
+    "statsGuideOverlayLine4": "انسخ الإجمالي بجانب عنوان قوة الأبطال، المميّز بالرقم (4). في هذا المثال هو 110,203,377. الصفوف تحته هي مكوناته، وليست مبالغ إضافية تُجمع معه.",
     "memberSeatColour": "لون المقعد المتوقع",
     "selectSeatColour": "اختر لون المقعد",
     "allianceTagMaxError": "يجب ألا يتجاوز وسم التحالف 4 أحرف.",
@@ -2935,11 +3086,28 @@ const I18N = {
     "fullNumberHelp": "Nhập đầy đủ con số. Không dùng M, K hoặc viết tắt.",
     "heroPower": "Tổng sức mạnh ANH HÙNG của bạn là bao nhiêu?",
     "howToFind": "Cách tìm",
-    "heroPowerHelp": "Chỉ nhập Hero Power, không phải Total Power.",
-    "heroHelp1": "Mở hồ sơ của bạn.",
-    "heroHelp2": "Nhấn vào huy hiệu Total Power.",
-    "heroHelp3": "Mở Power Details và tìm Hero Power.",
-    "heroHelp4": "Chỉ báo cáo đầy đủ số Hero Power.",
+    "heroPowerHelp": "Nhập đầy đủ con số bên cạnh Sức Mạnh Tướng trong Chi Tiết Sức Mạnh.",
+    "heroHelp1": "Nhấn vào ảnh hồ sơ ở góc trên bên trái của trò chơi.",
+    "heroHelp2": "Nhấn vào số sức mạnh cạnh biểu tượng khiên và hai thanh kiếm bắt chéo, hoặc nút Chi Tiết Sức Mạnh / Thông Tin bên cạnh.",
+    "heroHelp3": "Tìm tiêu đề Sức Mạnh Tướng. Con số bên cạnh tiêu đề là tổng cần nhập.",
+    "heroHelp4": "Chép đầy đủ con số, không dùng M hoặc K. Không cộng thêm các giá trị thành phần bên dưới.",
+    "heroGuideProfile": "Hồ sơ của bạn",
+    "heroGuidePower": "Chi Tiết Sức Mạnh",
+    "heroGuideRow": "Sức Mạnh Tướng",
+    "heroGuideTotal": "Sức mạnh cá nhân / tổng",
+    "heroGuideTap": "Nhấn để mở Chi Tiết Sức Mạnh",
+    "heroGuideUse": "Nhập tổng này",
+    "heroGuideExample": "Chỉ là hình minh họa. Hãy dùng số liệu của bạn trong trò chơi.",
+    "heroGuideBreakdown": "Các dòng này giải thích tổng ở trên. Không cộng lại lần nữa.",
+    "heroGuideTipTitle": "Sức Mạnh Tướng và tổng sức mạnh",
+    "heroGuideTip": "Số sức mạnh lớn trên màn hình chính và hồ sơ bao gồm quân lính, nên có thể thay đổi theo số lượng quân. Sức Mạnh Tướng đo sức mạnh các tướng mà không tính số lượng quân. Trong đơn này, hãy dùng tổng ở tiêu đề Sức Mạnh Tướng.",
+    "heroGuideLevel": "Cấp tướng",
+    "heroGuideDecorations": "Chỉ số trang trí và công trình",
+    "heroGuideGear": "Trang bị",
+    "heroGuideSkill": "Kỹ năng tướng",
+    "heroGuideTier": "Bậc tướng",
+    "heroGuideWeapon": "Vũ khí độc quyền",
+    "heroGuideHonor": "Đại Sảnh Danh Dự",
     "seatColour": "Màu ghế dự kiến",
     "gold": "Vàng",
     "purple": "Tím",
@@ -3176,17 +3344,17 @@ const I18N = {
     "statsGuideItem2Text": "Con số cạnh biểu tượng vũ khí chéo ở góc trên bên phải là Số Kill hiện tại của bạn.",
     "statsGuideItem3Title": "Số kill",
     "statsGuideItem3Text": "Biểu tượng mũ bảo hiểm hiển thị Cấp Nghề hiện tại của bạn.",
-    "statsGuideItem4Title": "Chi tiết sức mạnh",
+    "statsGuideItem4Title": "Tổng Sức Mạnh Tướng",
     "statsGuideItem4Text": "Ở màn hình tiếp theo, hãy sao chép các giá trị Sức Mạnh Tướng, Xây Dựng, Công Nghệ, Drone và Trang Trí.",
     "statsGuideItem5Title": "Chi tiết sức mạnh",
     "statsGuideItem5Text": "Trong màn hình Chi Tiết Sức Mạnh, sao chép các giá trị Sức Mạnh Tướng, Xây Dựng, Công Nghệ, Drone và Trang Trí.",
     "statsGuideFootnote": "Hình minh họa giữ nguyên, nhưng phần ghi chú sẽ đổi theo ngôn ngữ bạn chọn.",
     "closeGuide": "Đóng",
-    "statsGuideIntro": "Hãy dùng hồ sơ mẫu có đánh số bên dưới. Văn bản trong hướng dẫn sẽ đổi theo ngôn ngữ bạn chọn.",
-    "statsGuideOverlayLine1": "Nhấn vào khu vực được đánh dấu (1) để mở màn hình Chi Tiết Sức Mạnh. Tổng Sức Mạnh bao gồm quân trong căn cứ, vì vậy không nhập số này làm Sức Mạnh Tướng.",
+    "statsGuideIntro": "Bắt đầu từ ảnh hồ sơ ở góc trên bên trái của trò chơi. Làm theo sơ đồ đánh số bên dưới.",
+    "statsGuideOverlayLine1": "Nhấn vào ảnh hồ sơ, rồi nhấn số sức mạnh cạnh biểu tượng khiên và hai thanh kiếm bắt chéo, hoặc nút Chi Tiết Sức Mạnh / Thông Tin. Bảng chi tiết sẽ mở; tổng sức mạnh không phải Sức Mạnh Tướng cần nhập.",
     "statsGuideOverlayLine2": "Khu vực được đánh dấu (2) hiển thị Cấp Nghề của bạn. Nhập cấp hiển thị bên cạnh biểu tượng mũ bảo hiểm. Cấp nghề tối đa là 100.",
     "statsGuideOverlayLine3": "Khu vực được đánh dấu (3) hiển thị Số Kill của bạn. Nhập đầy đủ con số bên cạnh biểu tượng vũ khí chéo. Không dùng M, K hoặc các dạng viết tắt khác.",
-    "statsGuideOverlayLine4": "Sau khi nhấn (1), màn hình được đánh dấu (4) sẽ mở. Nhập đầy đủ số Sức Mạnh Tướng hiển thị ở đó.",
+    "statsGuideOverlayLine4": "Chép tổng bên cạnh tiêu đề Sức Mạnh Tướng, được tô nổi bật tại (4). Trong ví dụ này là 110,203,377. Các dòng bên dưới là thành phần của tổng, không phải các khoản cần cộng thêm.",
     "memberSeatColour": "Màu ghế dự kiến",
     "selectSeatColour": "Chọn màu suất chuyển",
     "allianceTagMaxError": "Thẻ liên minh không được dài quá 4 ký tự.",
@@ -3314,11 +3482,28 @@ const I18N = {
     "fullNumberHelp": "전체 숫자를 입력하세요. M, K 또는 약어를 사용하지 마세요.",
     "heroPower": "총 영웅 전투력은 얼마인가요?",
     "howToFind": "확인 방법",
-    "heroPowerHelp": "Total Power가 아니라 HERO Power만 입력하세요.",
-    "heroHelp1": "프로필을 엽니다.",
-    "heroHelp2": "Total Power 배지를 누릅니다.",
-    "heroHelp3": "Power Details를 열고 Hero Power를 찾습니다.",
-    "heroHelp4": "Hero Power 전체 숫자만 입력합니다.",
+    "heroPowerHelp": "전투력 상세 정보에서 영웅 전투력 옆에 표시된 전체 숫자를 입력하세요.",
+    "heroHelp1": "게임 화면 왼쪽 위의 프로필 사진을 누르세요.",
+    "heroHelp2": "교차된 두 검과 방패 아이콘 옆의 전투력 숫자 또는 전투력 상세 정보 / 정보 버튼을 누르세요.",
+    "heroHelp3": "영웅 전투력 제목을 찾으세요. 제목 옆의 숫자가 입력해야 할 총합입니다.",
+    "heroHelp4": "M이나 K 없이 전체 숫자를 입력하세요. 아래 세부 항목의 값을 다시 더하지 마세요.",
+    "heroGuideProfile": "내 프로필",
+    "heroGuidePower": "전투력 상세 정보",
+    "heroGuideRow": "영웅 전투력",
+    "heroGuideTotal": "개인 / 총 전투력",
+    "heroGuideTap": "눌러서 전투력 상세 정보 열기",
+    "heroGuideUse": "이 총합을 입력하세요",
+    "heroGuideExample": "설명용 예시입니다. 게임에 표시된 본인의 숫자를 사용하세요.",
+    "heroGuideBreakdown": "이 항목들은 위 총합의 구성 요소입니다. 다시 더하지 마세요.",
+    "heroGuideTipTitle": "영웅 전투력과 총 전투력",
+    "heroGuideTip": "메인 화면과 프로필의 큰 전투력 숫자에는 병력이 포함되므로 병력 수에 따라 달라질 수 있습니다. 영웅 전투력은 병력 수를 제외한 영웅의 전투력을 나타냅니다. 이 신청서에는 영웅 전투력 제목 옆의 총합을 입력하세요.",
+    "heroGuideLevel": "영웅 레벨",
+    "heroGuideDecorations": "장식 및 건물 능력치",
+    "heroGuideGear": "장비",
+    "heroGuideSkill": "영웅 스킬",
+    "heroGuideTier": "영웅 등급",
+    "heroGuideWeapon": "전용 무기",
+    "heroGuideHonor": "명예의 전당",
     "seatColour": "예상 좌석 색상",
     "gold": "골드",
     "purple": "보라색",
@@ -3555,17 +3740,17 @@ const I18N = {
     "statsGuideItem2Text": "오른쪽 위의 교차 무기 숫자가 현재 처치 수입니다.",
     "statsGuideItem3Title": "처치 수",
     "statsGuideItem3Text": "헬멧 아이콘이 현재 직업 레벨을 보여줍니다.",
-    "statsGuideItem4Title": "전투력 세부 정보",
+    "statsGuideItem4Title": "영웅 전투력 총합",
     "statsGuideItem4Text": "다음 화면에서 영웅, 건물, 연구, 드론, 장식 전투력 값을 복사하세요.",
     "statsGuideItem5Title": "전투력 세부내역",
     "statsGuideItem5Text": "전투력 세부정보 화면에서 영웅, 건물, 기술, 드론, 장식 전투력을 복사하세요.",
     "statsGuideFootnote": "가이드 이미지는 그대로 유지되지만, 설명 문구는 선택한 언어에 맞게 바뀝니다.",
     "closeGuide": "닫기",
-    "statsGuideIntro": "아래의 번호가 표시된 예시 프로필을 사용하세요. 가이드 안의 텍스트는 선택한 언어에 따라 바뀝니다.",
-    "statsGuideOverlayLine1": "(1)로 표시된 영역을 눌러 전투력 세부 정보 화면을 여세요. 총 전투력에는 기지 내 병력이 포함되므로 이 숫자를 영웅 전투력으로 입력하지 마세요.",
+    "statsGuideIntro": "게임 화면 왼쪽 위의 프로필 사진부터 시작하세요. 아래 그림의 번호를 따라가세요.",
+    "statsGuideOverlayLine1": "프로필 사진을 누른 다음 교차된 두 검과 방패 아이콘 옆의 전투력 숫자 또는 전투력 상세 정보 / 정보 버튼을 누르세요. 상세 내역이 열립니다. 총 전투력은 입력해야 할 영웅 전투력이 아닙니다.",
     "statsGuideOverlayLine2": "(2)로 표시된 영역은 현재 직업 레벨을 보여 줍니다. 헬멧 아이콘 옆에 표시된 레벨을 입력하세요. 최대 직업 레벨은 100입니다.",
     "statsGuideOverlayLine3": "(3)로 표시된 영역은 현재 처치 수를 보여 줍니다. 교차 무기 아이콘 옆에 표시된 전체 숫자를 입력하세요. M, K 또는 다른 축약 표기를 사용하지 마세요.",
-    "statsGuideOverlayLine4": "(1)을 누르면 (4)로 표시된 화면이 열립니다. 그곳에 표시된 영웅 전투력의 전체 숫자를 입력하세요.",
+    "statsGuideOverlayLine4": "(4)로 강조된 영웅 전투력 제목 옆의 총합을 입력하세요. 이 예시에서는 110,203,377입니다. 아래 항목들은 총합의 구성 요소이며 추가로 더하는 값이 아닙니다.",
     "memberSeatColour": "예상 좌석 색상",
     "selectSeatColour": "좌석 색상 선택",
     "allianceTagMaxError": "연맹 태그는 4자 이하여야 합니다.",
@@ -3693,11 +3878,28 @@ const I18N = {
     "fullNumberHelp": "Gib die vollständige Zahl ein. Verwende kein M, K oder Abkürzungen.",
     "heroPower": "Wie hoch ist deine gesamte HELDENSTÄRKE?",
     "howToFind": "So findest du es",
-    "heroPowerHelp": "Gib nur die HELDENSTÄRKE ein, nicht die Gesamtstärke.",
-    "heroHelp1": "Öffne dein Profil.",
-    "heroHelp2": "Tippe auf dein Gesamtstärke-Abzeichen.",
-    "heroHelp3": "Öffne Power Details und suche Hero Power.",
-    "heroHelp4": "Gib nur die vollständige Zahl der Heldenstärke ein.",
+    "heroPowerHelp": "Gib die vollständige Zahl neben Heldenstärke in den Stärkedetails ein.",
+    "heroHelp1": "Tippe oben links im Spiel auf dein Profilbild.",
+    "heroHelp2": "Tippe auf die Stärkezahl neben dem Schild mit den gekreuzten Schwertern oder auf die Schaltfläche Stärkedetails / Info daneben.",
+    "heroHelp3": "Suche die Überschrift Heldenstärke. Die Zahl daneben ist die Summe, die du eingeben sollst.",
+    "heroHelp4": "Übernimm die vollständige Zahl ohne M oder K. Addiere die darunterstehenden Einzelwerte nicht dazu.",
+    "heroGuideProfile": "Dein Profil",
+    "heroGuidePower": "Stärkedetails",
+    "heroGuideRow": "Heldenstärke",
+    "heroGuideTotal": "Individuelle Stärke / Gesamtstärke",
+    "heroGuideTap": "Antippen, um Stärkedetails zu öffnen",
+    "heroGuideUse": "Diese Summe eingeben",
+    "heroGuideExample": "Nur eine Abbildung. Verwende deine eigenen Zahlen aus dem Spiel.",
+    "heroGuideBreakdown": "Diese Zeilen erklären die Summe oben. Addiere sie nicht erneut.",
+    "heroGuideTipTitle": "Heldenstärke und Gesamtstärke",
+    "heroGuideTip": "Die große Stärkezahl auf dem Hauptbildschirm und im Profil enthält deine Truppen und kann sich mit deren Anzahl ändern. Heldenstärke misst deine Helden ohne die Truppenanzahl. Verwende für diese Bewerbung die Summe neben der Überschrift Heldenstärke.",
+    "heroGuideLevel": "Heldenlevel",
+    "heroGuideDecorations": "Dekorations- und Gebäudewerte",
+    "heroGuideGear": "Ausrüstung",
+    "heroGuideSkill": "Heldenfertigkeit",
+    "heroGuideTier": "Heldenrang",
+    "heroGuideWeapon": "Exklusive Waffe",
+    "heroGuideHonor": "Ruhmeshalle",
     "seatColour": "Voraussichtliche Sitzfarbe",
     "gold": "Gold",
     "purple": "Lila",
@@ -3934,17 +4136,17 @@ const I18N = {
     "statsGuideItem2Text": "Das Helm-Symbol zeigt dein aktuelles Berufslevel.",
     "statsGuideItem3Title": "Getötete Einheiten (Kills)",
     "statsGuideItem3Text": "Die Zahl neben den gekreuzten Waffen zeigt die Anzahl getöteter Einheiten (Kills).",
-    "statsGuideItem4Title": "Kraftdetails",
+    "statsGuideItem4Title": "Gesamte Heldenstärke",
     "statsGuideItem4Text": "Kopiere auf dem nächsten Bildschirm die Werte für Helden-, Gebäude-, Technologie-, Drohnen- und Dekorationsstärke.",
     "statsGuideItem5Title": "Kraftaufschlüsselung",
     "statsGuideItem5Text": "Kopiere im Bildschirm Kraftdetails die Werte für Helden-, Gebäude-, Technologie-, Drohnen- und Dekorationskraft.",
     "statsGuideFootnote": "Das Leitbild bleibt gleich, aber die Hinweise darunter wechseln mit deiner gewählten Sprache.",
     "closeGuide": "Schließen",
-    "statsGuideIntro": "Nutze das nummerierte Beispielprofil unten. Der Text im Leitfaden wechselt mit der ausgewählten Sprache.",
-    "statsGuideOverlayLine1": "Tippe auf den mit (1) markierten Bereich, um den Bildschirm Kraftdetails zu öffnen. Deine Gesamtstärke enthält Truppen in deiner Basis, daher darfst du diesen Wert nicht als Heldenstärke eingeben.",
+    "statsGuideIntro": "Beginne mit deinem Profilbild oben links im Spiel. Folge der nummerierten Abbildung unten.",
+    "statsGuideOverlayLine1": "Tippe auf dein Profilbild und dann auf die Stärkezahl neben dem Schild mit den gekreuzten Schwertern oder auf Stärkedetails / Info. So öffnet sich die Aufschlüsselung; die Gesamtstärke ist nicht der gesuchte Heldenstärke-Wert.",
     "statsGuideOverlayLine2": "Der mit (2) markierte Bereich zeigt dein Berufslevel. Gib das Level ein, das neben dem Helm-Symbol angezeigt wird. Das maximale Berufslevel ist 100.",
     "statsGuideOverlayLine3": "Der mit (3) markierte Bereich zeigt die Anzahl getöteter Einheiten (Kills). Gib die vollständige Zahl neben dem Symbol mit den gekreuzten Waffen ein. Verwende kein M, K oder andere Abkürzungen.",
-    "statsGuideOverlayLine4": "Nachdem du auf (1) getippt hast, öffnet sich der mit (4) markierte Bildschirm. Gib die dort angezeigte vollständige Zahl der Heldenstärke ein.",
+    "statsGuideOverlayLine4": "Übernimm die Summe neben der Überschrift Heldenstärke, hervorgehoben bei (4). In diesem Beispiel sind es 110,203,377. Die Zeilen darunter sind Bestandteile dieser Summe und werden nicht zusätzlich addiert.",
     "memberSeatColour": "Voraussichtliche Sitzfarbe",
     "selectSeatColour": "Sitzfarbe auswählen",
     "allianceTagMaxError": "Das Allianz-Kürzel darf höchstens 4 Zeichen lang sein.",
@@ -4290,8 +4492,10 @@ function setLanguage(lang) {
   document.querySelectorAll("[data-welcome-language]").forEach(button => button.setAttribute("aria-pressed", String(button.dataset.welcomeLanguage === lang)));
   document.querySelectorAll('.language-card').forEach(btn => btn.classList.toggle('selected', btn.dataset.language === lang));
   document.querySelectorAll('[data-i18n]').forEach(el => { const k = el.dataset.i18n; el.textContent = t(k); });
+  document.querySelectorAll('[data-i18n-aria-label]').forEach(el => el.setAttribute('aria-label', t(el.dataset.i18nAriaLabel)));
   document.querySelectorAll('[data-i18n-placeholder]').forEach(el => { const k = el.dataset.i18nPlaceholder; el.setAttribute('placeholder', t(k)); });
   document.getElementById('stats-guide-close')?.setAttribute('aria-label', t('closeGuide'));
+  document.querySelectorAll('[data-open-stats-guide]').forEach(el => el.setAttribute('aria-label', t('statsGuideButton')));
   document.querySelectorAll('[data-i18n-dynamic]').forEach(el => { const k = el.dataset.i18nDynamic; el.textContent = t(k); });
   refreshGroupMemberLabels();
   updateGroupContactOptions();
@@ -5727,6 +5931,7 @@ document.getElementById('save-confirmation-png').addEventListener('click', saveC
 document.getElementById('comments').addEventListener('input', e => { document.getElementById('comments-count').textContent = e.target.value.length; saveDraft(); });
 document.querySelectorAll('[data-help-toggle]').forEach(btn => btn.addEventListener('click', () => {
   const el = document.getElementById(btn.dataset.helpToggle); el.hidden = !el.hidden;
+  btn.setAttribute('aria-expanded', String(!el.hidden));
 }));
 form.addEventListener('change', saveDraft);
 form.addEventListener('input', e => { if (!e.target.classList.contains('member-name') && !e.target.classList.contains('member-alliance')) saveDraft(); });
