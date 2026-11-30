@@ -9,27 +9,46 @@ export const receiptCopy = {
   de: {wanted:'GESUCHT', invitation:'Wirst du unser nächster Neuzugang per Transfer?', note:'Deine Bewerbung wurde eingereicht. Das ist noch keine Transferzusage.', copyFallback:'Markiere und kopiere den Code oder mache einen Screenshot.'}
 };
 const escapeHTML = value => String(value ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const posterCopy = {
+  en: {season:'SEASON 5', keep:'Save this code to view or edit your application.'},
+  es: {season:'TEMPORADA 5', keep:'Guarda este código para consultar o editar tu solicitud.'},
+  pt: {season:'TEMPORADA 5', keep:'Guarde este código para consultar ou editar sua inscrição.'},
+  fr: {season:'SAISON 5', keep:'Gardez ce code pour consulter ou modifier votre candidature.'},
+  ar: {season:'الموسم 5', keep:'احفظ هذا الرمز لعرض طلبك أو تعديله.'},
+  vi: {season:'MÙA 5', keep:'Lưu mã này để xem hoặc chỉnh sửa đơn đăng ký.'},
+  ko: {season:'시즌 5', keep:'신청서를 조회하거나 수정하려면 이 코드를 저장하세요.'},
+  de: {season:'SAISON 5', keep:'Speichere diesen Code, um deine Bewerbung anzusehen oder zu bearbeiten.'}
+};
+// Live SVG lettering keeps the original poster proportions without baking language into art.
+let inkId=0;
+function lettering(text, width, height, size, {shadow=false,plain=false}={}) {
+  const e=escapeHTML, y=height*.78, id=`poster-ink-${++inkId}`;
+  const line=`<text x="${width/2}" y="${y}" text-anchor="middle" textLength="${width-8}" lengthAdjust="spacingAndGlyphs" font-size="${size}">${e(text)}</text>`;
+  return `<svg class="ww-poster-lettering${plain?' ww-lettering-plain':''}" viewBox="0 0 ${width} ${height}" preserveAspectRatio="none" aria-hidden="true" focusable="false"><defs><filter id="${id}-noise"><feTurbulence type="fractalNoise" baseFrequency=".55" numOctaves="1" seed="8"/><feColorMatrix type="matrix" values="0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 -20 0 0 0 15.2"/></filter><mask id="${id}" maskUnits="userSpaceOnUse" x="-10" y="-20" width="${width+30}" height="${height+50}"><rect x="-10" y="-20" width="${width+30}" height="${height+50}" fill="white" filter="url(#${id}-noise)"/></mask></defs><g mask="url(#${id})">${shadow?`<g class="ww-ink-shadow" transform="translate(3 9)">${line}</g>`:''}${line}</g></svg><span class="ww-poster-sr">${e(text)}</span>`;
+}
 export function renderReceipt({lang, code, editing, copied, t}) {
-  const copy = receiptCopy[lang] || receiptCopy.en;
-  const e = escapeHTML;
+  const copy = receiptCopy[lang] || receiptCopy.en, poster=posterCopy[lang]||posterCopy.en, e=escapeHTML;
+  const status=t(editing?'changesSaved':'confirmationReceived');
   return `<main class="ww-main ww-receipt-main">
     <article class="ww-wanted-poster" aria-labelledby="wanted-receipt-title">
-      <p class="ww-poster-brand" dir="ltr">JOIN 1616</p>
-      <p class="ww-poster-season">${e(t('season'))}</p>
-      <p class="ww-wanted-heading">${e(copy.wanted)}</p>
-      <p class="ww-wanted-invitation">${e(copy.invitation)}</p>
-      <img class="ww-mystery-recruit" src="season5/assets/mystery-recruit.png" alt="" width="1456" height="1088">
-      <h1 class="ww-title ww-receipt-stamp" id="wanted-receipt-title" tabindex="-1">${e(t(editing?'changesSaved':'confirmationReceived'))}</h1>
+      <p class="ww-poster-brand" dir="ltr">${lettering('JOIN 1616',430,90,76)}</p>
+      <p class="ww-poster-season">${lettering(poster.season,430,78,63)}</p>
+      <p class="ww-wanted-heading">${lettering(copy.wanted,920,255,lang==='ar'?190:lang==='ko'?220:280,{shadow:true})}</p>
+      <p class="ww-wanted-invitation">${lettering(copy.invitation.toLocaleUpperCase(lang),914,88,70)}</p>
+      <h1 class="ww-title ww-receipt-stamp" id="wanted-receipt-title" tabindex="-1">${lettering(status.toLocaleUpperCase(lang),700,86,63)}</h1>
       <section class="ww-poster-code" aria-labelledby="wanted-code-label">
-        <h2 id="wanted-code-label">${e(t('confirmationCodeLabel'))}</h2>
-        <bdi class="ww-receipt-code" dir="ltr" tabindex="0">${e(code)}</bdi>
-        <p class="ww-poster-keep">${e(t('keepCode'))}</p>
-        <button class="ww-button ww-copy-poster" data-action="copy-code" type="button">${e(t(copied?'copyDone':'copyConfirmationCode'))}</button>
-        <p class="ww-receipt-feedback" role="status">${copied?e(t('copyDone')):''}</p>
-        <p class="ww-receipt-hint">${e(t('confirmationScreenshot'))}</p>
+        <h2 id="wanted-code-label">${lettering(t('confirmationCodeLabel').toLocaleUpperCase(lang),590,50,44,{plain:true})}</h2>
+        <bdi class="ww-receipt-code${String(code).length>19?' ww-code-long':''}" dir="ltr" tabindex="0">${e(code)}</bdi>
+        <p class="ww-poster-keep">${lettering(poster.keep,690,40,34,{plain:true})}</p>
       </section>
-      ${editing?'':`<p class="ww-poster-note">${e(copy.note)}</p>`}
     </article>
-    <div class="ww-actions ww-poster-actions"><button class="ww-button" type="button" data-action="lookup">${e(t('statusLink'))}</button><a class="ww-button ww-secondary" href="./">${e(t('home'))}</a></div>
+    <div class="ww-receipt-tools">
+      <p class="ww-receipt-instruction">${e(poster.keep)}</p>
+      <button class="ww-button ww-copy-poster" data-action="copy-code" type="button">${e(t(copied?'copyDone':'copyConfirmationCode'))}</button>
+      <p class="ww-receipt-feedback" role="status">${copied?e(t('copyDone')):''}</p>
+      <p class="ww-receipt-hint">${e(t('confirmationScreenshot'))}</p>
+      ${editing?'':`<p class="ww-poster-note">${e(copy.note)}</p>`}
+      <div class="ww-actions ww-poster-actions"><button class="ww-button" type="button" data-action="lookup">${e(t('statusLink'))}</button><a class="ww-button ww-secondary" href="./">${e(t('home'))}</a></div>
+    </div>
   </main>`;
 }
