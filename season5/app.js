@@ -21,7 +21,7 @@
  };
  const languageList=document.querySelector('.languages');
  for(const [code,name,short] of languages){
-  const b=document.createElement('button');b.type='button';b.className='language';b.dataset.language=code;b.style.setProperty('--sign-delay',(6.1+languages.findIndex(l=>l[0]===code)*.15)+'s');b.setAttribute('aria-pressed','false');b.setAttribute('aria-label',name);
+  const b=document.createElement('button');b.type='button';b.className='language';b.dataset.language=code;b.style.setProperty('--sign-delay','0.15s');b.setAttribute('aria-pressed','false');b.setAttribute('aria-label',name);
   const detail=document.createElement('span');detail.className='lang-detail';const n=document.createElement('span');n.className='native';n.lang=code;n.dir=code==='ar'?'rtl':'auto';n.textContent=name;const c=document.createElement('span');c.className='code';c.textContent=short;c.setAttribute('aria-hidden','true');detail.append(n,c);const arrow=document.createElement('span');arrow.className='arrow';arrow.textContent='';arrow.setAttribute('aria-hidden','true');b.append(detail,arrow);languageList.append(b);
   b.addEventListener('click',()=>selectLanguage(code,name));
  }
