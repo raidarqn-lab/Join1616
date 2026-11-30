@@ -1,0 +1,4 @@
+.music-toggle{display:inline-flex;align-items:center;justify-content:center;min-height:42px;min-width:116px;padding:8px 12px;border:1px solid currentColor;border-radius:24px;background:transparent;color:inherit;font-family:var(--body);font-size:14px;line-height:1.2;white-space:nowrap;cursor:pointer}
+.music-toggle:hover{background:#b9955b26}.music-toggle:focus-visible{outline:3px solid #f4b942;outline-offset:4px}
+.hanging .music-toggle{background:#281810ba;color:#fff4de;border-color:#f1d4a580;text-shadow:none}
+@media(max-width:760px){.site-header .header-right{gap:10px}.site-header .header-right .history{display:none}.music-toggle{min-width:108px;padding:8px 10px}.site-header{gap:12px}}
