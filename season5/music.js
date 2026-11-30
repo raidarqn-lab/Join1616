@@ -9,7 +9,7 @@
  function update(){
   const playing=!audio.paused&&!audio.muted;
   button.textContent=playing?'♫ Mute music':'♫ Play music';
-  button.setAttribute('aria-label',playing?'Mute background humming':'Play background humming');
+  button.setAttribute('aria-label',playing?'Mute saloon music':'Play saloon music');
   button.setAttribute('aria-pressed',String(playing));
   button.dataset.state=playing?'playing':'paused';
  }
