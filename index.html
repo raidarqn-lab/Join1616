@@ -325,133 +325,6 @@
               </div>
             </div>
           </div>
-          <details class="transfer-estimator-card transfer-planning-collapsible" aria-labelledby="transfer-estimator-heading">
-            <summary class="transfer-planning-summary">
-              <div class="transfer-planning-summary-copy">
-                <div class="transfer-planning-summary-title-row">
-                  <h2 id="transfer-estimator-heading" data-i18n="transferPlanningTitle">Transfer Planning Information</h2>
-                  <span class="transfer-planning-optional-badge" data-i18n="optional">(Optional)</span>
-                </div>
-                <p data-i18n="transferPlanningOptionalNote">(Optional) — you can skip this entire section and continue. Open it only if you want to provide these additional details.</p>
-              </div>
-              <span class="transfer-planning-chevron" aria-hidden="true"></span>
-            </summary>
-
-            <div class="transfer-planning-content">
-<div class="transfer-planning-reason">
-              <strong data-i18n="transferPlanningWhyTitle">Why are we asking for this?</strong>
-              <p data-i18n="transferPlanningWhy">At the time you apply, your confirmed seat colour or Transfer Score may not yet be available. Collecting these account-development values gives the 1616 transfer team the information we need to estimate your likely transfer classification later, once the transfer window and thresholds are clearer. This application will not calculate or display an estimated score or colour.</p>
-            </div>
-
-            <div class="stats-guide-inline">
-              <button class="visual-guide-trigger" type="button" data-open-stats-guide>
-                <span class="visual-guide-trigger-icon" aria-hidden="true">✿</span>
-                <span data-i18n="statsGuideButton">Open visual guide</span>
-              </button>
-              <p data-i18n="statsGuideInlineHelp">See a sample screen that shows where Total Power, Kill Count, Profession Level, and the Power Breakdown are located.</p>
-            </div>
-
-            <details class="transfer-location-guide">
-              <summary data-i18n="whereToFindPowerTitle">Where do I find these power numbers?</summary>
-              <div class="transfer-location-guide-body">
-                <ol>
-                  <li data-i18n="powerFindStep1">Tap your avatar/profile picture in the upper-left of the game.</li>
-                  <li data-i18n="powerFindStep2">Tap your Total Power / shield-and-crossed-swords power value.</li>
-                  <li data-i18n="powerFindStep3">Open Power Details.</li>
-                  <li data-i18n="powerFindStep4">Copy the full values shown there. Do not shorten them to M or K.</li>
-                </ol>
-                <div class="transfer-location-grid">
-                  <div class="transfer-location-item">
-                    <strong data-i18n="powerDetailsFieldsTitle">Power Details</strong>
-                    <span data-i18n="powerDetailsFieldsText">Hero Power, Building Power, Tech Power, Drone Power, Unit Power, and Overlord Power are shown here when available.</span>
-                  </div>
-                  <div class="transfer-location-item">
-                    <strong data-i18n="t11FindTitle">T11 status</strong>
-                    <span data-i18n="t11FindText">Open the Armament Institute. If you can train T11 troops, select Yes.</span>
-                  </div>
-                  <div class="transfer-location-item">
-                    <strong data-i18n="transferScoreFindTitle">Transfer Score</strong>
-                    <span data-i18n="transferScoreFindText">When Transfer Surge is active, open the transfer screen. If the game shows your Transfer Score, enter that exact number.</span>
-                  </div>
-                  <div class="transfer-location-item">
-                    <strong data-i18n="unitPowerNoteTitle">About Unit Power</strong>
-                    <span data-i18n="unitPowerNoteText">Use the Unit Power displayed in Power Details. We use it only as one input to the transfer estimate.</span>
-                  </div>
-                </div>
-              </div>
-            </details>
-
-            <div class="transfer-input-grid">
-              <div class="field-block">
-                <label for="building-power"><span data-i18n="buildingPower">Building Power</span></label>
-                <input id="building-power" name="buildingPower" type="text" inputmode="numeric" data-numeric="full" placeholder="42000000" />
-                <p class="field-help" data-i18n="highestKnownHelp">Enter the full highest known number, without M or K.</p>
-                <p class="field-location" data-i18n="powerDetailsPath">Profile → Total Power → Power Details</p>
-                <p class="field-error" data-error-for="building-power"></p>
-              </div>
-
-              <div class="field-block">
-                <label for="technology-power"><span data-i18n="technologyPower">Technology Power</span></label>
-                <input id="technology-power" name="technologyPower" type="text" inputmode="numeric" data-numeric="full" placeholder="35000000" />
-                <p class="field-help" data-i18n="highestKnownHelp">Enter the full highest known number, without M or K.</p>
-                <p class="field-location" data-i18n="powerDetailsPath">Profile → Total Power → Power Details</p>
-                <p class="field-error" data-error-for="technology-power"></p>
-              </div>
-
-              <div class="field-block">
-                <label for="drone-power"><span data-i18n="dronePower">Drone Power</span></label>
-                <input id="drone-power" name="dronePower" type="text" inputmode="numeric" data-numeric="full" placeholder="18000000" />
-                <p class="field-help" data-i18n="highestKnownHelp">Enter the full highest known number, without M or K.</p>
-                <p class="field-location" data-i18n="powerDetailsPath">Profile → Total Power → Power Details</p>
-                <p class="field-error" data-error-for="drone-power"></p>
-              </div>
-
-              <div class="field-block">
-                <label for="unit-power"><span data-i18n="unitPowerTop3">Unit Power</span></label>
-                <input id="unit-power" name="unitPower" type="text" inputmode="numeric" data-numeric="full" placeholder="28000000" />
-                <p class="field-help" data-i18n="highestKnownHelp">Enter the full highest known number, without M or K.</p>
-                <p class="field-location" data-i18n="powerDetailsPath">Profile → Total Power → Power Details</p>
-                <p class="field-error" data-error-for="unit-power"></p>
-              </div>
-
-              <div class="field-block">
-                <label for="overlord-power"><span data-i18n="overlordPower">Overlord Power</span></label>
-                <input id="overlord-power" name="overlordPower" type="text" inputmode="numeric" data-numeric="full" placeholder="12000000" />
-                <p class="field-help" data-i18n="highestKnownHelp">Enter the full highest known number, without M or K.</p>
-                <p class="field-location" data-i18n="powerDetailsPath">Profile → Total Power → Power Details</p>
-                <p class="field-error" data-error-for="overlord-power"></p>
-              </div>
-
-              <div class="field-block">
-                <label for="decoration-power"><span data-i18n="decorationPower">Decoration Power</span></label>
-                <input id="decoration-power" name="decorationPower" type="text" inputmode="numeric" data-numeric="full" placeholder="8000000" />
-                <p class="field-help" data-i18n="highestKnownHelp">Enter the full highest known number, without M or K.</p>
-                <p class="field-location" data-i18n="powerDetailsPath">Profile → Total Power → Power Details</p>
-                <p class="field-error" data-error-for="decoration-power"></p>
-              </div>
-
-              <div class="field-block">
-                <label><span data-i18n="t11Unlocked">T11 unlocked?</span></label>
-                <div class="inline-choice-row">
-                  <label><input type="radio" name="t11Unlocked" value="yes" /> <span data-i18n="yes">Yes</span></label>
-                  <label><input type="radio" name="t11Unlocked" value="no" /> <span data-i18n="no">No</span></label>
-                  <label><input type="radio" name="t11Unlocked" value="unsure" /> <span data-i18n="unsure">Unsure</span></label>
-                </div>
-                <p class="field-location" data-i18n="t11Path">Base → Armament Institute</p>
-              </div>
-
-              <div class="field-block">
-                <label for="reported-transfer-score"><span data-i18n="reportedTransferScore">Known in-game Transfer Score</span></label>
-                <input id="reported-transfer-score" name="reportedTransferScore" type="text" inputmode="numeric" data-numeric="full" placeholder="2700000" />
-                <p class="field-help" data-i18n="reportedTransferScoreHelp">Only enter this if your transfer screen already shows a score.</p>
-                <p class="field-location" data-i18n="transferScreenPath">Transfer Surge → Transfer screen</p>
-                <p class="field-error" data-error-for="reported-transfer-score"></p>
-              </div>
-            </div>
-            </div>
-          </details>
-
-
           <fieldset class="choice-fieldset seat-fieldset">
             <legend><span data-i18n="seatColourKnown">What is your confirmed seat colour?</span> <em>*</em></legend>
             <div class="choice-grid four-col" id="seat-colour-options">
@@ -1040,7 +913,7 @@
               <span class="stats-guide-chevron" aria-hidden="true"></span>
             </summary>
             <div class="stats-guide-accordion-body">
-              <p data-i18n="statsGuideOverlayLine4">After tapping (1), the screen labeled (4) opens. Enter the separate values shown for Hero Power, Building Power, Technology Power, Drone Power, and Decoration Power.</p>
+              <p data-i18n="statsGuideOverlayLine4">After tapping (1), the screen labeled (4) opens. Enter the full Hero Power number shown there.</p>
             </div>
           </details>
         </aside>
@@ -1450,7 +1323,7 @@ const I18N = {
     "statsGuideOverlayLine1": "Tap the area labeled (1) to access your Power Details screen. Your Total Power includes troops in your base, so do not enter this number as Hero Power.",
     "statsGuideOverlayLine2": "The area labeled (2) shows your Profession Level. Enter the level shown beside the helmet icon. The maximum profession level is 100.",
     "statsGuideOverlayLine3": "The area labeled (3) shows your Kill Count. Enter the full number shown beside the crossed-weapons icon. Do not use M, K, or other abbreviations.",
-    "statsGuideOverlayLine4": "After tapping (1), the screen labeled (4) opens. Enter the separate values shown for Hero Power, Building Power, Technology Power, Drone Power, and Decoration Power."
+    "statsGuideOverlayLine4": "After tapping (1), the screen labeled (4) opens. Enter the full Hero Power number shown there."
   },
   "es": {
     "serverTransferApplication": "SOLICITUD DE TRANSFERENCIA",
@@ -1797,7 +1670,7 @@ const I18N = {
     "statsGuideOverlayLine1": "Toca el área marcada con (1) para acceder a la pantalla Detalles de Poder. Tu Poder Total incluye tropas en tu base, así que no introduzcas este número como Poder de Héroes.",
     "statsGuideOverlayLine2": "El área marcada con (2) muestra tu Nivel de Profesión. Introduce el nivel que aparece junto al icono del casco. El nivel máximo de profesión es 100.",
     "statsGuideOverlayLine3": "El área marcada con (3) muestra tu número de bajas. Introduce el número completo que aparece junto al icono de armas cruzadas. No uses M, K ni otras abreviaturas.",
-    "statsGuideOverlayLine4": "Después de tocar (1), se abre la pantalla marcada con (4). Introduce por separado los valores mostrados para Poder de Héroes, Poder de Edificios, Poder de Tecnología, Poder del Dron y Poder de Decoración.",
+    "statsGuideOverlayLine4": "Después de tocar (1), se abre la pantalla marcada con (4). Introduce el número completo de Poder de Héroes que aparece allí.",
     "memberSeatColour": "Color de asiento previsto",
     "selectSeatColour": "Selecciona el color de asiento",
     "allianceTagMaxError": "La etiqueta de alianza debe tener como máximo 4 caracteres.",
@@ -2176,7 +2049,7 @@ const I18N = {
     "statsGuideOverlayLine1": "Toque na área marcada com (1) para acessar a tela Detalhes de Poder. Seu Poder Total inclui tropas na base, então não informe esse número como Poder de Heróis.",
     "statsGuideOverlayLine2": "A área marcada com (2) mostra seu Nível de Profissão. Informe o nível exibido ao lado do ícone de capacete. O nível máximo de profissão é 100.",
     "statsGuideOverlayLine3": "A área marcada com (3) mostra sua contagem de abates. Informe o número completo exibido ao lado do ícone de armas cruzadas. Não use M, K ou outras abreviações.",
-    "statsGuideOverlayLine4": "Depois de tocar em (1), a tela marcada com (4) será aberta. Informe separadamente os valores de Poder de Heróis, Poder de Construções, Poder de Tecnologia, Poder do Drone e Poder de Decoração.",
+    "statsGuideOverlayLine4": "Depois de tocar em (1), a tela marcada com (4) será aberta. Informe o número completo de Poder de Heróis exibido ali.",
     "memberSeatColour": "Cor de assento prevista",
     "selectSeatColour": "Selecione a cor do assento",
     "allianceTagMaxError": "A tag da aliança deve ter no máximo 4 caracteres.",
@@ -2555,7 +2428,7 @@ const I18N = {
     "statsGuideOverlayLine1": "Touchez la zone indiquée (1) pour accéder à l’écran Détails de puissance. Votre Puissance totale inclut les troupes dans votre base, alors n’entrez pas ce nombre comme Puissance des héros.",
     "statsGuideOverlayLine2": "La zone indiquée (2) montre votre Niveau de profession. Entrez le niveau affiché à côté de l’icône du casque. Le niveau de profession maximal est 100.",
     "statsGuideOverlayLine3": "La zone indiquée (3) montre votre nombre de kills. Entrez le nombre complet affiché à côté de l’icône des armes croisées. N’utilisez pas M, K ou d’autres abréviations.",
-    "statsGuideOverlayLine4": "Après avoir touché (1), l’écran indiqué (4) s’ouvre. Entrez séparément les valeurs affichées pour la Puissance des héros, des bâtiments, de la technologie, du drone et de la décoration.",
+    "statsGuideOverlayLine4": "Après avoir touché (1), l’écran indiqué (4) s’ouvre. Entrez le nombre complet de Puissance des héros qui y est affiché.",
     "memberSeatColour": "Couleur de siège prévue",
     "selectSeatColour": "Choisir la couleur de place",
     "allianceTagMaxError": "Le sigle de l’alliance ne doit pas dépasser 4 caractères.",
@@ -2934,7 +2807,7 @@ const I18N = {
     "statsGuideOverlayLine1": "اضغط على المنطقة المعلّمة بالرقم (1) للوصول إلى شاشة تفاصيل القوة. تشمل القوة الإجمالية القوات الموجودة في قاعدتك، لذلك لا تُدخل هذا الرقم على أنه قوة الأبطال.",
     "statsGuideOverlayLine2": "تُظهر المنطقة المعلّمة بالرقم (2) مستوى مهنتك. أدخل المستوى الظاهر بجانب أيقونة الخوذة. الحد الأقصى لمستوى المهنة هو 100.",
     "statsGuideOverlayLine3": "تُظهر المنطقة المعلّمة بالرقم (3) عدد القتلات. أدخل الرقم الكامل الظاهر بجانب أيقونة الأسلحة المتقاطعة. لا تستخدم M أو K أو أي اختصارات أخرى.",
-    "statsGuideOverlayLine4": "بعد الضغط على (1)، ستفتح الشاشة المعلّمة بالرقم (4). أدخل القيم المنفصلة الظاهرة لقوة الأبطال والمباني والتقنية والطائرة المسيّرة والزينة.",
+    "statsGuideOverlayLine4": "بعد الضغط على (1)، ستفتح الشاشة المعلّمة بالرقم (4). أدخل الرقم الكامل لقوة الأبطال الظاهر هناك.",
     "memberSeatColour": "لون المقعد المتوقع",
     "selectSeatColour": "اختر لون المقعد",
     "allianceTagMaxError": "يجب ألا يتجاوز وسم التحالف 4 أحرف.",
@@ -3313,7 +3186,7 @@ const I18N = {
     "statsGuideOverlayLine1": "Nhấn vào khu vực được đánh dấu (1) để mở màn hình Chi Tiết Sức Mạnh. Tổng Sức Mạnh bao gồm quân trong căn cứ, vì vậy không nhập số này làm Sức Mạnh Tướng.",
     "statsGuideOverlayLine2": "Khu vực được đánh dấu (2) hiển thị Cấp Nghề của bạn. Nhập cấp hiển thị bên cạnh biểu tượng mũ bảo hiểm. Cấp nghề tối đa là 100.",
     "statsGuideOverlayLine3": "Khu vực được đánh dấu (3) hiển thị Số Kill của bạn. Nhập đầy đủ con số bên cạnh biểu tượng vũ khí chéo. Không dùng M, K hoặc các dạng viết tắt khác.",
-    "statsGuideOverlayLine4": "Sau khi nhấn (1), màn hình được đánh dấu (4) sẽ mở. Nhập riêng các giá trị Sức Mạnh Tướng, Sức Mạnh Xây Dựng, Sức Mạnh Công Nghệ, Sức Mạnh Drone và Sức Mạnh Trang Trí.",
+    "statsGuideOverlayLine4": "Sau khi nhấn (1), màn hình được đánh dấu (4) sẽ mở. Nhập đầy đủ số Sức Mạnh Tướng hiển thị ở đó.",
     "memberSeatColour": "Màu ghế dự kiến",
     "selectSeatColour": "Chọn màu suất chuyển",
     "allianceTagMaxError": "Thẻ liên minh không được dài quá 4 ký tự.",
@@ -3692,7 +3565,7 @@ const I18N = {
     "statsGuideOverlayLine1": "(1)로 표시된 영역을 눌러 전투력 세부 정보 화면을 여세요. 총 전투력에는 기지 내 병력이 포함되므로 이 숫자를 영웅 전투력으로 입력하지 마세요.",
     "statsGuideOverlayLine2": "(2)로 표시된 영역은 현재 직업 레벨을 보여 줍니다. 헬멧 아이콘 옆에 표시된 레벨을 입력하세요. 최대 직업 레벨은 100입니다.",
     "statsGuideOverlayLine3": "(3)로 표시된 영역은 현재 처치 수를 보여 줍니다. 교차 무기 아이콘 옆에 표시된 전체 숫자를 입력하세요. M, K 또는 다른 축약 표기를 사용하지 마세요.",
-    "statsGuideOverlayLine4": "(1)을 누르면 (4)로 표시된 화면이 열립니다. 영웅 전투력, 건물 전투력, 기술 전투력, 드론 전투력, 장식 전투력 값을 각각 입력하세요.",
+    "statsGuideOverlayLine4": "(1)을 누르면 (4)로 표시된 화면이 열립니다. 그곳에 표시된 영웅 전투력의 전체 숫자를 입력하세요.",
     "memberSeatColour": "예상 좌석 색상",
     "selectSeatColour": "좌석 색상 선택",
     "allianceTagMaxError": "연맹 태그는 4자 이하여야 합니다.",
@@ -4071,7 +3944,7 @@ const I18N = {
     "statsGuideOverlayLine1": "Tippe auf den mit (1) markierten Bereich, um den Bildschirm Kraftdetails zu öffnen. Deine Gesamtstärke enthält Truppen in deiner Basis, daher darfst du diesen Wert nicht als Heldenstärke eingeben.",
     "statsGuideOverlayLine2": "Der mit (2) markierte Bereich zeigt dein Berufslevel. Gib das Level ein, das neben dem Helm-Symbol angezeigt wird. Das maximale Berufslevel ist 100.",
     "statsGuideOverlayLine3": "Der mit (3) markierte Bereich zeigt die Anzahl getöteter Einheiten (Kills). Gib die vollständige Zahl neben dem Symbol mit den gekreuzten Waffen ein. Verwende kein M, K oder andere Abkürzungen.",
-    "statsGuideOverlayLine4": "Nachdem du auf (1) getippt hast, öffnet sich der mit (4) markierte Bildschirm. Gib die angezeigten Werte für Helden-, Gebäude-, Technologie-, Drohnen- und Dekorationsstärke jeweils separat ein.",
+    "statsGuideOverlayLine4": "Nachdem du auf (1) getippt hast, öffnet sich der mit (4) markierte Bildschirm. Gib die dort angezeigte vollständige Zahl der Heldenstärke ein.",
     "memberSeatColour": "Voraussichtliche Sitzfarbe",
     "selectSeatColour": "Sitzfarbe auswählen",
     "allianceTagMaxError": "Das Allianz-Kürzel darf höchstens 4 Zeichen lang sein.",
@@ -4177,7 +4050,7 @@ const SUPPORT_I18N = {
 };
 for (const [lang, strings] of Object.entries(SUPPORT_I18N)) Object.assign(I18N[lang], strings);
 
-const state = { step: 1, language: 'en', groupMembers: [], applicationId: '', confirmationCode: '', pendingStepDestination: null, transferGroupReminderAcknowledgedFor: '', transferGroupReminderCopied: false };
+const state = { legacyPlanningValues: {}, step: 1, language: 'en', groupMembers: [], applicationId: '', confirmationCode: '', pendingStepDestination: null, transferGroupReminderAcknowledgedFor: '', transferGroupReminderCopied: false };
 const form = document.getElementById('application-form');
 const steps = [...document.querySelectorAll('.form-step')];
 const stepLinks = [...document.querySelectorAll('.step-link')];
@@ -5011,14 +4884,7 @@ function collectPayload() {
     professionLevel: digitsOnly(document.getElementById('profession-level').value),
     killCount: digitsOnly(document.getElementById('kill-count').value),
     heroPower: digitsOnly(document.getElementById('hero-power').value),
-    buildingPower: digitsOnly(document.getElementById('building-power')?.value || ''),
-    technologyPower: digitsOnly(document.getElementById('technology-power')?.value || ''),
-    dronePower: digitsOnly(document.getElementById('drone-power')?.value || ''),
-    unitPower: digitsOnly(document.getElementById('unit-power')?.value || ''),
-    overlordPower: digitsOnly(document.getElementById('overlord-power')?.value || ''),
-    decorationPower: digitsOnly(document.getElementById('decoration-power')?.value || ''),
-    t11Unlocked: form.querySelector('input[name="t11Unlocked"]:checked')?.value || '',
-    reportedTransferScore: digitsOnly(document.getElementById('reported-transfer-score')?.value || ''),
+    ...(state.editing ? state.legacyPlanningValues : {}),
     seatEvidenceVersion: '1',
     transferEvidence: transferEvidence.payload(),
     estimatedSeatColour: '',
@@ -5052,7 +4918,7 @@ function renderReview() {
   const members = p.groupMembers.length ? `<div class="review-members"><div class="review-label">${escapeHtml(t('groupMembers'))}</div>${p.groupMembers.map(m => `<div class="review-member"><span>${escapeHtml(m.name)}</span><span>${escapeHtml(m.alliance)}</span><span>${escapeHtml(m.server)}</span></div>`).join('')}</div>` : '';
   reviewContainer.innerHTML = [
     reviewSection(t('reviewApplicant'), 1, `<div class="review-grid">${reviewItem(t('currentServer'), p.currentServer)}${reviewItem(t('username'), p.username)}${reviewItem(t('allianceTag'), p.alliance)}</div>`),
-    reviewSection(t('reviewGame'), 2, `<div class="review-grid">${reviewItem(t('professionLevel'), p.professionLevel)}${reviewItem(t('killCount'), formatNumber(p.killCount))}${reviewItem(t('heroPower'), formatNumber(p.heroPower))}${reviewItem(t('seatColour'), seatLabel)}${reviewItem(t('transferScreenshot'), transferEvidence.hasImage()?t('screenshotReady'):t('notProvided'))}${p.reportedTransferScore ? reviewItem(t('reportedTransferScore'), formatNumber(p.reportedTransferScore)) : ''}</div>`),
+    reviewSection(t('reviewGame'), 2, `<div class="review-grid">${reviewItem(t('professionLevel'), p.professionLevel)}${reviewItem(t('killCount'), formatNumber(p.killCount))}${reviewItem(t('heroPower'), formatNumber(p.heroPower))}${reviewItem(t('seatColour'), seatLabel)}${reviewItem(t('transferScreenshot'), transferEvidence.hasImage()?t('screenshotReady'):t('notProvided'))}</div>`),
     reviewSection(t('reviewGroup'), 3, `<div class="review-grid">${reviewItem(t('transferAnswer'), transferLabel)}${reviewItem(t('transferGroupNameShort'), p.transferGroupName || t('notProvided'))}${reviewItem(t('totalGroup'), p.transferWithGroup === 'yes' ? (p.expectedAdditionalPlayers ? String(Number(p.expectedAdditionalPlayers) + 1) : (p.groupMembers.length ? `≥ ${p.groupMembers.length + 1}` : t('notProvided'))) : '1')}${reviewItem(t('additionalPlayers'), String(p.groupMembers.length))}${members}</div>`),
     reviewSection(t('reviewAdditional'), 4, `<div class="review-grid">${reviewItem(t('alliancePreferenceReview'), p.preferred1616Alliance || t('notProvided'))}${p.transferWithGroup === 'yes' ? reviewItem(t('groupSameAllianceReview'), p.groupSameAlliance ? t(p.groupSameAlliance) : t('notProvided')) : ''}${reviewItem(t('referrerUsername'), p.referrerUsername || t('notProvided'))}${reviewItem(t('referrerAlliance'), p.referrerAlliance || t('notProvided'))}${reviewItem(t('comments'), p.comments || t('none'))}</div>`)
   ].join('');
@@ -5061,6 +4927,12 @@ function renderReview() {
 
 function escapeHtml(value) { return String(value ?? '').replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c])); }
 function escapeAttr(value) { return escapeHtml(value).replace(/'/g, '&#39;'); }
+
+// Retired inputs are preserved only when editing an existing application.
+const LEGACY_PLANNING_FIELDS = ["buildingPower","technologyPower","dronePower","unitPower","overlordPower","decorationPower","t11Unlocked","reportedTransferScore"];
+function legacyPlanningValues(values = {}) {
+  return Object.fromEntries(LEGACY_PLANNING_FIELDS.filter(key => Object.hasOwn(values, key)).map(key => [key, values[key]]));
+}
 
 function saveDraft() {
   if (state.submitted) return;
@@ -5071,6 +4943,7 @@ function saveDraft() {
     applicationId: state.applicationId,
     confirmationCode: state.confirmationCode,
     editing:!!state.editing,editRevision:state.editRevision||0,
+    legacyPlanningValues: state.editing ? state.legacyPlanningValues : {},
     seatEvidenceVersion: '1',transferEvidence:transferEvidence.draft(),
     values: Object.fromEntries([...new FormData(form).entries()].filter(([k]) => k !== 'website'))
   };
@@ -5087,6 +4960,7 @@ function restoreDraft() {
     if (data.applicationId) state.applicationId = data.applicationId;
     if (data.confirmationCode) state.confirmationCode = data.confirmationCode;state.editing=!!data.editing;state.editRevision=data.editRevision||0;
     const v = data.values || {};
+    state.legacyPlanningValues = state.editing ? legacyPlanningValues(data.legacyPlanningValues || v) : {};
     if(data.seatEvidenceVersion!=='1')delete v.seatColour;
     transferEvidence.restore(data.transferEvidence);
     Object.entries(v).forEach(([name, value]) => {
@@ -5327,6 +5201,7 @@ function clearEntireForm() {
   form.reset();
   state.step = 1;
   state.groupMembers = [];
+  state.legacyPlanningValues = {};
   state.applicationId = '';
   state.confirmationCode = '';state.submitted=false;state.editing=false;state.editRevision=0;state.editRequestId='';
   state.language = preservedLanguage;
@@ -5433,7 +5308,7 @@ async function loadExistingApplication(){
  const button=document.getElementById('lookup-application'),error=document.getElementById('lookup-error');if(button.disabled)return;error.textContent='';button.disabled=true;
  try{const result=await sendToGoogleSheets({requestType:'application.lookup',confirmationCode:document.getElementById('application-code-input').value.trim(),website:''}),p=result.application;if(!p||!p.applicationId)throw Error('Unavailable');
  const statusView=await import('./application-status.js?v=bada-1');statusView.showApplicationStatus(result.applicationStatus,state.language);
- form.reset();transferEvidence.load(result.transferEvidence);if(p.seatEvidenceVersion!=='1')p.seatColour='';state.applicationId=p.applicationId;state.confirmationCode=p.confirmationCode;state.editing=true;state.submitted=false;state.editRevision=result.editRevision||0;state.editRequestId='';state.groupMembers=Array.isArray(p.groupMembers)?p.groupMembers.map(member=>({...member,id:member.id||crypto.randomUUID()})):[];
+ form.reset();state.legacyPlanningValues=legacyPlanningValues(p);transferEvidence.load(result.transferEvidence);if(p.seatEvidenceVersion!=='1')p.seatColour='';state.applicationId=p.applicationId;state.confirmationCode=p.confirmationCode;state.editing=true;state.submitted=false;state.editRevision=result.editRevision||0;state.editRequestId='';state.groupMembers=Array.isArray(p.groupMembers)?p.groupMembers.map(member=>({...member,id:member.id||crypto.randomUUID()})):[];
  form.querySelectorAll('[data-numeric]').forEach(input=>{input.dataset.numericInvalid='';});
  form.querySelectorAll('.invalid').forEach(input=>input.classList.remove('invalid'));
  form.querySelectorAll('.field-error').forEach(error=>{error.textContent='';});
