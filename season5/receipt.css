@@ -1,0 +1,27 @@
+#frontier-express-application .ww-product[data-screen=receipt]{background:#34221b;min-height:100vh}
+#frontier-express-application [data-screen=receipt] .ww-header{background:#fff4de}
+#frontier-express-application [data-screen=receipt] .ww-layout{display:block;background:repeating-linear-gradient(0deg,transparent 0 155px,#160b0855 156px 160px),linear-gradient(100deg,#4b3022,#2b1d17)}
+#frontier-express-application [data-screen=receipt] .ww-aside,#frontier-express-application [data-screen=receipt] .ww-companion{display:none}
+#frontier-express-application .ww-main.ww-receipt-main{max-width:790px;margin-inline:auto;padding:34px 28px 40px}
+#frontier-express-application .ww-wanted-poster{position:relative;text-align:center;padding:38px 42px 44px;background:#efcf99 url('assets/wanted-parchment.png') center/100% 100% no-repeat;color:#3c2115;box-shadow:0 16px 36px #140a0866}
+#frontier-express-application .ww-poster-brand{font:400 clamp(26px,4vw,40px)/1.15 Bungee,'Noto Sans Arabic','Noto Sans KR',sans-serif;letter-spacing:.025em}
+#frontier-express-application p.ww-poster-season{display:table;max-width:100%;margin:12px auto 18px;padding:7px 24px;background:#9b3524;color:#ffe9bf;font:700 17px/1.4 'Source Sans 3','Noto Sans Arabic','Noto Sans KR',sans-serif;letter-spacing:.04em;text-transform:uppercase;clip-path:polygon(3% 0,97% 0,100% 50%,97% 100%,3% 100%,0 50%)}
+#frontier-express-application p.ww-wanted-heading{font:400 clamp(38px,8.5vw,86px)/1.08 Bungee,'Noto Sans Arabic','Noto Sans KR',sans-serif;text-shadow:2px 3px #b57142;overflow-wrap:normal;word-break:normal;text-wrap:balance}
+#frontier-express-application p.ww-wanted-invitation{font:400 clamp(23px,3.7vw,36px)/1.2 Bungee,'Noto Sans Arabic','Noto Sans KR',sans-serif;text-transform:uppercase;color:#8f2d1d;margin:16px auto 18px;max-width:26ch;text-wrap:balance;overflow-wrap:normal}
+#frontier-express-application .ww-mystery-recruit{display:block;width:94%;max-width:590px;height:auto;margin:0 auto;mix-blend-mode:multiply}
+#frontier-express-application h1.ww-receipt-stamp{max-width:none;margin:0 0 20px;padding:13px 12px;border:4px double #efcf99;outline:3px solid #963624;background:#963624;color:#ffeac6;font:400 clamp(20px,3.5vw,30px)/1.25 Bungee,'Noto Sans Arabic','Noto Sans KR',sans-serif;text-transform:uppercase;text-wrap:balance}
+#frontier-express-application .ww-poster-code h2{font:700 18px/1.4 'Source Sans 3','Noto Sans Arabic','Noto Sans KR',sans-serif;letter-spacing:.05em;text-transform:uppercase}
+#frontier-express-application .ww-poster-code .ww-receipt-code{margin:10px -14px 14px;font:700 clamp(18px,3.7vw,35px)/1.3 'Source Sans 3',sans-serif;color:#832c1e;letter-spacing:.045em;white-space:nowrap;overflow-wrap:normal;word-break:normal;user-select:all}
+#frontier-express-application p.ww-poster-keep{max-width:44ch;margin:0 auto 16px;font-size:18px;line-height:1.4}
+#frontier-express-application .ww-copy-poster{background:#92321f;border-color:#92321f;border-radius:3px;min-width:160px}
+#frontier-express-application .ww-receipt-feedback{font-size:14px;min-height:20px;margin-top:6px}
+#frontier-express-application p.ww-receipt-hint{font-size:14px;margin:4px auto 0}
+#frontier-express-application p.ww-poster-note{font-size:14px;line-height:1.4;max-width:46ch;margin:18px auto 0;padding-top:14px;border-top:1px solid #9a6d43}
+#frontier-express-application .ww-actions.ww-poster-actions{justify-content:center;gap:12px;margin-top:25px}
+#frontier-express-application .ww-poster-actions .ww-secondary{color:#fff4de!important;border-color:#d4b58c}
+#frontier-express-application .ww-wanted-poster:lang(fr) .ww-wanted-heading{font-size:clamp(30px,6.1vw,58px)}
+#frontier-express-application .ww-wanted-poster:lang(pt) .ww-wanted-heading{font-size:clamp(30px,7vw,70px)}
+#frontier-express-application [lang=ar] .ww-wanted-heading,#frontier-express-application [lang=ar] .ww-wanted-invitation,#frontier-express-application [lang=ar] .ww-receipt-stamp{font-family:'Noto Sans Arabic',sans-serif;line-height:1.5;letter-spacing:0;font-weight:700}
+#frontier-express-application [lang=ko] .ww-wanted-heading,#frontier-express-application [lang=ko] .ww-wanted-invitation,#frontier-express-application [lang=ko] .ww-receipt-stamp{font-family:'Noto Sans KR',sans-serif;font-weight:700}
+@media(max-width:600px){#frontier-express-application .ww-main.ww-receipt-main{padding:20px 12px 28px}#frontier-express-application .ww-wanted-poster{padding:30px 25px 35px}#frontier-express-application .ww-poster-code .ww-receipt-code{font-size:clamp(15px,4.3vw,24px);letter-spacing:.015em;margin-inline:-9px}#frontier-express-application p.ww-poster-keep{font-size:16px}#frontier-express-application p.ww-poster-note{font-size:13px}#frontier-express-application p.ww-poster-season{font-size:15px}#frontier-express-application h1.ww-receipt-stamp{font-size:20px}#frontier-express-application .ww-poster-actions .ww-button{flex:1 1 100%}}
+@media print{#frontier-express-application .ww-header,#frontier-express-application .ww-poster-actions,#frontier-express-application .ww-copy-poster,#frontier-express-application .ww-receipt-feedback{display:none!important}#frontier-express-application .ww-receipt-main{padding:0!important}#frontier-express-application .ww-wanted-poster{box-shadow:none;print-color-adjust:exact;-webkit-print-color-adjust:exact}}
