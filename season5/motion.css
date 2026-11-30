@@ -1,0 +1,24 @@
+/* Complete-body stride poses followed by a separate, planted-foot hat tip. */
+.character.sequence{aspect-ratio:29/64;width:23.5625%;left:38.21875%;will-change:transform;isolation:isolate}
+.character.sequence-ready{background-image:none}
+.character canvas{display:block;width:100%;height:100%;pointer-events:none}
+.scene.playing .character.sequence{animation:raid-walk-in 2.58s linear both}
+.scene.playing .door-left{animation:swing-left 2.2s both cubic-bezier(.2,.6,.3,1)}
+.scene.playing .door-right{animation:swing-right 2.2s both cubic-bezier(.2,.6,.3,1)}
+.dialogue.intro-wait{animation:dialogue-in .55s 4.7s both}
+@keyframes raid-walk-in{0%{opacity:0;transform:translateY(-10%) scale(.74);z-index:3}10.85%{opacity:1;transform:translateY(-10%) scale(.74);z-index:3}38%{z-index:3}39%{z-index:5}88.37%{opacity:1;transform:translateY(0) scale(1);z-index:5}100%{opacity:1;transform:none;z-index:5}}
+.hanging .scene .character.sequence{width:16.3125%;left:23.09375%}
+@media(min-width:761px){.cinema .scene .character.sequence{width:16.916667%;left:41.541667%}}
+@media(prefers-reduced-motion:reduce){.scene.playing .character.sequence{animation:none!important;transform:none!important;opacity:1}.character.sequence{z-index:5}}
+/* Raid leads; her two companions emerge a beat later and fan out behind her. */
+.scene .character.sequence{z-index:6}
+.cowboy{position:absolute;aspect-ratio:1/2;width:24%;bottom:10%;z-index:5;transform-origin:50% 100%;opacity:0;pointer-events:none;filter:drop-shadow(0 7px 3px #20100925)}
+.cowboy.ready{opacity:1}.cowboy canvas{display:block;width:100%;height:100%}
+.cowboy-a{left:26%;--entry-x:50%;--arrival:.85s}.cowboy-b{left:50%;--entry-x:-50%;--arrival:1.25s}
+.scene.playing .cowboy.ready{animation:cowboy-arrive 2.5s var(--arrival) linear both}
+@keyframes cowboy-arrive{0%{opacity:0;transform:translate(var(--entry-x),-12%) scale(.72);z-index:3}12%{opacity:1;transform:translate(var(--entry-x),-10%) scale(.76);z-index:3}35%{z-index:3}36%{z-index:5}88%{opacity:1;transform:translate(0,0) scale(1);z-index:5}100%{opacity:1;transform:none;z-index:5}}
+@keyframes raid-walk-in{0%{opacity:0;transform:translateY(-10%) scale(.74);z-index:3}10.85%{opacity:1;transform:translateY(-10%) scale(.74);z-index:3}38%{z-index:3}39%{z-index:6}88.37%{opacity:1;transform:none;z-index:6}100%{opacity:1;transform:none;z-index:6}}
+.dialogue.intro-wait{animation:dialogue-in .55s 5.9s both}
+.hanging .scene .cowboy{width:15%;bottom:10%}.hanging .scene .cowboy-a{left:18%;--entry-x:38.333%}.hanging .scene .cowboy-b{left:29.5%;--entry-x:-38.333%}
+@media(min-width:761px){.cinema .scene .cowboy{width:15.5%;bottom:4%}.cinema .scene .cowboy-a{left:32.5%;--entry-x:63%}.cinema .scene .cowboy-b{left:52%;--entry-x:-63%}}
+@media(prefers-reduced-motion:reduce){.scene.playing .cowboy.ready{animation:none!important;transform:none!important;opacity:1;z-index:5}.scene .character.sequence{z-index:6!important}}
