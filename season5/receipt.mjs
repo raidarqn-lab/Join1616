@@ -39,7 +39,7 @@ export function renderReceipt({lang, code, editing, copied, t}) {
       <section class="ww-poster-code" aria-labelledby="wanted-code-label">
         <h2 id="wanted-code-label">${lettering(t('confirmationCodeLabel').toLocaleUpperCase(lang),590,50,44,{plain:true})}</h2>
         <bdi class="ww-receipt-code${String(code).length>19?' ww-code-long':''}" dir="ltr" tabindex="0">${e(code)}</bdi>
-        <p class="ww-poster-keep">${lettering(poster.keep,690,40,34,{plain:true})}</p>
+        <p class="ww-poster-keep">${e(poster.keep)}</p>
       </section>
     </article>
     <div class="ww-receipt-tools">
