@@ -1,4 +1,4 @@
-import {renderReceipt,receiptCopy} from './receipt.mjs?v=20261130-teal-poster';
+import {renderReceipt,receiptCopy} from './receipt.mjs?v=20261130-compact-poster';
 import {LANGUAGES,DRAFT_KEY,CODE,blankValues,validate,payloadFor,valuesFrom,restoreDraft,saveDraft} from './application-core.mjs';
 import {uiCopy} from './ui-copy.mjs';
 import {sendPublicIntake} from './transport.mjs';
