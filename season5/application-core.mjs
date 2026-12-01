@@ -1,7 +1,7 @@
 export const LANGUAGES=['en','es','pt','fr','ar','vi','ko','de'];
 export const DRAFT_KEY='server1616-transfer-application-S5-v1';
 export const CODE=/^S5-[1-9][0-9]{0,5}-[0-9]{4}-[0-9]{5}$/;
-export const blankValues=()=>({server:'',username:'',alliance:'',profession:'',kills:'',hero:'',withGroup:'unsure',groupName:'',expected:'',comments:'',referrer:'',referrerAlliance:'',members:[]});
+export const blankValues=()=>({server:'',username:'',alliance:'',profession:'',kills:'',hero:'',withGroup:'unsure',groupName:'',expected:'',comments:'',referrer:'',referrerAlliance:'',preferredAlliance:'',members:[]});
 export function digits(value){return String(value??'').replace(/[\u0660-\u0669\u06f0-\u06f9\uff10-\uff19]/g,c=>String(c.charCodeAt(0)-(c>='\uff10'?0xff10:c>='\u06f0'?0x6f0:0x660))).replace(/\u066c/g,',').replace(/\u066b/g,'.');}
 export function whole(value,{positive=false}={}){
  const raw=digits(value).trim();if(!/^(?:\d+|\d{1,3}(?:,\d{3})+)$/.test(raw))return null;
@@ -32,6 +32,7 @@ export function validate(values){
   if(!Array.isArray(values.members)||values.members.length>40)bad('members','groupMemberError',2);
   else for(const m of values.members)if(!m.name?.trim()||!m.alliance?.trim()||m.name.length>200||m.alliance.length>200||!/^[1-9]\d{0,5}$/.test(digits(m.server).trim())){bad('members','groupMemberError',2);break;}
  }
+ if(typeof (values.preferredAlliance??'')!=='string'||(values.preferredAlliance||'').length>200)bad('preferredAlliance','checkFields',3);
  if(values.comments.length>10000)bad('comments','tooLong',3);
  return issues;
 }
@@ -46,13 +47,14 @@ export function payloadFor(model){
   transferWithGroup:v.withGroup,transferGroupName:v.withGroup==='yes'?v.groupName.trim():'',
   expectedAdditionalPlayers:v.withGroup==='yes'&&v.expected!==''?whole(v.expected):'',
   groupMembers:v.withGroup==='yes'?v.members.map(m=>({...m,name:m.name.trim(),alliance:m.alliance.trim(),server:digits(m.server).trim()})):[],
+  preferred1616Alliance:(v.preferredAlliance||'').trim(),
   referrerUsername:v.referrer.trim(),referrerAlliance:v.referrerAlliance.trim(),comments:v.comments.trim(),
   website:'',clientTimestamp:new Date().toISOString()};
 }
 export function valuesFrom(p){return {...blankValues(),server:p.currentServer||'',username:p.username||'',alliance:p.alliance||'',
  hero:String(p.heroPower||'').replace(/\B(?=(\d{3})+(?!\d))/g,','),profession:p.professionLevel||'',kills:p.killCountDisplay||p.killCount||'',
  withGroup:['yes','no','unsure'].includes(p.transferWithGroup)?p.transferWithGroup:'unsure',groupName:p.transferGroupName||'',
- expected:p.expectedAdditionalPlayers||'',comments:p.comments||'',referrer:p.referrerUsername||'',referrerAlliance:p.referrerAlliance||'',members:p.groupMembers||[]};}
+ preferredAlliance:p.preferred1616Alliance||'',expected:p.expectedAdditionalPlayers||'',comments:p.comments||'',referrer:p.referrerUsername||'',referrerAlliance:p.referrerAlliance||'',members:p.groupMembers||[]};}
 export function restoreDraft(storage){
  try{const d=JSON.parse(storage.getItem(DRAFT_KEY));if(d?.transferWindow!==5||!d.values||!LANGUAGES.includes(d.lang))return null;
   if(d.applicationId&&!/^APP-[A-Z0-9-]{8,80}$/.test(d.applicationId))return null;
