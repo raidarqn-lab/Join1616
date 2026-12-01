@@ -1,6 +1,7 @@
+import {ACKNOWLEDGEMENT_VERSION,acknowledgementCopy} from './acknowledgement.mjs?v=20261130';
 import {alliancePreferences,preferenceCopy,preferenceLabel} from './alliance-preference.mjs?v=20261130-wae2-name';
 import {renderReceipt,receiptCopy} from './receipt.mjs?v=20261130-compact-poster';
-import {LANGUAGES,DRAFT_KEY,CODE,blankValues,validate,payloadFor,valuesFrom,restoreDraft,saveDraft} from './application-core.mjs?v=20261130-current-server';
+import {LANGUAGES,DRAFT_KEY,CODE,blankValues,validate,payloadFor,valuesFrom,restoreDraft,saveDraft} from './application-core.mjs?v=20261130-acknowledgement';
 import {uiCopy} from './ui-copy.mjs?v=20261130-questions';
 import {sendPublicIntake} from './transport.mjs';
 import {config} from './config.mjs';
@@ -33,7 +34,7 @@ root.querySelectorAll('.ww-product').forEach((product,index)=>{
   const model={design:product.dataset.design,progress:product.dataset.progress,preScreen:true,previous:1,animate:false,lang:'en',step:0,help:false,professionHelp:false,killsHelp:false,heroError:false,gap:20,radius:14,finished:false,values:blankValues(),mode:'form',editing:false,busy:false,error:'',issues:[]};
   const query=new URLSearchParams(location.search),chosen=query.get('lang');
   let draft=null;try{draft=restoreDraft(localStorage);}catch{}
-  if(draft){Object.assign(model,draft);model.preScreen=false;}
+  if(draft){Object.assign(model,draft);model.preScreen=model.acknowledgementVersion!==ACKNOWLEDGEMENT_VERSION;}
   if(LANGUAGES.includes(chosen))model.lang=chosen;
   if(query.get('mode')==='lookup'){model.mode='lookup';model.preScreen=false;}
   if(query.get('receipt')==='1'){
@@ -67,7 +68,16 @@ root.querySelectorAll('.ww-product').forEach((product,index)=>{
     else{Object.assign(track.style,{left:Math.min(points[0].x,points[4].x)+'px',top:(points[0].y-(model.design==='panorama'?3:18))+'px',width:Math.abs(points[4].x-points[0].x)+'px',height:'2px'});}
     if(animate)marker.classList.add('ww-motion-travelling');
   }
-  function introScreen(){return `<main class="ww-main ww-welcome"><p class="ww-kicker">${esc(t('season'))}</p><h1 class="ww-title" tabindex="-1">${esc(t('beforeTitle'))}</h1><p class="ww-welcome-lead">${esc(t('beforeLead'))}</p><section class="ww-benchmarks" aria-label="${esc(t('anticipated'))}"><h2>${esc(t('anticipated'))}</h2><div class="ww-benchmark-grid"><div><bdi>2,500,000</bdi><span>${esc(t('killsBenchmark'))}</span></div><div><bdi>100</bdi><span>${esc(t('professionBenchmark'))}</span></div></div></section><section class="ww-welcome-copy"><h2>${esc(t('belowTitle'))}</h2><p>${esc(t('belowBody'))}</p></section><div class="ww-demand-note">${icon('users')}<p>${esc(t('demandBody'))}</p></div><div class="ww-welcome-actions"><button class="ww-button" type="button" data-action="start">${esc(t('beginApplication'))}</button></div></main>`;}
+  function acknowledgementScreen(){
+    const a=acknowledgementCopy[model.lang]||acknowledgementCopy.en;
+    return `<section class="ww-acknowledgement" aria-labelledby="${id('ack-title')}"><h2 id="${id('ack-title')}">${esc(a.title)}</h2><p>${esc(a.lead)}</p><ul id="${id('ack-points')}">${a.items.map(item=>`<li>${esc(item)}</li>`).join('')}</ul><label class="ww-acknowledgement-check" for="${id('acknowledgement')}"><input id="${id('acknowledgement')}" type="checkbox" data-acknowledgement required aria-describedby="${id('ack-points')} ${id('ack-error')}" ${model.acknowledgementVersion===ACKNOWLEDGEMENT_VERSION?'checked':''}><span>${esc(a.label)}</span></label><p id="${id('ack-error')}" class="ww-field-error" role="alert" ${model.acknowledgementError?'':'hidden'}>${esc(a.error)}</p></section>`;
+  }
+  function requireAcknowledgement(){
+    if(model.acknowledgementVersion===ACKNOWLEDGEMENT_VERSION)return true;
+    model.preScreen=true;model.acknowledgementError=true;render();
+    product.querySelector('[data-acknowledgement]')?.focus();return false;
+  }
+  function introScreen(){return `<main class="ww-main ww-welcome"><p class="ww-kicker">${esc(t('season'))}</p><h1 class="ww-title" tabindex="-1">${esc(t('beforeTitle'))}</h1><p class="ww-welcome-lead">${esc(t('beforeLead'))}</p>${acknowledgementScreen()}<section class="ww-benchmarks" aria-label="${esc(t('anticipated'))}"><h2>${esc(t('anticipated'))}</h2><div class="ww-benchmark-grid"><div><bdi>2,500,000</bdi><span>${esc((acknowledgementCopy[model.lang]||acknowledgementCopy.en).kills)}</span></div><div><bdi>100</bdi><span>${esc(t('professionBenchmark'))}</span></div></div></section><section class="ww-welcome-copy"><h2>${esc(t('belowTitle'))}</h2><p>${esc(t('belowBody'))}</p></section><div class="ww-demand-note">${icon('users')}<p>${esc(t('demandBody'))}</p></div><div class="ww-welcome-actions"><button class="ww-button" type="button" data-action="start">${esc(t('beginApplication'))}</button></div></main>`;}
   function input(key,label,placeholder='',required=true,type='text',full=false){
     const hasHelp=key==='profession'||key==='kills';
     const helpOpen=key==='profession'?model.professionHelp:model.killsHelp;
@@ -153,7 +163,7 @@ root.querySelectorAll('.ww-product').forEach((product,index)=>{
     finally{model.busy=false;render();product.querySelector('h1')?.focus({preventScroll:true});}
   }
   async function submitApplication(){
-    if(model.busy)return;
+    if(model.busy||!requireAcknowledgement())return;
     const issues=validate(model.values);if(issues.length){showIssues(issues);return;}
     model.applicationId ||= 'APP-'+crypto.randomUUID().toUpperCase();
     model.submissionToken ||= crypto.randomUUID().replace(/-/g,'');
@@ -213,11 +223,11 @@ root.querySelectorAll('.ww-product').forEach((product,index)=>{
       try{await navigator.clipboard.writeText(model.confirmationCode);model.copied=true;render();product.querySelector('[data-action=copy-code]')?.focus();}catch{const code=product.querySelector('.ww-receipt-code');if(code){code.focus();const range=document.createRange();range.selectNodeContents(code);const selection=window.getSelection();selection.removeAllRanges();selection.addRange(range);product.querySelector('.ww-receipt-feedback').textContent=(receiptCopy[model.lang]||receiptCopy.en).copyFallback;}}return;
     }
     if(action==='lookup'){model.mode='lookup';model.lookupCode=model.confirmationCode||'';model.error='';render();return;}
-    if(action==='edit'){model.mode='form';model.step=0;model.preScreen=false;persist();render();return;}
+    if(action==='edit'){model.mode='form';model.step=0;model.preScreen=model.acknowledgementVersion!==ACKNOWLEDGEMENT_VERSION;persist();render();return;}
     if(action==='add-member'){if(model.values.members.length<40)model.values.members.push({name:'',alliance:'',server:''});persist();render();return;}
     if(button.dataset.removeMember!==undefined){model.values.members.splice(Number(button.dataset.removeMember),1);persist();render();return;}
     model.previous=model.preScreen?0:model.step+1;model.error='';model.issues=[];
-    if(action==='start'){model.preScreen=false;model.step=0;}
+    if(action==='start'){if(!requireAcknowledgement())return;model.preScreen=false;model.step=0;}
     else if(action==='intro'){model.preScreen=true;}
     else if(button.dataset.step!==undefined){
       const target=Number(button.dataset.step),issues=validate(model.values).filter(x=>x.step<target);
@@ -261,6 +271,12 @@ root.querySelectorAll('.ww-product').forEach((product,index)=>{
     persist();
   });
   product.addEventListener('change',event=>{
+    if(event.target.matches('[data-acknowledgement]')){
+      model.acknowledgementVersion=event.target.checked?ACKNOWLEDGEMENT_VERSION:'';
+      model.acknowledgementError=false;
+      const error=product.querySelector('#'+id('ack-error'));if(error)error.hidden=true;
+      persist();return;
+    }
     if(event.target.dataset.action==='language'){model.lang=event.target.value;persist();render();}
     else if(event.target.dataset.value==='withGroup'){model.values.withGroup=event.target.value;persist();render();}
     else if(event.target.dataset.value){model.values[event.target.dataset.value]=event.target.value;model.editRequestId='';refreshReviewValues();persist();}

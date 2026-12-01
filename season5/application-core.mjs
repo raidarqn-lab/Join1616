@@ -65,6 +65,6 @@ export function restoreDraft(storage){
  }catch{return null;}
 }
 export function saveDraft(storage,model){
- const {values,lang,step,applicationId,submissionToken,confirmationCode,editing,editRevision,editRequestId}=model;
- try{storage.setItem(DRAFT_KEY,JSON.stringify({transferWindow:5,values,lang,step,applicationId,submissionToken,confirmationCode,editing,editRevision,editRequestId}));}catch{}
+ const {values,lang,step,applicationId,submissionToken,confirmationCode,editing,editRevision,editRequestId,acknowledgementVersion}=model;
+ try{storage.setItem(DRAFT_KEY,JSON.stringify({transferWindow:5,values,lang,step,applicationId,submissionToken,confirmationCode,editing,editRevision,editRequestId,acknowledgementVersion}));}catch{}
 }
