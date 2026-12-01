@@ -1,4 +1,4 @@
-import {alliancePreferences,preferenceCopy,preferenceLabel} from './alliance-preference.mjs?v=20261130-wae2';
+import {alliancePreferences,preferenceCopy,preferenceLabel} from './alliance-preference.mjs?v=20261130-wae2-name';
 import {renderReceipt,receiptCopy} from './receipt.mjs?v=20261130-compact-poster';
 import {LANGUAGES,DRAFT_KEY,CODE,blankValues,validate,payloadFor,valuesFrom,restoreDraft,saveDraft} from './application-core.mjs?v=20261130-panorama';
 import {uiCopy} from './ui-copy.mjs?v=20261130-friend-referral';

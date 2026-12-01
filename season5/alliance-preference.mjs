@@ -10,7 +10,7 @@ export const alliancePreferences=[
   ],
   [
     "WaE2",
-    "WaE2"
+    "[WaE2] We Are Exhausted"
   ],
   [
     "[NvEM] Nova Emerald",
@@ -99,4 +99,4 @@ export const preferenceCopy={
     "noAlliancePreference": "Keine Präferenz"
   }
 };
-export function preferenceLabel(value,lang='en'){const copy=preferenceCopy[lang]||preferenceCopy.en;return value==='No preference'?copy.noAlliancePreference:value==='OTHER / NOT LISTED'?copy.otherNotListed:allianceLabel(value);}
+export function preferenceLabel(value,lang='en'){const copy=preferenceCopy[lang]||preferenceCopy.en;return value==='No preference'?copy.noAlliancePreference:value==='OTHER / NOT LISTED'?copy.otherNotListed:(alliancePreferences.find(([key])=>key===value)?.[1]??allianceLabel(value));}
