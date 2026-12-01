@@ -1,18 +1,45 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#FFF4DE"><meta name="description" content="Meet Raid, your disco cowgirl transfer guide. Choose your language and begin your journey to 1616."><title>Join 1616 · Season 5</title><link rel="preload" as="image" href="season5/assets/saloon-wide.png"><link rel="preload" as="image" href="season5/assets/raid-smooth-walk-0.webp"><link rel="preload" as="image" href="season5/assets/raid-smooth-hat-2.webp"><link rel="stylesheet" href="season5/styles.css?v=20261128-gold-copy"><link rel="stylesheet" href="season5/hanging.css?v=early-signs-2"><link rel="stylesheet" href="season5/motion.css?v=early-signs-2"><script src="season5/saloon-video.js" defer></script><link rel="stylesheet" href="season5/music.css"><script src="season5/music.js?v=20261130-saloon" defer></script><script src="season5/app.js?v=early-signs-2" defer></script><style>.saloon-film{position:absolute;inset:0;width:100%;height:100%;object-fit:fill;pointer-events:none;opacity:0}.video-ready .saloon-film{opacity:1}.video-ready .scene-bg,.video-ready .character,.video-ready .door{visibility:hidden}.hanging .language{animation:sign-breeze 6s ease-in-out infinite}.hanging .language:nth-child(even){animation-delay:-2s}.hanging .language:hover,.hanging .language:focus-visible{animation-play-state:paused}.hanging .language[aria-pressed=true]{background:linear-gradient(100deg,#f4d7a5,#e7bd80 50%,#f3d6a6);color:#33231f;border-color:#ae783f}@keyframes sign-breeze{0%,100%{transform:rotate(-1.2deg)}50%{transform:rotate(1.2deg)}}@media(prefers-reduced-motion:reduce){.hanging .language{animation:none}}.lantern-glow{position:absolute;z-index:2;top:44%;width:13.8%;height:24.5%;transform:translate(-50%,-50%);pointer-events:none;mix-blend-mode:screen;background:radial-gradient(ellipse,rgba(255,236,165,.88) 0%,rgba(255,198,79,.55) 10%,rgba(255,162,39,.25) 32%,rgba(255,153,25,.09) 53%,transparent 72%);animation:lantern-flicker 4.7s linear infinite}.lantern-left{left:18.54%}.lantern-right{left:44.32%;animation-duration:5.9s;animation-delay:-2.3s}@keyframes lantern-flicker{0%,100%{opacity:.68}8%{opacity:.94}13%{opacity:.56}20%{opacity:.86}26%{opacity:.72}32%{opacity:.97}38%{opacity:.52}44%{opacity:.84}55%{opacity:.66}62%{opacity:1}69%{opacity:.73}74%{opacity:.91}82%{opacity:.55}91%{opacity:.87}}@media(prefers-reduced-motion:reduce){.lantern-glow{animation:none;opacity:.65}}</style></head>
-<body data-concept="hanging" class="hanging">
-<a class="skip-link" href="#choose-language">Skip to language selection</a>
+<html lang="en">
+<head>
+ <meta charset="utf-8">
+ <meta name="viewport" content="width=device-width, initial-scale=1">
+ <meta name="theme-color" content="#242725">
+ <meta name="description" content="Join 1616 for Season 5. Choose your language, meet the frontier crew, start a transfer application, or view and edit an existing application.">
+ <title>Join 1616 · Season 5</title>
+ <link rel="canonical" href="https://join1616.com/">
+ <link rel="preconnect" href="https://fonts.googleapis.com">
+ <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+ <link href="https://fonts.googleapis.com/css2?family=Bungee&family=Source+Sans+3:wght@400;500;600;700&display=swap" rel="stylesheet">
+ <link rel="preload" as="image" href="season5/cinema/scene-01.jpg">
+ <link rel="stylesheet" href="season5/cinema/homepage.css?v=20261130-cinema">
+ <script src="season5/cinema/homepage.js?v=20261130-cinema" defer></script>
+</head>
+<body>
+ <main>
+  <div id="frontier-cinema" class="paused awaiting-language" aria-label="Frontier 1616 saloon welcome">
+ <header class="fc-header"><strong>JOIN 1616</strong><span>SEASON 5</span><button type="button" class="fc-skip cursor-interaction">Skip intro ↓</button></header>
+ <section class="fc-screen" aria-label="Eight-scene saloon story">
+  <div class="fc-images"></div><div class="fc-vignette"></div><div class="fc-smoke" aria-hidden="true"></div><div class="fc-smoke second" aria-hidden="true"></div><div class="fc-dust" aria-hidden="true"></div>
+  <div class="fc-opening"><small>THE FRONTIER IS CALLING</small><h1>Every legend<br>starts somewhere.</h1></div>
+  <div class="fc-bubble" hidden>Now folks, if you play your cards right…</div>
+  <div class="fc-ending" hidden><small>FRONTIER 1616</small><h2>Pull up a chair.</h2></div>
+  <button type="button" class="fc-arrow fc-prev cursor-interaction" aria-label="Previous scene" hidden>‹</button>
+  <button type="button" class="fc-arrow fc-next cursor-interaction" aria-label="Next scene" hidden>›</button>
+  <div class="fc-controls"><span class="fc-count">01 / 08</span><span class="fc-scene-label">Outside the saloon</span><button type="button" class="fc-play cursor-interaction">Pause</button><button type="button" class="fc-replay cursor-interaction" aria-label="Replay story">Replay</button></div>
+ </section>
+ <section class="fc-welcome" aria-label="Choose your language">
+  <h2 class="fc-welcome-title">There’s a seat at our table.</h2>
+  <div class="fc-languages" role="group" aria-label="Select your language"></div>
+  <p class="fc-language-prompt">Select a language to continue your journey.</p><p class="fc-selection" role="status"></p>
+  <div class="fc-application-actions" hidden>
+   <a class="fc-apply cursor-interaction" href="application.html?lang=en">Start a new application</a>
+   <a class="fc-edit cursor-interaction" href="application.html?mode=lookup&amp;lang=en">View or edit application</a>
+   <p class="fc-code-help">Use your confirmation code to view or edit your application.</p>
+  </div>
+ </section>
+</div>
 
-
-<main class="hero" id="main"><header class="site-header"><a class="brand" href="./" aria-label="Join 1616 home"><span class="brand-mark"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 3 2.8 5.7 6.2.9-4.5 4.4 1.1 6.2-5.6-3-5.6 3 1.1-6.2L3 9.6l6.2-.9Z"/></svg></span>Join 1616</a><div class="header-right"><button class="music-toggle" type="button" aria-label="Play saloon music" aria-pressed="false">♫ Play music</button><span class="season">Season 05 / Golden Frontier</span></div></header>
-<section class="intro" aria-labelledby="hero-title">
-<div class="eyebrow">Season 5 · The Golden Frontier</div><h1 class="headline" id="hero-title">Join <br><span>1616</span></h1>
-<div class="language-step" id="choose-language"><div class="dialogue"><p class="greeting"><strong>Howdy, partner.</strong></p><p class="invitation" id="language-instruction"><span class="invitation-phrase">Please select a language</span> <span class="invitation-phrase">to continue your journey.</span></p></div><div class="languages" role="group" aria-labelledby="language-instruction"></div><p class="language-footer">A new season. Your next adventure.</p></div>
-<section class="welcome-step" aria-label="Your next step" hidden><span class="badge-language"></span><h2 tabindex="-1"></h2><p class="welcome-sub"></p><a class="choice" href="application.html?mode=lookup"><strong></strong><span></span></a><a class="choice secondary" href="application.html?mode=lookup"><strong></strong><span></span></a><p class="handoff-note"></p><button class="back-language" type="button"></button></section>
-</section>
-<section class="visual" aria-label="Raid steps outside the saloon"><div class="star-field" aria-hidden="true"></div><div class="scene-wrap"><div class="scene" role="img" aria-label="Raid, a tall red-haired cowgirl in a turquoise rhinestone suit and silver boots, walks through swinging saloon doors and tips her hat. Two cowboys wearing bandanas over their mouths follow her out and tip their hats."><div class="scene-stage"><video class="saloon-film" src="season5/assets/saloon-entrance.webm" muted playsinline preload="auto" aria-hidden="true"></video><span class="lantern-glow lantern-left" aria-hidden="true"></span><span class="lantern-glow lantern-right" aria-hidden="true"></span><img class="scene-bg" src="season5/assets/saloon-wide.png" alt="" width="1672" height="941"><div class="character" aria-hidden="true"></div><div class="door door-left" aria-hidden="true"></div><div class="door door-right" aria-hidden="true"></div><span class="spark one" aria-hidden="true">✦</span><span class="spark two" aria-hidden="true">✧</span><span class="spark three" aria-hidden="true">✦</span></div></div></div><div class="scene-caption"><div class="scene-buttons"><button class="scene-control skip" type="button" hidden>Skip intro</button><button class="scene-control replay" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 10a9 9 0 1 1 2 8M3 4v6h6"/></svg>Replay entrance</button></div></div></section>
-</main>
-<footer class="footer"><span class="footer-note"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 3 2.8 5.7 6.2.9-4.5 4.4 1.1 6.2-5.6-3-5.6 3 1.1-6.2L3 9.6l6.2-.9Z"/></svg><span>Good company. A whole new frontier.</span></span><a href="application.html?mode=lookup">Already applied? View your status</a></footer>
-<audio id="saloon-music" src="season5/assets/saloon-music.wav" autoplay loop preload="auto" playsinline></audio>
-<noscript><p style="padding:24px;text-align:center">Please enable JavaScript to choose a language, or <a href="application.html?mode=lookup">continue to Join 1616</a>.</p></noscript>
-</body></html>
+ </main>
+ <noscript><p>Please enable JavaScript to view the saloon story. You can still <a href="application.html?lang=en">start an application</a> or <a href="application.html?mode=lookup&amp;lang=en">view or edit your application</a>.</p></noscript>
+</body>
+</html>
