@@ -20,7 +20,8 @@ export function parseKills(value){
 }
 export function validate(values){
  const issues=[];const bad=(field,key,step)=>issues.push({field,key,step});
- if(!/^[1-9]\d{0,5}$/.test(digits(values.server).trim()))bad('server','numberError',0);
+ if(whole(values.server,{positive:true})==='1616')bad('server','currentServerDestination',0);
+ else if(!/^[1-9]\d{0,5}$/.test(digits(values.server).trim()))bad('server','numberError',0);
  for(const field of ['username','alliance'])if(!String(values[field]||'').trim()||values[field].length>200)bad(field,'requiredError',0);
  if(whole(values.hero,{positive:true})===null)bad('hero','heroFullError',1);
  if(whole(values.profession)===null||Number(whole(values.profession))>9999)bad('profession','numberError',1);
