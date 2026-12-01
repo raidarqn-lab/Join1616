@@ -27,58 +27,6 @@ export const alliancePreferences=[
   [
     "[bnhH] CrystalGuardians",
     "[bnhH] CrystalGuardians"
-  ],
-  [
-    "[VGDs] AVENGERs",
-    "[VGDs] AVENGERs"
-  ],
-  [
-    "[N201] MexAlliance",
-    "[N201] MexAlliance"
-  ],
-  [
-    "[BR1c] LEGACY KING",
-    "[BR1c] LEGACY KING"
-  ],
-  [
-    "[di82] Diamond",
-    "[di82] Diamond"
-  ],
-  [
-    "[U5AN] Lane Eyre",
-    "[U5AN] Lane Eyre"
-  ],
-  [
-    "[2T2c] TooTired2Care",
-    "[2T2c] TooTired2Care"
-  ],
-  [
-    "[KIRN] KASTIRONs",
-    "[KIRN] KASTIRONs"
-  ],
-  [
-    "[oriz] Orizaba",
-    "[oriz] Orizaba"
-  ],
-  [
-    "[yykk] AmanssaLoko",
-    "[yykk] AmanssaLoko"
-  ],
-  [
-    "[0920] 시모구",
-    "[0920] 시모구"
-  ],
-  [
-    "[L1Fe] Eternal Life",
-    "[L1Fe] Eternal Life"
-  ],
-  [
-    "[NG25] Los muchos",
-    "[NG25] Los muchos"
-  ],
-  [
-    "OTHER / NOT LISTED",
-    "Other / not listed"
   ]
 ];
 export const preferenceCopy={
