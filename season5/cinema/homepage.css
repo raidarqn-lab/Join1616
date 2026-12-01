@@ -70,7 +70,7 @@ html{background:#f5ead6}body{margin:0}button,a{touch-action:manipulation}button{
 #frontier-cinema .fc-screen {
   aspect-ratio:auto;
   overflow:clip;
-  height:clamp(280px,33.333333vw,calc(100svh - 280px));
+  height:clamp(280px,33.333333vw,calc(100svh - 300px));
   max-height:none;
 }
 #frontier-cinema .fc-shot img {
@@ -82,9 +82,9 @@ html{background:#f5ead6}body{margin:0}button,a{touch-action:manipulation}button{
   will-change:auto;
 }
 #frontier-cinema .fc-card-shot img { object-position:center bottom; }
-#frontier-cinema .fc-welcome { margin-top:-44px; padding-bottom:10px; }
+#frontier-cinema .fc-welcome { margin-top:-55px; padding-bottom:10px; }
 #frontier-cinema .fc-languages { padding:4px 0 8px; }
-#frontier-cinema .fc-languages button { height:112px; padding:26px 6px 20px; }
+#frontier-cinema .fc-languages button { max-width:98px; height:auto; aspect-ratio:5/7; padding:26px 6px 20px; }
 #frontier-cinema .fc-language-prompt { margin:2px 0 0; line-height:20px; }
 #frontier-cinema .fc-application-actions { margin-top:10px; gap:8px; }
 #frontier-cinema .fc-application-actions a { min-height:44px; padding:9px 16px; }
@@ -115,7 +115,7 @@ html{background:#f5ead6}body{margin:0}button,a{touch-action:manipulation}button{
   #frontier-cinema .fc-skip { grid-column:auto; justify-self:end; }
   #frontier-cinema .fc-welcome { margin-top:-24px; padding-bottom:8px; }
   #frontier-cinema .fc-languages { gap:8px; }
-  #frontier-cinema .fc-languages button { height:88px; padding:20px 3px 16px; }
+  #frontier-cinema .fc-languages button { max-width:88px; height:auto; aspect-ratio:5/7; padding:20px 3px 16px; }
   #frontier-cinema .fc-card-suit { font-size:21px; }
   #frontier-cinema .fc-card-face { gap:3px; }
   #frontier-cinema .fc-language-prompt { font-size:13px; line-height:18px; }
