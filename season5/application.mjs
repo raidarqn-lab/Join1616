@@ -1,7 +1,7 @@
 import {alliancePreferences,preferenceCopy,preferenceLabel} from './alliance-preference.mjs?v=20261130-wae2-name';
 import {renderReceipt,receiptCopy} from './receipt.mjs?v=20261130-compact-poster';
 import {LANGUAGES,DRAFT_KEY,CODE,blankValues,validate,payloadFor,valuesFrom,restoreDraft,saveDraft} from './application-core.mjs?v=20261130-current-server';
-import {uiCopy} from './ui-copy.mjs?v=20261130-current-server';
+import {uiCopy} from './ui-copy.mjs?v=20261130-review-edit';
 import {sendPublicIntake} from './transport.mjs';
 import {config} from './config.mjs';
 import {icon} from './icons.mjs';
@@ -74,7 +74,7 @@ root.querySelectorAll('.ww-product').forEach((product,index)=>{
     const labelHtml=`<label for="${id(key)}">${esc(t(label))}${required?' <span class="ww-required">*</span>':['referrer','referrerAlliance'].includes(key)?' <span>'+esc(t('optional'))+'</span>':''}</label>`;
     const heading=hasHelp?`<div class="ww-power-label">${labelHtml}<button type="button" class="ww-help-button" data-action="help-${key}" aria-expanded="${helpOpen}" aria-controls="${id(key+'-help')}">${icon('circle-help')}${esc(t('howToFind'))}</button></div>`:labelHtml;
     const guidance=hasHelp?`<div class="ww-help ww-stat-help" id="${id(key+'-help')}" ${helpOpen?'':'hidden'}><ol>${[1,2,3].map(n=>`<li>${esc(t(key+'Help'+n))}</li>`).join('')}</ol><p class="ww-help-note">${esc(t(key+'HelpTip'))}</p></div>`:'';
-    return `<div class="ww-field ${full?'ww-full':''}">${heading}<input id="${id(key)}" name="${key}" data-value="${key}" ${['username','alliance'].includes(key)?`aria-describedby="${id('identity-notice')}"`:''} type="${type}" ${['profession','hero','expected'].includes(key)?'inputmode="numeric"':key==='kills'?'inputmode="text" dir="ltr" spellcheck="false" autocomplete="off"':''} value="${esc(model.values[key])}" placeholder="${esc(placeholder)}" ${required?'aria-required="true"':''} ${key==='kills'||hasHelp&&helpOpen?`aria-describedby="${[key==='kills'?id('kills-format'):'',hasHelp&&helpOpen?id(key+'-help'):''].filter(Boolean).join(' ')}"`:''}>${key==='kills'?`<small id="${id('kills-format')}">${esc(t('killsDisplayHint'))}</small>`:''}${guidance}</div>`;
+    return `<div class="ww-field ${full?'ww-full':''}">${heading}<input id="${id(key)}" name="${key}" data-value="${key}" ${['username','alliance'].includes(key)&&model.step===0?`aria-describedby="${id('identity-notice')}"`:''} type="${type}" ${['profession','hero','expected'].includes(key)?'inputmode="numeric"':key==='kills'?'inputmode="text" dir="ltr" spellcheck="false" autocomplete="off"':''} value="${esc(model.values[key])}" placeholder="${esc(placeholder)}" ${required?'aria-required="true"':''} ${key==='kills'||hasHelp&&helpOpen?`aria-describedby="${[key==='kills'?id('kills-format'):'',hasHelp&&helpOpen?id(key+'-help'):''].filter(Boolean).join(' ')}"`:''}>${key==='kills'?`<small id="${id('kills-format')}">${esc(t('killsDisplayHint'))}</small>`:''}${guidance}</div>`;
   }
   function choice(key,options){return options.map(([value,label])=>`<label class="ww-seat-choice"><input type="radio" name="${id(key)}" data-value="${key}" value="${value}" ${model.values[key]===value?'checked':''}>${esc(t(label))}</label>`).join('');}
   function guide(){return `<div class="ww-help" ${model.help?'':'hidden'} id="${id('help')}"><ol>${[1,2,3,4].map(n=>`<li>${esc(t('heroHelp'+n))}</li>`).join('')}</ol><div class="ww-help-number"><span>${esc(t('heroGuideRow'))}<br><small>${esc(t('heroGuideUse'))}</small></span><bdi>110,203,377</bdi></div><p class="ww-help-note">${esc(t('heroGuideExample'))}</p><p class="ww-help-note">${esc(t('heroGuideTip'))}</p></div>`;}
@@ -86,19 +86,44 @@ root.querySelectorAll('.ww-product').forEach((product,index)=>{
     const legacy=current&&!options.some(([value])=>value===current)?`<option value="${esc(current)}" selected hidden disabled>${esc(preferenceLabel(current,model.lang))}</option>`:'';
     return `<div class="ww-field ww-full ${preferred?'ww-alliance-preference':''}"><label for="${id(key)}">${esc(t(label))} <span>${esc(t('optional'))}</span></label><select id="${id(key)}" data-value="${key}" name="${preferred?'preferred1616Alliance':key}" ${preferred?`aria-describedby="${id('preference-note')}"`:''}>${legacy}${options.map(([value,label])=>`<option value="${esc(value)}" ${value===current?'selected':''}>${esc(label)}</option>`).join('')}</select>${preferred?`<small id="${id('preference-note')}">${esc(t('alliancePreferenceDisclaimer'))}</small>`:''}</div>`;
   }
+  function serverField(){return `<div class="ww-field ww-full"><label for="${id('server')}">${esc(t('currentServer'))} <span class="ww-required">*</span></label><input id="${id('server')}" data-value="server" type="text" inputmode="numeric" dir="ltr" maxlength="6" value="${esc(model.values.server)}" placeholder="${esc(t('currentServerPlaceholder'))}" aria-required="true" aria-describedby="${id('server-hint')} ${id('server-error')}"><small id="${id('server-hint')}">${esc(t('currentServerHint'))}</small><small id="${id('server-error')}" class="ww-field-error" aria-live="polite" hidden></small></div>`;}
+  function heroField(){return `<div class="ww-field ww-full ww-hero-priority"><div class="ww-power-label"><label for="${id('hero')}">${esc(t('totalHeroPower'))} <span class="ww-required">*</span></label><button type="button" class="ww-help-button" data-action="help" aria-expanded="${model.help}" aria-controls="${id('help')}">${icon('circle-help')}${esc(t('howToFind'))}</button></div><div class="ww-accuracy-warning" id="${id('hero-accuracy')}" role="note">${icon('triangle-alert')}<div><strong>${esc(t('heroAccuracyTitle'))}</strong><p>${esc(t('heroAccuracyBody'))}</p></div></div><input id="${id('hero')}" data-value="hero" type="text" inputmode="numeric" dir="ltr" placeholder="000,000,000" autocomplete="off" spellcheck="false" value="${esc(model.values.hero)}" aria-describedby="${id('hero-accuracy')} ${id('hero-hint')} ${id('hero-format')} ${id('hero-error')}" aria-required="true" aria-invalid="${model.heroError}"><small id="${id('hero-hint')}">${esc(t('heroPowerHelp'))}</small><small id="${id('hero-format')}">${esc(t('heroFormat'))}</small><p class="ww-hero-error" id="${id('hero-error')}" role="alert" ${model.heroError?'':'hidden'}>${esc(t('heroFullError'))}</p>${guide()}</div>`;}
+  function reviewControl(key,label){
+    if(key==='server')return serverField();
+    if(key==='hero')return heroField();
+    if(key==='preferredAlliance'||key==='referrerAlliance')return allianceField(key,label);
+    if(key==='withGroup')return `<fieldset class="ww-seat"><legend>${esc(t('transferWithGroup'))}</legend><div class="ww-seat-options">${choice('withGroup',[['yes','yes'],['no','no'],['unsure','unsure']])}</div></fieldset>`;
+    if(key==='members')return membersFields();
+    if(key==='comments')return `<div class="ww-field"><label for="${id(key)}">${esc(t(label))} <span>${esc(t('optional'))}</span></label><textarea id="${id(key)}" data-value="${key}">${esc(model.values[key])}</textarea></div>`;
+    return input(key,label,key==='profession'?t('professionExample'):key==='kills'?t('killsExample'):'',!['expected','referrer'].includes(key),'text',true);
+  }
+  function reviewValue(key){
+    if(key==='withGroup')return t(model.values.withGroup);
+    if(key==='members')return model.values.members.map(m=>[m.name,m.alliance,m.server].filter(Boolean).join(' · ')).join('\n')||t('notProvided');
+    return (['preferredAlliance','referrerAlliance'].includes(key)?preferenceLabel(model.values[key],model.lang):model.values[key])||t('notProvided');
+  }
+  function reviewFields(){
+    const rows=[['hero','totalHeroPower'],['username','username'],['alliance','allianceTag'],['server','currentServer'],['profession','professionLevel'],['kills','killCount'],['withGroup','transferWithGroup'],...(model.values.withGroup==='yes'?[['groupName','transferGroupNameShort'],['expected','expectedAdditionalPlayers'],['members','groupMembers']]:[]),['preferredAlliance','alliancePreferenceReview'],['referrer','referrerUsername'],['referrerAlliance','referrerAlliance'],['comments','comments']];
+    return `<div class="ww-review-editable">${rows.map(([key,label])=>`<details class="ww-review-answer" data-review-key="${key}"><summary><span class="ww-review-question">${esc(t(label))}</span><strong data-review-value="${key}">${esc(reviewValue(key))}</strong><span class="ww-review-edit-label">${esc(t('edit'))}</span></summary><div class="ww-review-editor">${reviewControl(key,label)}</div></details>`).join('')}</div><p class="ww-editing-code ww-editing-reminder">${esc(t('editingCodeNote'))}</p>`;
+  }
+  function refreshReviewValues(){
+    for(const value of product.querySelectorAll('[data-review-value]'))value.textContent=reviewValue(value.dataset.reviewValue);
+  }
   function fields(){
-    if(model.step===0)return `<div class="ww-fields"><div class="ww-field ww-full"><label for="${id('server')}">${esc(t('currentServer'))} <span class="ww-required">*</span></label><input id="${id('server')}" data-value="server" type="text" inputmode="numeric" dir="ltr" maxlength="6" value="${esc(model.values.server)}" placeholder="${esc(t('currentServerPlaceholder'))}" aria-required="true" aria-describedby="${id('server-hint')} ${id('server-error')}"><small id="${id('server-hint')}">${esc(t('currentServerHint'))}</small><small id="${id('server-error')}" class="ww-field-error" aria-live="polite" hidden></small></div>${input('username','username','',true,'text',true)}${input('alliance','allianceTag','',true,'text',true)}<div class="ww-accuracy-warning ww-identity-notice ww-full" id="${id('identity-notice')}" role="note">${icon('triangle-alert')}<div><strong>${esc(t('identityNoticeTitle'))}</strong><p>${esc(t('identityNoticeBody'))}</p><p class="ww-editing-code">${esc(t('editingCodeNote'))}</p><p class="ww-identity-risk">${esc(t('identityNoticeRisk'))}</p></div></div></div>`;
-    if(model.step===1)return `<div class="ww-fields"><div class="ww-field ww-full ww-hero-priority"><div class="ww-power-label"><label for="${id('hero')}">${esc(t('totalHeroPower'))} <span class="ww-required">*</span></label><button type="button" class="ww-help-button" data-action="help" aria-expanded="${model.help}" aria-controls="${id('help')}">${icon('circle-help')}${esc(t('howToFind'))}</button></div><div class="ww-accuracy-warning" id="${id('hero-accuracy')}" role="note">${icon('triangle-alert')}<div><strong>${esc(t('heroAccuracyTitle'))}</strong><p>${esc(t('heroAccuracyBody'))}</p></div></div><input id="${id('hero')}" data-value="hero" type="text" inputmode="numeric" dir="ltr" placeholder="000,000,000" autocomplete="off" spellcheck="false" value="${esc(model.values.hero)}" aria-describedby="${id('hero-accuracy')} ${id('hero-hint')} ${id('hero-format')} ${id('hero-error')}" aria-required="true" aria-invalid="${model.heroError}"><small id="${id('hero-hint')}">${esc(t('heroPowerHelp'))}</small><small id="${id('hero-format')}">${esc(t('heroFormat'))}</small><p class="ww-hero-error" id="${id('hero-error')}" role="alert" ${model.heroError?'':'hidden'}>${esc(t('heroFullError'))}</p>${guide()}</div>${input('profession','professionLevel',t('professionExample'))}${input('kills','killCount',t('killsExample'))}</div>`;
+    if(model.step===0)return `<div class="ww-fields">${serverField()}${input('username','username','',true,'text',true)}${input('alliance','allianceTag','',true,'text',true)}<div class="ww-accuracy-warning ww-identity-notice ww-full" id="${id('identity-notice')}" role="note">${icon('triangle-alert')}<div><strong>${esc(t('identityNoticeTitle'))}</strong><p>${esc(t('identityNoticeBody'))}</p><p class="ww-editing-code">${esc(t('editingCodeNote'))}</p><p class="ww-identity-risk">${esc(t('identityNoticeRisk'))}</p></div></div></div>`;
+    if(model.step===1)return `<div class="ww-fields">${heroField()}${input('profession','professionLevel',t('professionExample'))}${input('kills','killCount',t('killsExample'))}</div>`;
     if(model.step===2)return `<div class="ww-fields"><fieldset class="ww-seat ww-full"><legend>${esc(t('transferWithGroup'))}</legend><div class="ww-seat-options">${choice('withGroup',[['yes','yes'],['no','no'],['unsure','unsure']])}</div></fieldset>${model.values.withGroup==='yes'?input('groupName','transferGroupNameShort','',true,'text',true)+input('expected','expectedAdditionalPlayers','',false,'text',true)+`<p class="ww-full ww-intro">${esc(t('transferGroupNameHelp'))}</p>${membersFields()}`:''}</div>`;
     if(model.step===3)return `<div class="ww-fields">${allianceField()}${input('referrer','friendReferralQuestion','',false,'text',true)}${allianceField('referrerAlliance','referrerAlliance')}<div class="ww-field ww-full"><label for="${id('comments')}">${esc(t('comments'))} <span>${esc(t('optional'))}</span></label><textarea id="${id('comments')}" data-value="comments">${esc(model.values.comments)}</textarea></div></div>`;
-    return `<div class="ww-review">${[['hero','totalHeroPower'],['username','username'],['alliance','allianceTag'],['server','currentServer'],['profession','professionLevel'],['kills','killCount'],['groupName','transferGroupNameShort'],['expected','expectedAdditionalPlayers'],['preferredAlliance','alliancePreferenceReview'],['referrer','referrerUsername'],['referrerAlliance','referrerAlliance'],['comments','comments']].map(([key,label])=>`<div class="ww-review-row"><span>${esc(t(label))}</span><strong>${esc((['preferredAlliance','referrerAlliance'].includes(key)?preferenceLabel(model.values[key],model.lang):model.values[key])||t('notProvided'))}</strong></div>`).join('')}</div><p class="ww-editing-code ww-editing-reminder">${esc(t('editingCodeNote'))}</p>${model.values.withGroup==='yes'&&model.values.members.length?`<section><h2>${esc(t('groupMembers'))}</h2><ul>${model.values.members.map(m=>`<li>${esc(m.name)} · ${esc(m.alliance)} · ${esc(m.server)}</li>`).join('')}</ul></section>`:''}`;
+    return reviewFields();
   }
   function formScreen(){return `<main class="ww-main"><p class="ww-kicker">${esc(t('stepOfFive').replace('{step}',model.step+1))}</p><h1 class="ww-title" tabindex="-1">${esc(t(stepKeys[model.step]))}</h1><p class="ww-intro">${esc(t(['infoIntro','statsIntro','transferGroupIntro','additionalIntro','reviewIntro'][model.step]))}</p>${fields()}${notice()}<div class="ww-actions"><button class="ww-button ww-secondary" type="button" data-action="back" ${model.step===0?'disabled':''}>${esc(t('back'))}</button><button class="ww-button" type="button" data-action="next" ${model.busy?'disabled':''}>${esc(t(model.busy?'working':model.step===4?(model.editing?'saveChanges':'submitApplication'):'continue'))}</button></div><button class="ww-revisit" type="button" data-action="intro">${esc(t('revisitIntro'))}</button></main>`;}
   function render(){
+    const openAnswers=[...product.querySelectorAll('.ww-review-answer[open]')].map(el=>el.dataset.reviewKey);
     document.documentElement.lang=model.lang;document.documentElement.dir=model.lang==='ar'?'rtl':'ltr';product.lang=model.lang;product.dir=model.lang==='ar'?'rtl':'ltr';product.dataset.screen=model.mode==='receipt'?'receipt':model.preScreen?'intro':'form';product.dataset.step=String(model.step);
     product.style.setProperty('--ww-gap',model.gap+'px');product.style.setProperty('--ww-radius',model.radius+'px');
     product.innerHTML=`<header class="ww-header"><a class="ww-brand" href="./"><span class="ww-brand-emblem">${icon('star')}</span>Join 1616</a><div class="ww-header-tools"><a class="ww-status-link" href="application.html?mode=lookup&lang=${model.lang}">${esc(t('statusLink'))}</a><span class="ww-season">${esc(t('season'))}</span><select class="ww-language" data-action="language" aria-label="${esc(t('stepLanguage'))}">${languages.map(([code,label])=>`<option value="${code}" ${code===model.lang?'selected':''}>${label}</option>`).join('')}</select></div></header>${model.mode!=='receipt'?'<div class="ww-panorama-art" aria-hidden="true"><img src="season5/assets/panoramic-saloon.png" alt="" width="2172" height="724" fetchpriority="high"></div>':''}${model.progress!=='horseshoe'?progressNav():''}${model.design==='express'?`<div class="ww-ticket-banner"><div><p class="ww-route-sub">${esc(t('season'))}</p><div class="ww-route-title">${esc(t('expressTitle'))}</div></div><div class="ww-ticket-destination">${icon('train-front')}1616</div></div>`:''}<div class="ww-layout"><aside class="ww-aside"><div class="ww-aside-copy"><div class="ww-aside-heading">${esc(t('frontierTitle'))}</div><p class="ww-aside-caption">${esc(t('welcome'))}</p></div>${model.progress==='horseshoe'?progressNav():''}<div class="ww-aside-bottom"><div class="ww-sun">${icon('sun')}</div>${esc(t('trailNote'))}</div></aside>${model.mode==='lookup'?lookupScreen():model.mode==='receipt'?receiptScreen():model.mode==='status'?statusScreen():model.preScreen?introScreen():formScreen()}<aside class="ww-companion"><div class="ww-pinned-note"><div class="ww-note-icon">${icon('compass')}</div><h2 class="ww-note-title">${esc(t('noteTitle'))}</h2><p>${esc(t('trailNote'))}</p><p class="ww-signoff">Join 1616</p></div><div class="ww-companion-star">${icon('sparkles')}${icon('star')}${icon('sparkles')}</div></aside></div>`;
     if(globalThis.lucide)lucide.createIcons({attrs:{width:20,height:20}});
+    for(const key of openAnswers){const answer=product.querySelector(`[data-review-key="${key}"]`);if(answer)answer.open=true;}
     showFieldIssues();
     showServerIssue();
     if(model.mode==='status')showApplicationStatus(model.applicationStatus,model.lang);
@@ -143,14 +168,17 @@ root.querySelectorAll('.ww-product').forEach((product,index)=>{
     finally{model.busy=false;render();if(model.mode==='receipt')product.querySelector('h1')?.focus({preventScroll:true});}
   }
   function showIssues(issues){
-    model.issues=issues;model.step=issues[0].step;model.error=t('checkFields');render();
-    product.querySelector(`[data-value="${issues[0].field}"]`)?.focus();
+    model.issues=issues;if(model.step!==4)model.step=issues[0].step;model.error=t('checkFields');render();
+    const field=product.querySelector(`[data-value="${issues[0].field}"]`)||(issues[0].field==='members'?product.querySelector('[data-member]'):null);
+    const answer=field?.closest('details');if(answer)answer.open=true;
+    field?.focus();
   }
   function showFieldIssues(){
     for(const issue of model.issues||[]){
       if(issue.field==='server')continue;
+      if(issue.field==='members'){const group=product.querySelector('.ww-group-members');if(group){const answer=group.closest('details');if(answer)answer.open=true;const note=document.createElement('small');note.className='ww-field-error';note.textContent=t(issue.key);group.prepend(note);}continue;}
       const field=product.querySelector(`[data-value="${issue.field}"]`);
-      if(field){field.setAttribute('aria-invalid','true');const note=document.createElement('small');note.className='ww-field-error';note.textContent=t(issue.key);field.after(note);}
+      if(field){const answer=field.closest('details');if(answer)answer.open=true;field.setAttribute('aria-invalid','true');const note=document.createElement('small');note.className='ww-field-error';note.textContent=t(issue.key);field.after(note);}
     }
   }
   function showServerIssue(){
@@ -194,7 +222,7 @@ root.querySelectorAll('.ww-product').forEach((product,index)=>{
     const field=event.target;
     if(model.busy)return;
     if(field.matches('[data-code]')){model.lookupCode=field.value;return;}
-    if(field.dataset.member!==undefined){model.values.members[Number(field.dataset.member)][field.dataset.memberField]=field.value;model.editRequestId='';persist();return;}
+    if(field.dataset.member!==undefined){model.values.members[Number(field.dataset.member)][field.dataset.memberField]=field.value;model.editRequestId='';refreshReviewValues();persist();return;}
     model.editRequestId='';
     if(field.dataset.value==='hero'){
       const raw=normalizeHeroDigits(field.value);
@@ -212,12 +240,13 @@ root.querySelectorAll('.ww-product').forEach((product,index)=>{
       product.querySelector('.ww-hero-error').hidden=!model.heroError;
     }else if(field.dataset.value)model.values[field.dataset.value]=field.value;
     if(field.dataset.value==='server'){model.issues=(model.issues||[]).filter(x=>x.field!=='server');showServerIssue();}
+    refreshReviewValues();
     persist();
   });
   product.addEventListener('change',event=>{
     if(event.target.dataset.action==='language'){model.lang=event.target.value;persist();render();}
     else if(event.target.dataset.value==='withGroup'){model.values.withGroup=event.target.value;persist();render();}
-    else if(event.target.dataset.value){model.values[event.target.dataset.value]=event.target.value;persist();}
+    else if(event.target.dataset.value){model.values[event.target.dataset.value]=event.target.value;model.editRequestId='';refreshReviewValues();persist();}
   });
   render();
   const motionResize=new ResizeObserver(()=>positionProgress(false));motionResize.observe(product);
