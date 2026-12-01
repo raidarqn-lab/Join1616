@@ -63,3 +63,28 @@ html{background:#f5ead6}body{margin:0}button,a{touch-action:manipulation}button{
 @media(min-width:541px) and (max-height:760px){#frontier-cinema .fc-screen{max-height:350px}#frontier-cinema .fc-languages button{height:126px}#frontier-cinema .fc-welcome{padding-bottom:10px}#frontier-cinema .fc-application-actions{margin-top:8px}}
 @media(max-width:700px){#frontier-cinema .fc-languages{gap:6px}#frontier-cinema .fc-card-name{font-size:12px}}
 @media(max-width:540px){#frontier-cinema .fc-languages{gap:10px 8px;max-width:390px}#frontier-cinema .fc-languages button{max-width:88px}#frontier-cinema .fc-header{display:grid;grid-template-columns:auto 1fr auto;min-height:64px;padding:10px 12px;gap:7px}#frontier-cinema .fc-header strong{font-size:18px}#frontier-cinema .fc-header>span{font-size:9px}#frontier-cinema .fc-skip{grid-column:1/-1;justify-self:end}#frontier-cinema .fc-controls{font-size:11px}#frontier-cinema .fc-opening h1{font-size:24px}}
+
+/* Keep the complete character photographs visible in shallow and mobile frames. */
+#frontier-cinema .fc-people-shot::before {
+  content:"";
+  position:absolute;
+  inset:-24px;
+  background-image:var(--scene-image);
+  background-position:center;
+  background-size:cover;
+  filter:blur(20px) brightness(.38) grayscale(var(--mono,1)) sepia(.13);
+  pointer-events:none;
+}
+#frontier-cinema .fc-people-shot img {
+  position:relative;
+  display:block;
+  object-fit:contain;
+  object-position:center center;
+  animation:none!important;
+  transform:none!important;
+  will-change:auto;
+}
+#frontier-cinema .fc-people-shot .fc-hat-frame {
+  position:absolute;
+  inset:0;
+}

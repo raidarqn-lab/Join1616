@@ -4,6 +4,7 @@ const labels=['Outside the saloon','Inside the saloon','A cowboy’s welcome','T
 const durations=[4200,3500,5200,4800,3800,5200,7000,4200];const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;let current=0,playing=false,elapsed=0,last=0,frame,ended=false,started=false,welcoming=false;const imgs=root.querySelector('.fc-images');
 assets.forEach((src,i)=>{const shot=document.createElement('div');shot.className='fc-shot'+(i===0?' active':'');const img=document.createElement('img');img.decoding='async';img.src=src;img.alt=labels[i];shot.append(img);imgs.append(shot)});
 const shots=[...imgs.children];
+[2,3,4,5,7].forEach(i=>{shots[i].classList.add('fc-people-shot');shots[i].style.setProperty('--scene-image','url("'+new URL(assets[i],document.baseURI).href+'")')});
 shots[7].classList.add('fc-toast-shot');
 shots[6].classList.add('fc-card-shot');
 const hatFrame=document.createElement('img');hatFrame.className='fc-hat-frame';hatFrame.src="season5/cinema/cowboy-hat-tip-scruff.jpg";hatFrame.alt='The cowboy tips his hat';shots[2].append(hatFrame);shots[2].classList.add('fc-cowboy-shot');shots[3].classList.add('fc-shadow-shot');shots[5].classList.add('fc-raid-shot');
