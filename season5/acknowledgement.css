@@ -1,0 +1,11 @@
+#frontier-express-application .ww-acknowledgement{margin:24px 0 30px;padding:24px 28px;border:1px solid #a99370;border-inline-start:4px solid #9b7134;border-radius:5px;background:#f6eddb;color:#3d352a;text-align:start}
+#frontier-express-application .ww-acknowledgement h2{margin:0 0 10px;font-size:22px;color:#174f51}
+#frontier-express-application .ww-acknowledgement p{margin:0 0 12px;line-height:1.5}
+#frontier-express-application .ww-acknowledgement ul{margin:0 0 20px;padding-inline-start:22px}
+#frontier-express-application .ww-acknowledgement li{margin:10px 0;font-size:16px;line-height:1.55}
+#frontier-express-application .ww-acknowledgement-check{display:flex;align-items:flex-start;gap:12px;padding:16px 0 0;border-top:1px solid #baa989;cursor:pointer;font-size:16px;font-weight:700;line-height:1.5}
+#frontier-express-application .ww-acknowledgement-check input{appearance:auto;flex:0 0 22px;width:22px;height:22px;min-height:0;margin:2px 0 0;padding:0;accent-color:#17565a;cursor:pointer}
+#frontier-express-application .ww-acknowledgement-check input:focus-visible{outline:3px solid #b77826;outline-offset:4px}
+#frontier-express-application .ww-acknowledgement .ww-field-error{margin:12px 0 0}
+#frontier-express-application .ww-acknowledgement [hidden]{display:none}
+@media(max-width:600px){#frontier-express-application .ww-acknowledgement{padding:18px;margin:20px 0}#frontier-express-application .ww-acknowledgement h2{font-size:20px}#frontier-express-application .ww-acknowledgement li{font-size:15px}}

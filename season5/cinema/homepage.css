@@ -64,27 +64,60 @@ html{background:#f5ead6}body{margin:0}button,a{touch-action:manipulation}button{
 @media(max-width:700px){#frontier-cinema .fc-languages{gap:6px}#frontier-cinema .fc-card-name{font-size:12px}}
 @media(max-width:540px){#frontier-cinema .fc-languages{gap:10px 8px;max-width:390px}#frontier-cinema .fc-languages button{max-width:88px}#frontier-cinema .fc-header{display:grid;grid-template-columns:auto 1fr auto;min-height:64px;padding:10px 12px;gap:7px}#frontier-cinema .fc-header strong{font-size:18px}#frontier-cinema .fc-header>span{font-size:9px}#frontier-cinema .fc-skip{grid-column:1/-1;justify-self:end}#frontier-cinema .fc-controls{font-size:11px}#frontier-cinema .fc-opening h1{font-size:24px}}
 
-/* Keep the complete character photographs visible in shallow and mobile frames. */
-#frontier-cinema .fc-people-shot::before {
-  content:"";
-  position:absolute;
-  inset:-24px;
-  background-image:var(--scene-image);
-  background-position:center;
-  background-size:cover;
-  filter:blur(20px) brightness(.38) grayscale(var(--mono,1)) sepia(.13);
-  pointer-events:none;
+
+/* Panoramic art fills the width; reserve space for languages and application links. */
+#frontier-cinema { max-width:none; width:100%; }
+#frontier-cinema .fc-screen {
+  aspect-ratio:auto;
+  overflow:clip;
+  height:clamp(280px,33.333333vw,calc(100svh - 280px));
+  max-height:none;
 }
-#frontier-cinema .fc-people-shot img {
-  position:relative;
+#frontier-cinema .fc-shot img {
   display:block;
-  object-fit:contain;
-  object-position:center center;
+  object-fit:cover;
+  object-position:center top;
   animation:none!important;
   transform:none!important;
   will-change:auto;
 }
-#frontier-cinema .fc-people-shot .fc-hat-frame {
-  position:absolute;
-  inset:0;
+#frontier-cinema .fc-card-shot img { object-position:center bottom; }
+#frontier-cinema .fc-welcome { margin-top:-44px; padding-bottom:10px; }
+#frontier-cinema .fc-languages { padding:4px 0 8px; }
+#frontier-cinema .fc-languages button { height:112px; padding:26px 6px 20px; }
+#frontier-cinema .fc-language-prompt { margin:2px 0 0; line-height:20px; }
+#frontier-cinema .fc-application-actions { margin-top:10px; gap:8px; }
+#frontier-cinema .fc-application-actions a { min-height:44px; padding:9px 16px; }
+#frontier-cinema .fc-bubble,
+#frontier-cinema .fc-bubble.fc-greeting { bottom:80px; }
+#frontier-cinema .fc-ending,
+#frontier-cinema.is-welcome .fc-ending { bottom:80px; }
+@media(max-width:720px) {
+  #frontier-cinema .fc-screen { height:calc(56.25vw + 44px); max-height:none; }
+  #frontier-cinema .fc-images { inset:44px 0 0; }
+  #frontier-cinema .fc-vignette,#frontier-cinema .fc-dust { top:44px; }
+  #frontier-cinema .fc-shot img { object-position:var(--mobile-focus,50%) center; }
+  #frontier-cinema .fc-shot:nth-child(1) { --mobile-focus:65%; }
+  #frontier-cinema .fc-cowboy-shot,#frontier-cinema .fc-shadow-shot { --mobile-focus:33%; }
+  #frontier-cinema .fc-raid-shot { --mobile-focus:40%; }
+  #frontier-cinema .fc-controls { top:5px; left:12px; right:12px; }
+  #frontier-cinema .fc-controls button { min-height:34px; }
+  #frontier-cinema .fc-arrow { top:calc(50% + 22px); transform:translateY(-50%); }
+  #frontier-cinema .fc-opening,
+  #frontier-cinema.awaiting-language .fc-opening { top:28%; }
+  #frontier-cinema .fc-bubble,
+  #frontier-cinema .fc-bubble.fc-greeting { bottom:40px; font-size:17px; }
+  #frontier-cinema .fc-ending,
+  #frontier-cinema.is-welcome .fc-ending { bottom:42px; }
+}
+@media(max-width:540px) {
+  #frontier-cinema .fc-header { min-height:60px; }
+  #frontier-cinema .fc-skip { grid-column:auto; justify-self:end; }
+  #frontier-cinema .fc-welcome { margin-top:-24px; padding-bottom:8px; }
+  #frontier-cinema .fc-languages { gap:8px; }
+  #frontier-cinema .fc-languages button { height:88px; padding:20px 3px 16px; }
+  #frontier-cinema .fc-card-suit { font-size:21px; }
+  #frontier-cinema .fc-card-face { gap:3px; }
+  #frontier-cinema .fc-language-prompt { font-size:13px; line-height:18px; }
+  #frontier-cinema .fc-application-actions a { flex:1 1 140px; padding:8px; font-size:14px; }
 }
