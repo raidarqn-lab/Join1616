@@ -9,6 +9,10 @@ export const alliancePreferences=[
     "[WaE] WorstAllianceEver"
   ],
   [
+    "WaE2",
+    "WaE2"
+  ],
+  [
     "[NvEM] Nova Emerald",
     "[BaDa] BadaBingBadaBoom"
   ],
