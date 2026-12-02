@@ -1,0 +1,4 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" role="img" aria-labelledby="title" fill="none" stroke-linecap="round" stroke-linejoin="round">
+<title id="title">Accuracy Warning</title>
+<path d="M113 43Q128 18 143 43L227 192Q242 217 213 217H43Q14 217 29 192Z" fill="#e9a62b" stroke="#07565b" stroke-width="4"/><path d="M128 87V146" fill="none" stroke="#07565b" stroke-width="12"/><circle cx="128" cy="178" r="7" fill="#07565b" stroke="#07565b" stroke-width="4"/>
+</svg>

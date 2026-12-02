@@ -1,0 +1,4 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 128" role="img" aria-labelledby="title" fill="none" stroke-linecap="round" stroke-linejoin="round">
+<title id="title">Star Rule</title>
+<path d="M28 64L219 64" fill="none" stroke="#07565b" stroke-width="4"/><path d="M293 64L484 64" fill="none" stroke="#07565b" stroke-width="4"/><path d="M256 41Q259 61 279 64Q259 67 256 87Q253 67 233 64Q253 61 256 41Z" fill="#e9a62b" stroke="#e9a62b" stroke-width="2"/><path d="M55 74L202 74" fill="none" stroke="#e9a62b" stroke-width="2"/><path d="M310 74L457 74" fill="none" stroke="#e9a62b" stroke-width="2"/>
+</svg>

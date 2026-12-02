@@ -1,0 +1,4 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" role="img" aria-labelledby="title" fill="none" stroke-linecap="round" stroke-linejoin="round">
+<title id="title">Hanging Lantern</title>
+<path d="M103 52V37Q128 15 153 37V52M75 74L94 52H162L181 74ZM82 81H174L188 198H68Z" fill="#e9a62b" stroke="#07565b" stroke-width="4"/><rect x="62" y="198" width="132" height="17" rx="4" fill="#e9a62b" stroke="#07565b" stroke-width="4"/><path d="M106 86L98 194M150 86L158 194M73 176H183" fill="none" stroke="#07565b" stroke-width="4"/><path d="M128 175C98 158 115 141 126 119C125 142 149 144 143 160Q139 172 128 175Z" fill="#fff8e8" stroke="#07565b" stroke-width="4"/>
+</svg>
