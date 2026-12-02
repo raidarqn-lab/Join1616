@@ -2,10 +2,10 @@
   "updated": "2026-12-02",
   "counts": {
     "buildings": {
-      "gallery_entries": 85,
+      "gallery_entries": 73,
       "shared_resources": 0,
       "numbered_versions": 0,
-      "artwork_count": 85
+      "artwork_count": 74
     },
     "decorations": {
       "gallery_entries": 79,
@@ -36,12 +36,24 @@
       "shared_resources": 0,
       "numbered_versions": 0,
       "artwork_count": 4
+    },
+    "flourishes": {
+      "gallery_entries": 6,
+      "shared_resources": 0,
+      "numbered_versions": 0,
+      "artwork_count": 6
+    },
+    "templates": {
+      "gallery_entries": 8,
+      "shared_resources": 0,
+      "numbered_versions": 0,
+      "artwork_count": 8
     }
   },
   "note": "Coverage follows verified public references. Unverified candidates are documented rather than represented with guessed art. Gorilla numbers are promotion levels, distinct from training levels and bond rank. Equipment illustrations are explanatory interpretations of the T11 troop design; the Weapon research node uses the matching troop illustration.",
-  "buildings": {
-    "verified_identities": 85,
-    "canonical_subjects": 75,
+  "buildings-clean": {
+    "verified_identities": 73,
+    "canonical_subjects": 74,
     "scope": "Personal-base building types, including seasonal facilities. Level appearances and construction-slot repetitions are not separately exhaustive.",
     "known_gaps": [
       {
@@ -170,7 +182,40 @@
         "scope": "reported_personal_base_unverified_visual",
         "note": "Recent HQ unlock guide lists this at HQ27. No independently verified model image; possible renamed interaction building, do not invent appearance or conflate with Freedom Vanguard."
       }
-    ]
+    ],
+    "deduplication": {
+      "before": 85,
+      "unique_artworks": 74,
+      "removed_exact_duplicates": {
+        "building-air-force-base-s2": "building-air-force-base",
+        "building-air-force-base-s7": "building-air-force-base",
+        "building-missile-base-s2": "building-missile-base",
+        "building-missile-vehicle-base-s7": "building-missile-base",
+        "building-tank-base-s2": "building-tank-base",
+        "building-tank-base-s7": "building-tank-base",
+        "building-blessing-fountain-s7": "building-blessing-fountain",
+        "building-curse-research-lab-s7": "building-curse-research-lab",
+        "building-protectors-field-s4": "building-protectors-field",
+        "building-protectors-field-s5": "building-protectors-field",
+        "building-protectors-field-s7": "building-protectors-field"
+      },
+      "merged_legacy_gallery_entries": {
+        "season5-123": "building-protectors-field",
+        "season5-121": "building-caffeine-institute",
+        "season5-122": "building-coffee-factory",
+        "season5-126": "building-missileer-bar",
+        "season5-125": "building-pilot-bar",
+        "season5-124": "building-tanker-bar",
+        "season5-127": "building-crystalgold-shop"
+      },
+      "appearance_groups": {
+        "building-protectors-field": [
+          "building-protectors-field",
+          "building-protectors-field-s6"
+        ]
+      },
+      "method": "All five PNG editions hashed identically before removing an exact duplicate. Different seasonal appearance retained as an in-card option."
+    }
   },
   "tactic-cards": {
     "completed_cards": 100,
