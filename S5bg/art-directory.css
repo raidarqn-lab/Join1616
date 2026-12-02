@@ -6,3 +6,5 @@
 
 /* Let long artwork titles grow while the preview and controls keep fitting. */
 #art-inspector[open]{display:flex;flex-direction:column}.inspector-header{height:auto;min-height:85px;flex:none}.inspector-header>div{min-width:0}.inspector-header h2{overflow-wrap:anywhere}.inspector-content{height:auto;flex:1;min-height:0}@media(max-width:700px){.inspector-header{min-height:72px}.inspector-content{height:auto}}
+
+.inspector-downloads{display:flex;flex-wrap:wrap;gap:8px}.inspector-downloads .secondary{background:transparent;color:var(--teal);border:1px solid var(--teal)}.inspector-downloads [aria-disabled=true]{opacity:.6;cursor:wait;pointer-events:none}#inspector-png-status{font-size:14px;line-height:1.35;color:var(--muted);margin:8px 0}#inspector-png-retry{font:inherit;color:var(--teal);border:0;background:transparent;text-decoration:underline;padding:4px 0}.png-download-note{max-width:800px;line-height:1.6;margin:18px 0}.edition-name{overflow-wrap:normal;word-break:normal}@media(max-width:350px){.edition-name{font-size:12px}}
