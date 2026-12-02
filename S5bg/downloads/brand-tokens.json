@@ -1,0 +1,25 @@
+{
+  "colours": {
+    "teal": "#07565b",
+    "gold": "#e9a62b",
+    "ivory": "#fff8e8",
+    "cream": "#fff5df",
+    "ink": "#392c23",
+    "muted": "#6b5843",
+    "brass": "#d6ae65"
+  },
+  "type": {
+    "headline": "Bevan",
+    "body": "Source Sans 3",
+    "signageAccent": "Bungee"
+  },
+  "illustration": {
+    "direction": "Simplified frontier engraving",
+    "texture": "Restrained directional hatching",
+    "background": "transparent",
+    "minimumObjectWidthPx": 160,
+    "recommendedArchitectureWidthPx": 240,
+    "shading": "Intermediate tones within the teal, ochre and ivory colour families are allowed"
+  },
+  "masterReference": "raster/121.png"
+}

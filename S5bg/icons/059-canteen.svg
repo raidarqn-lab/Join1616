@@ -1,0 +1,4 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" role="img" aria-labelledby="title" fill="none" stroke-linecap="round" stroke-linejoin="round">
+<title id="title">Canteen</title>
+<circle cx="128" cy="149" r="70" fill="#e9a62b" stroke="#07565b" stroke-width="4"/><rect x="109" y="53" width="38" height="31" rx="6" fill="#e9a62b" stroke="#07565b" stroke-width="4"/><rect x="104" y="41" width="48" height="14" rx="3" fill="#07565b" stroke="#07565b" stroke-width="4"/><path d="M75 104C13 47 48 20 86 29M181 104C240 47 207 20 170 29" fill="none" stroke="#07565b" stroke-width="5"/><circle cx="128" cy="149" r="51" fill="none" stroke="#07565b" stroke-width="2"/><path d="M128 115C117 135 106 143 107 155C109 182 148 182 150 155C151 143 137 131 128 115Z" fill="#fff8e8" stroke="#07565b" stroke-width="4"/>
+</svg>

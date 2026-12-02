@@ -1,0 +1,4 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" role="img" aria-labelledby="title" fill="none" stroke-linecap="round" stroke-linejoin="round">
+<title id="title">Team Banner</title>
+<path d="M56 42H200V164L128 221L56 164Z" fill="#e9a62b" stroke="#07565b" stroke-width="4"/><circle cx="128" cy="94" r="23" fill="#fff8e8" stroke="#07565b" stroke-width="4"/><path d="M87 151Q90 124 128 124Q166 124 169 151Z" fill="#fff8e8" stroke="#07565b" stroke-width="4"/><path d="M75 174L128 205L181 174" fill="none" stroke="#07565b" stroke-width="2"/>
+</svg>

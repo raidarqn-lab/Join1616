@@ -1,0 +1,4 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" role="img" aria-labelledby="title" fill="none" stroke-linecap="round" stroke-linejoin="round">
+<title id="title">Handshake</title>
+<path d="M31 108L66 73L104 86L131 69L169 83L224 119L195 166L172 178L151 192L128 203L58 155Z" fill="#e9a62b" stroke="#07565b" stroke-width="4"/><path d="M104 86L80 111Q76 125 92 128L126 109L181 150Q195 164 181 174M154 147L172 178M136 162L151 192M113 174L128 203" fill="none" stroke="#07565b" stroke-width="4"/><path d="M27 100L49 78L79 113L57 153ZM199 89L228 109L204 148L178 127Z" fill="#fff8e8" stroke="#07565b" stroke-width="4"/>
+</svg>

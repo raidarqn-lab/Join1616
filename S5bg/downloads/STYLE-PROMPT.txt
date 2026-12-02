@@ -1,0 +1,11 @@
+Create ONE isolated professional publication illustration for Join 1616's Last War Season 5 library.
+Reference image 1 is the APPROVED ART DIRECTION. Match its natural proportions, fine confident dark-teal engraved contours, warm ochre-gold highlights, restrained parallel hatching and warm ivory highlights. It has dimension and craftsmanship. Use MODERATE detail, with broad quiet areas. Do not copy its building or brewing equipment unless the requested subject actually requires them.
+When reference image 2 is present it supplies ONLY the specific game subject's identifying design, not its UI or rendering style. Extract the requested subject and recreate it with believable realistic proportions in the approved heritage engraving style.
+Palette: deep petrol teal #07565b, ochre gold #e9a62b, warm ivory #fff8e8 with a few restrained intermediate ink tones. No other hues.
+Output: a fully isolated illustration on a genuinely TRANSPARENT background. Whole subject visible, centered with 8% clear margins. No rectangular backdrop, sky, frame, full landscape, captions, lettering, game UI, numbers, labels or watermark. Fine directional hatching, not dense stippling or all-over noise. Never use cute caricatures, thick rounded icon outlines, flat geometric app icons, emoji anatomy, exaggerated faces or chibi proportions. Sharp deliberate ink contours suitable for conversion to actual SVG paths.
+For people use editorial engraved portraits with realistic adult anatomy and subtle serious expressions. For objects use believable materials and precise structure. For abstract activities create a small still-life of 2–3 tangible period-appropriate objects, not a UI pictogram.
+
+SUBJECT: [Name]
+ART BRIEF: [Recognisable features, composition and material details]
+
+Use raster/121.png as the approved style reference. Supply a separate game reference for the subject when available.
