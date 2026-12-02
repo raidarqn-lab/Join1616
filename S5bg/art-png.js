@@ -4,7 +4,7 @@ window.FrontierPng = (() => {
   function crop(edition, image) {
     const width = image.naturalWidth, height = image.naturalHeight;
     if (!width || !height) throw new Error('The artwork has not loaded.');
-    if (edition.preview) return { x: 0, y: 0, width, height };
+    if (edition.png || edition.preview) return { x: 0, y: 0, width, height };
     const { columns, rows, column, row } = edition;
     if (![columns, rows, column, row].every(Number.isInteger) || columns < 1 || rows < 1 || column < 0 || row < 0 || column >= columns || row >= rows || width % columns || height % rows) {
       throw new Error('This artwork has invalid export coordinates.');
@@ -15,7 +15,7 @@ window.FrontierPng = (() => {
     return edition.id.replace(/[^a-zA-Z0-9_-]/g, '-') + '.png';
   }
   async function prepare(edition) {
-    const url = new URL(edition.preview || edition.atlas, document.baseURI);
+    const url = new URL(edition.png || edition.preview || edition.atlas, document.baseURI);
     if (url.origin !== location.origin) throw new Error('The export image must be hosted with the gallery.');
     const image = new Image();
     image.decoding = 'async';

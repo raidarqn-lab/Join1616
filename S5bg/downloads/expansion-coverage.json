@@ -1,0 +1,380 @@
+{
+  "updated": "2026-12-02",
+  "counts": {
+    "buildings": {
+      "gallery_entries": 85,
+      "shared_resources": 0,
+      "numbered_versions": 0,
+      "artwork_count": 85
+    },
+    "decorations": {
+      "gallery_entries": 79,
+      "shared_resources": 0,
+      "numbered_versions": 0,
+      "artwork_count": 79
+    },
+    "tactics": {
+      "gallery_entries": 100,
+      "shared_resources": 0,
+      "numbered_versions": 0,
+      "artwork_count": 100
+    },
+    "gorilla": {
+      "gallery_entries": 19,
+      "shared_resources": 9,
+      "numbered_versions": 61,
+      "artwork_count": 80
+    },
+    "t11": {
+      "gallery_entries": 6,
+      "shared_resources": 12,
+      "numbered_versions": 0,
+      "artwork_count": 6
+    },
+    "trees": {
+      "gallery_entries": 4,
+      "shared_resources": 0,
+      "numbered_versions": 0,
+      "artwork_count": 4
+    }
+  },
+  "note": "Coverage follows verified public references. Unverified candidates are documented rather than represented with guessed art. Gorilla numbers are promotion levels, distinct from training levels and bond rank. Equipment illustrations are explanatory interpretations of the T11 troop design; the Weapon research node uses the matching troop illustration.",
+  "buildings": {
+    "verified_identities": 85,
+    "canonical_subjects": 75,
+    "scope": "Personal-base building types, including seasonal facilities. Level appearances and construction-slot repetitions are not separately exhaustive.",
+    "known_gaps": [
+      {
+        "id": "armed-truck",
+        "name": "Armed Truck",
+        "status": "needs_independent_image_confirmation",
+        "scope": "included",
+        "note": "Name evidenced in building database; archive image may be mismapped. Do not generate from this image until corroborated."
+      },
+      {
+        "id": "black-market",
+        "name": "Black Market",
+        "status": "needs_independent_image_confirmation",
+        "scope": "included",
+        "note": "Name evidenced in building database; archive image may be mismapped. Do not generate from this image until corroborated."
+      },
+      {
+        "id": "science-hub",
+        "name": "Science Hub",
+        "status": "needs_independent_image_confirmation",
+        "scope": "uncertain_personal_base_vs_battlefield",
+        "note": "Independently documented as a Desert Storm battlefield object; no personal-base visual verified. Exclude from gallery pending stronger evidence."
+      },
+      {
+        "id": "shelter",
+        "name": "Shelter",
+        "status": "needs_independent_image_confirmation",
+        "scope": "included",
+        "note": "Name evidenced in building database; archive image may be mismapped. Do not generate from this image until corroborated."
+      },
+      {
+        "id": "talent-hall",
+        "name": "Talent Hall",
+        "status": "needs_independent_image_confirmation",
+        "scope": "included",
+        "note": "Name evidenced in building database; archive image may be mismapped. Do not generate from this image until corroborated."
+      },
+      {
+        "id": "trade-station",
+        "name": "Trade Station",
+        "status": "needs_independent_image_confirmation",
+        "scope": "included",
+        "note": "Name evidenced in building database; archive image may be mismapped. Do not generate from this image until corroborated."
+      },
+      {
+        "id": "turret",
+        "name": "Turret",
+        "status": "needs_independent_image_confirmation",
+        "scope": "included",
+        "note": "Name evidenced in building database; archive image may be mismapped. Do not generate from this image until corroborated."
+      },
+      {
+        "id": "season-memorial-hall",
+        "name": "Season Memorial Hall",
+        "status": "needs_independent_image_confirmation",
+        "scope": "included",
+        "note": "Name evidenced in building database; archive image may be mismapped. Do not generate from this image until corroborated."
+      },
+      {
+        "id": "hero-platform",
+        "name": "Hero Platform",
+        "status": "needs_independent_image_confirmation",
+        "scope": "included",
+        "note": "Name evidenced in building database; archive image may be mismapped. Do not generate from this image until corroborated."
+      },
+      {
+        "id": "freedom-vanguard",
+        "name": "Freedom Vanguard",
+        "status": "needs_independent_image_confirmation",
+        "scope": "included",
+        "note": "Name evidenced in building database; archive image may be mismapped. Do not generate from this image until corroborated."
+      },
+      {
+        "id": "rocket-shadow",
+        "name": "Rocket Shadow",
+        "status": "needs_independent_image_confirmation",
+        "scope": "included",
+        "note": "Name evidenced in building database; archive image may be mismapped. Do not generate from this image until corroborated."
+      },
+      {
+        "id": "war-merit-shop",
+        "name": "War Merit Shop",
+        "status": "missing_verified_image",
+        "scope": "included",
+        "note": "Physical S6 shop confirmed in guide; standalone picture not yet verified."
+      },
+      {
+        "id": "war-merit-shop-s7",
+        "name": "War Merit Shop (Season 7)",
+        "status": "missing_verified_image",
+        "scope": "needs_location_confirmation",
+        "note": "Store exists; physical in-base building versus menu-only entry still requires confirmation."
+      },
+      {
+        "id": "trade-fleet--1",
+        "name": "Trade Fleet -1",
+        "status": "needs_independent_image_confirmation",
+        "scope": "included",
+        "note": "Base-side trade fleet interaction; do not substitute arbitrary western wagon."
+      },
+      {
+        "id": "trade-fleet--2",
+        "name": "Trade Fleet -2",
+        "status": "needs_independent_image_confirmation",
+        "scope": "included",
+        "note": "Base-side trade fleet interaction; do not substitute arbitrary western wagon."
+      },
+      {
+        "id": "trade-fleet--3",
+        "name": "Trade Fleet -3",
+        "status": "needs_independent_image_confirmation",
+        "scope": "included",
+        "note": "Base-side trade fleet interaction; do not substitute arbitrary western wagon."
+      },
+      {
+        "id": "trade-fleet--ω",
+        "name": "Trade Fleet -Ω",
+        "status": "needs_independent_image_confirmation",
+        "scope": "included",
+        "note": "Base-side trade fleet interaction; do not substitute arbitrary western wagon."
+      },
+      {
+        "id": "global-expedition-base",
+        "name": "Global Expedition Base",
+        "status": "missing_verified_image",
+        "scope": "reported_personal_base_unverified_visual",
+        "note": "Recent HQ unlock guide lists this at HQ27. No independently verified model image; possible renamed interaction building, do not invent appearance or conflate with Freedom Vanguard."
+      }
+    ]
+  },
+  "tactic-cards": {
+    "completed_cards": 100,
+    "scope": "100 artwork-supported name/rarity cards from the documented Profession Hall Tactics Card catalogue. Legacy and newer names remain separate; source artwork is shared only where screenshots show the same emblem. This is not proof of every live-game card across every server season. The separate Season7 Combat Plans system is not included.",
+    "pending_artwork_references": [
+      {
+        "id": "tactic-harvester-attribute-aura-sr",
+        "name": "Harvester - Attribute Aura",
+        "rarity": "SR",
+        "reference_status": "catalogue name and rarity only; artwork reference missing",
+        "source_urls": [
+          "https://lastwararchive.com/battle-cards/harvester---attribute-aura"
+        ]
+      },
+      {
+        "id": "tactic-harvester-attribute-aura-ssr",
+        "name": "Harvester - Attribute Aura",
+        "rarity": "SSR",
+        "reference_status": "catalogue name and rarity only; artwork reference missing",
+        "source_urls": [
+          "https://lastwararchive.com/battle-cards/harvester---attribute-aura-2"
+        ]
+      },
+      {
+        "id": "tactic-harvester-lethality-resistance-sr",
+        "name": "Harvester - Lethality Resistance",
+        "rarity": "SR",
+        "reference_status": "catalogue name and rarity only; artwork reference missing",
+        "source_urls": [
+          "https://lastwararchive.com/battle-cards/harvester---lethality-resistance"
+        ]
+      },
+      {
+        "id": "tactic-harvester-lethality-resistance-ssr",
+        "name": "Harvester - Lethality Resistance",
+        "rarity": "SSR",
+        "reference_status": "catalogue name and rarity only; artwork reference missing",
+        "source_urls": [
+          "https://lastwararchive.com/battle-cards/harvester---lethality-resistance-2"
+        ]
+      },
+      {
+        "id": "tactic-idle-master-r",
+        "name": "Idle Master",
+        "rarity": "R",
+        "reference_status": "catalogue name and rarity only; artwork reference missing",
+        "source_urls": [
+          "https://lastwararchive.com/battle-cards/idle-master"
+        ]
+      },
+      {
+        "id": "tactic-idle-master-sr",
+        "name": "Idle Master",
+        "rarity": "SR",
+        "reference_status": "catalogue name and rarity only; artwork reference missing",
+        "source_urls": [
+          "https://lastwararchive.com/battle-cards/idle-master-2"
+        ]
+      },
+      {
+        "id": "tactic-idle-master-ssr",
+        "name": "Idle Master",
+        "rarity": "SSR",
+        "reference_status": "catalogue name and rarity only; artwork reference missing",
+        "source_urls": [
+          "https://lastwararchive.com/battle-cards/idle-master-3"
+        ]
+      },
+      {
+        "id": "tactic-universal-march-speed-boost-sr",
+        "name": "Universal - March Speed Boost",
+        "rarity": "SR",
+        "reference_status": "catalogue name and rarity only; artwork reference missing",
+        "source_urls": [
+          "https://lastwararchive.com/battle-cards/universal---march-speed-boost",
+          "https://lastwararchive.com/battle-cards/universal---march-speed-boost-2"
+        ]
+      },
+      {
+        "id": "tactic-universal-one-against-ten-sr",
+        "name": "Universal - One Against Ten",
+        "rarity": "SR",
+        "reference_status": "catalogue name and rarity only; artwork reference missing",
+        "source_urls": [
+          "https://lastwararchive.com/battle-cards/universal---one-against-ten",
+          "https://lastwararchive.com/battle-cards/universal---one-against-ten-2"
+        ]
+      },
+      {
+        "id": "tactic-universal-wound-prevention-sr",
+        "name": "Universal - Wound Prevention",
+        "rarity": "SR",
+        "reference_status": "catalogue name and rarity only; artwork reference missing",
+        "source_urls": [
+          "https://lastwararchive.com/battle-cards/universal---wound-prevention",
+          "https://lastwararchive.com/battle-cards/universal---wound-prevention-2"
+        ]
+      },
+      {
+        "id": "tactic-universal-zombie-resources-r",
+        "name": "Universal - Zombie Resources",
+        "rarity": "R",
+        "reference_status": "catalogue name and rarity only; artwork reference missing",
+        "source_urls": [
+          "https://lastwararchive.com/battle-cards/universal---zombie-resources",
+          "https://lastwararchive.com/battle-cards/universal---zombie-resources-2"
+        ]
+      },
+      {
+        "id": "tactic-windrusher-conquest-march-sr",
+        "name": "Windrusher - Conquest March",
+        "rarity": "SR",
+        "reference_status": "catalogue name and rarity only; artwork reference missing",
+        "source_urls": [
+          "https://lastwararchive.com/battle-cards/windrusher---conquest-march"
+        ]
+      },
+      {
+        "id": "tactic-windrusher-conquest-march-ssr",
+        "name": "Windrusher - Conquest March",
+        "rarity": "SSR",
+        "reference_status": "catalogue name and rarity only; artwork reference missing",
+        "source_urls": [
+          "https://lastwararchive.com/battle-cards/windrusher---conquest-march-2"
+        ]
+      },
+      {
+        "id": "tactic-windrusher-march-against-city-sr",
+        "name": "Windrusher - March Against City",
+        "rarity": "SR",
+        "reference_status": "catalogue name and rarity only; artwork reference missing",
+        "source_urls": [
+          "https://lastwararchive.com/battle-cards/windrusher---march-against-city"
+        ]
+      },
+      {
+        "id": "tactic-windrusher-march-against-city-ssr",
+        "name": "Windrusher - March Against City",
+        "rarity": "SSR",
+        "reference_status": "catalogue name and rarity only; artwork reference missing",
+        "source_urls": [
+          "https://lastwararchive.com/battle-cards/windrusher---march-against-city-2"
+        ]
+      },
+      {
+        "id": "tactic-windrusher-march-on-contaminated-land-sr",
+        "name": "Windrusher - March On Contaminated Land",
+        "rarity": "SR",
+        "reference_status": "catalogue name and rarity only; artwork reference missing",
+        "source_urls": [
+          "https://lastwararchive.com/battle-cards/windrusher---march-on-contaminated-land"
+        ]
+      },
+      {
+        "id": "tactic-windrusher-march-on-contaminated-land-ssr",
+        "name": "Windrusher - March On Contaminated Land",
+        "rarity": "SSR",
+        "reference_status": "catalogue name and rarity only; artwork reference missing",
+        "source_urls": [
+          "https://lastwararchive.com/battle-cards/windrusher---march-on-contaminated-land-2"
+        ]
+      }
+    ],
+    "additional_artwork_pending": [
+      {
+        "id": "tactic-attribute-aura-sr",
+        "name": "Attribute Aura",
+        "rarity": "SR"
+      },
+      {
+        "id": "tactic-attribute-aura-ssr",
+        "name": "Attribute Aura",
+        "rarity": "SSR"
+      },
+      {
+        "id": "tactic-battlestreak-attribute-boost-ssr",
+        "name": "Battlestreak - Attribute Boost",
+        "rarity": "SSR"
+      },
+      {
+        "id": "tactic-quickstride-attribute-boost-ssr",
+        "name": "Quickstride - Attribute Boost",
+        "rarity": "SSR"
+      },
+      {
+        "id": "tactic-warmind-attribute-aura-sr",
+        "name": "Warmind - Attribute Aura",
+        "rarity": "SR"
+      },
+      {
+        "id": "tactic-warmind-attribute-aura-ssr",
+        "name": "Warmind - Attribute Aura",
+        "rarity": "SSR"
+      },
+      {
+        "id": "tactic-windrusher-attribute-aura-sr",
+        "name": "Windrusher - Attribute Aura",
+        "rarity": "SR"
+      },
+      {
+        "id": "tactic-windrusher-attribute-aura-ssr",
+        "name": "Windrusher - Attribute Aura",
+        "rarity": "SSR"
+      }
+    ]
+  }
+}
