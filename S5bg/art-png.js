@@ -25,6 +25,13 @@ window.FrontierPng = (() => {
       image.src = url.href;
     });
     const rect = crop(edition, image);
+    // Keep the original print-resolution bytes and DPI metadata when available.
+    if (edition.png) {
+      const response = await fetch(url.href);
+      if (!response.ok) throw new Error('The PNG could not download. Please try again.');
+      const blob = await response.blob();
+      return { blob, filename: filename(edition), width: rect.width, height: rect.height };
+    }
     const canvas = document.createElement('canvas');
     canvas.width = rect.width;
     canvas.height = rect.height;
