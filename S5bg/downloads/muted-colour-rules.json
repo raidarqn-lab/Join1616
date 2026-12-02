@@ -1,0 +1,151 @@
+{
+  "version": "2026-12-02",
+  "edition": "Muted Original Colours",
+  "rules": [
+    "Preserve original geometry, contour weight, hatching and transparent background.",
+    "Assign colours by material and source reference, not by a single global colour replacement.",
+    "Keep recognizable source hues while reducing saturation and using warm highlights.",
+    "Preserve natural differences in skin and hair. Use material-specific shadow colours.",
+    "Keep rarity, duration and quantity identifiers large and legible; do not rely on colour alone.",
+    "For invented details and supporting Western scenes, use natural material colours and disclose the interpretation."
+  ],
+  "example_material_ramps": {
+    "hair_blonde": [
+      "#3c3028",
+      "#70583f",
+      "#927349",
+      "#ad8d60",
+      "#c6aa7b",
+      "#ddc79e",
+      "#f3e6cc"
+    ],
+    "skin_light": [
+      "#51382e",
+      "#98634b",
+      "#af785c",
+      "#c28e71",
+      "#d9a487",
+      "#e9bb9c",
+      "#f5d7b8"
+    ],
+    "skin_dark": [
+      "#30221e",
+      "#55372b",
+      "#6c4733",
+      "#85583f",
+      "#9b6c4e",
+      "#ae8261",
+      "#cba17d"
+    ],
+    "blue_denim": [
+      "#23323d",
+      "#3a4b59",
+      "#4c6579",
+      "#627e95",
+      "#8099ad",
+      "#9db0be",
+      "#d2dce1"
+    ],
+    "ivory": [
+      "#46423b",
+      "#817970",
+      "#a69e92",
+      "#c1b8a9",
+      "#d6cfbf",
+      "#e5e0d4",
+      "#f6f1e6"
+    ],
+    "gold": [
+      "#433a28",
+      "#78613b",
+      "#97804f",
+      "#b19a64",
+      "#c8b17c",
+      "#dec89b",
+      "#f2e6c9"
+    ],
+    "lips": [
+      "#51362d",
+      "#805347",
+      "#9b6256",
+      "#ad7566",
+      "#c58f7d",
+      "#daaa94",
+      "#edc5b0"
+    ],
+    "hair_dark": [
+      "#242420",
+      "#36362f",
+      "#45463c",
+      "#55564b",
+      "#67685a",
+      "#7c7c6b",
+      "#a2a18a"
+    ],
+    "olive": [
+      "#292f29",
+      "#414835",
+      "#535b42",
+      "#68704f",
+      "#808665",
+      "#9ca184",
+      "#c5c8ab"
+    ],
+    "charcoal": [
+      "#242927",
+      "#343b37",
+      "#46504a",
+      "#5a645b",
+      "#727d70",
+      "#939d8d",
+      "#b9c0ad"
+    ],
+    "leather": [
+      "#352a25",
+      "#594331",
+      "#73543a",
+      "#8d6b49",
+      "#a4845e",
+      "#c1a17a",
+      "#e1c6a0"
+    ],
+    "slate": [
+      "#292d34",
+      "#454652",
+      "#5c5c67",
+      "#73727c",
+      "#8d8a92",
+      "#a9a4a8",
+      "#d4cdd0"
+    ],
+    "stone": [
+      "#3c3b37",
+      "#6f6a61",
+      "#91897a",
+      "#aca28e",
+      "#c6baa4",
+      "#ddd1bb",
+      "#f2e8d5"
+    ],
+    "copper_red": [
+      "#402c2d",
+      "#69413f",
+      "#86554d",
+      "#a06c5c",
+      "#b98a73",
+      "#d1aa91",
+      "#ead3b5"
+    ],
+    "wood": [
+      "#332b27",
+      "#5a4335",
+      "#765a46",
+      "#91755c",
+      "#ab9175",
+      "#c6b095",
+      "#e4d3b9"
+    ]
+  },
+  "ramp_order": "darkest engraving ink to lightest highlight",
+  "source": "Material palettes used in the hero and base artwork; other categories may use additional source-specific hues."
+}
