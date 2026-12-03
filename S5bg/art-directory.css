@@ -11,3 +11,12 @@
 
 #inspector-level-wrap{display:flex;align-items:center;gap:.6rem;margin:.6rem 0 1rem;font-weight:650}#inspector-level-wrap[hidden],#inspector-full[hidden],#inspector-png-pack[hidden]{display:none}#inspector-level{min-height:42px;flex:1;max-width:240px;background:var(--paper,#fff8e8);color:var(--teal,#07565b);border:1px solid currentColor;border-radius:6px;padding:.5rem 1.8rem .5rem .7rem;font:inherit}#inspector-png-pack{display:block;margin-top:.7rem;font-weight:650}#inspector-full{margin:.5rem 0}.inspector-wide .inspector-large img{object-fit:contain}.inspector-wide .inspector-large{aspect-ratio:1.15}
 .expansion-downloads{margin:36px 0 48px;max-width:1050px}.expansion-downloads>p{margin:16px 0;line-height:1.55}.expansion-pack{border-top:1px solid var(--line);padding:16px 0}.expansion-pack summary{font-size:21px;font-weight:650;color:var(--teal);cursor:pointer}.expansion-pack-table{margin:16px 0 4px}.expansion-pack-table>div{display:flex;align-items:baseline;justify-content:space-between;gap:24px;padding:10px 0}.expansion-pack-table span{display:flex;flex-wrap:wrap;gap:20px}.expansion-pack-table a{font-size:16px;white-space:nowrap}@media(max-width:600px){.expansion-pack-table>div{flex-direction:column;gap:6px}#inspector-level-wrap{flex-direction:column;align-items:stretch}#inspector-level{max-width:none}.inspector-wide .inspector-large{aspect-ratio:auto}}
+
+/* Keep the three diagram choices compact beside the full preview. */
+#inspector-layouts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:12px 0}
+.inspector-layout{display:flex;flex-direction:column;min-width:0;align-items:center;gap:6px;padding:7px;border:1px solid var(--line);border-radius:3px;background:transparent;color:var(--teal);font:600 14px Source,Arial,sans-serif}
+.inspector-layout[aria-pressed=true]{border:2px solid var(--teal);padding:6px;background:#07565b0a}
+.inspector-layout img{display:block;width:100%;height:90px;object-fit:contain}
+.inspector-layout span{min-height:34px;display:flex;align-items:center;text-align:center;line-height:1.2}
+[data-surface=paper] img[data-dark-surface=true],.inspector-options img[data-dark-surface=true]{background:#173b3e}
+@media(max-width:700px){#inspector-layouts{gap:5px;margin:8px 0}.inspector-layout{padding:5px}.inspector-layout[aria-pressed=true]{padding:4px}.inspector-layout img{height:56px}}
