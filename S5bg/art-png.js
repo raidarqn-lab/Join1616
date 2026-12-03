@@ -4,7 +4,7 @@ window.FrontierPng = (() => {
   function crop(edition, image) {
     const width = image.naturalWidth, height = image.naturalHeight;
     if (!width || !height) throw new Error('The artwork has not loaded.');
-    if (edition.png || edition.preview) return { x: 0, y: 0, width, height };
+    if (edition.exportImage || edition.png || edition.preview) return { x: 0, y: 0, width, height };
     const { columns, rows, column, row } = edition;
     if (![columns, rows, column, row].every(Number.isInteger) || columns < 1 || rows < 1 || column < 0 || row < 0 || column >= columns || row >= rows || width % columns || height % rows) {
       throw new Error('This artwork has invalid export coordinates.');
@@ -12,10 +12,10 @@ window.FrontierPng = (() => {
     return { x: column * width / columns, y: row * height / rows, width: width / columns, height: height / rows };
   }
   function filename(edition) {
-    return edition.id.replace(/[^a-zA-Z0-9_-]/g, '-') + '.png';
+    return (edition.filename ? edition.filename.replace(/\.[^.]+$/, '') : edition.id).replace(/[^a-zA-Z0-9_-]/g, '-') + '.png';
   }
   async function prepare(edition) {
-    const url = new URL(edition.png || edition.preview || edition.atlas, document.baseURI);
+    const url = new URL(edition.exportImage || edition.png || edition.preview || edition.atlas, document.baseURI);
     if (url.origin !== location.origin) throw new Error('The export image must be hosted with the gallery.');
     const image = new Image();
     image.decoding = 'async';
@@ -26,7 +26,7 @@ window.FrontierPng = (() => {
     });
     const rect = crop(edition, image);
     // Keep the original print-resolution bytes and DPI metadata when available.
-    if (edition.png) {
+    if (edition.png && !edition.exportImage) {
       const response = await fetch(url.href);
       if (!response.ok) throw new Error('The PNG could not download. Please try again.');
       const blob = await response.blob();
