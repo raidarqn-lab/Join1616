@@ -3,7 +3,7 @@
  'use strict';
  const endpoint='https://dycbjythqwumyzseskfh.supabase.co/rest/v1/rpc/record_website_event';
  const key='sb_publishable_DPRrMoxgV0zEFoH9SKNZFQ_jde16Nzk';
- const languages=['en','fr','de','es','pt','ko','vi','ar'];
+ const languages=['en','fr','de','es','pt','ko','vi','ar','zh-CN','zh-TW'];
  const events=['page_view','language_selected','application_start','application_submitted','application_lookup','application_edit'];
  const uuid=/^[a-f0-9]{8}(?:-[a-f0-9]{4}){3}-[a-f0-9]{12}$/i;
  const page=location.pathname.endsWith('application.html')?'application':'home';

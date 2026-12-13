@@ -3,7 +3,7 @@ export const allianceNames={NvSP:'Nova Sapphire',NvEM:'BadaBingBadaBoom',WaE:'Wa
 export function rulesPath(alliance,lang='en'){
  alliance=allianceKey(alliance);
  if(!Object.hasOwn(allianceNames,alliance))return null;
- const selected=['en','es','pt','fr','de','ko','vi','ar'].includes(lang)?lang:'en';
+ const selected=['en','es','pt','fr','de','ko','vi','ar','zh-CN','zh-TW'].includes(lang)?lang:'en';
  return (alliance==='NvSP'?'/alliances/nvsp/':'/alliance-rules.html?alliance='+encodeURIComponent(alliance))+(alliance==='NvSP'?'?':'&')+'lang='+selected;
 }
 // Deliberately supports only headings, lists, paragraphs, separators and bold text.

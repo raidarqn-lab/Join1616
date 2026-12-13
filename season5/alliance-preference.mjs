@@ -34,6 +34,23 @@ export const alliancePreferences=[
   ]
 ];
 export const preferenceCopy={
+"zh-CN":{
+  "alliancePreferenceQuestion": "您对1616年想要加入的联盟有什么偏好吗？",
+  "alliancePreferenceDisclaimer": "这仅代表个人偏好，并不代表您一定会被分配到该联盟。最终联盟分配将取决于可用空间和1616服务器的需求。",
+  "alliancePreferenceReview": "Preferred 1616 联盟",
+  "selectReferralAlliance": "选择联盟",
+  "otherNotListed": "其他/未列出",
+  "noAlliancePreference": "无偏好"
+},
+"zh-TW":{
+  "alliancePreferenceQuestion": "您對1616年想要加入的聯盟有什麼偏好嗎？",
+  "alliancePreferenceDisclaimer": "這僅代表個人偏好，並不代表您一定會被分配到該聯盟。最終聯盟分配將取決於可用空間和1616伺服器的需求。",
+  "alliancePreferenceReview": "Preferred 1616 聯盟",
+  "selectReferralAlliance": "選擇聯盟",
+  "otherNotListed": "其他/未列出",
+  "noAlliancePreference": "無偏好"
+},
+
   "en": {
     "alliancePreferenceQuestion": "Do you have a preference for which alliance in 1616 you may want to join?",
     "alliancePreferenceDisclaimer": "This is a preference only. It is not a confirmation or promise that you will be placed in that alliance. Final placement will depend on available space and the needs of Server 1616.",

@@ -1,6 +1,6 @@
 import {allianceTag,allianceKey} from './alliance-names.mjs?v=1';
-import {languages,rulesCopy} from './alliance-rules-copy.js?v=1';
-import {allianceNames,rulesPath,parseRules,splitSummary,appendInline} from './alliance-rules-core.js?v=bada-1';
+import {languages,rulesCopy} from './alliance-rules-copy.js?v=zh-1';
+import {allianceNames,rulesPath,parseRules,splitSummary,appendInline} from './alliance-rules-core.js?v=zh-1';
 const params=new URLSearchParams(location.search);
 const alliance=location.pathname.includes('/alliances/nvsp')?'NvSP':allianceKey(params.get('alliance'));
 let lang=Object.hasOwn(languages,params.get('lang'))?params.get('lang'):'en',publication=null,failed=false;

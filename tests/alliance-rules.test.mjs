@@ -4,7 +4,7 @@ import {readFile} from 'node:fs/promises';
 import {rulesPath,parseRules,splitSummary,appendInline} from '../alliance-rules-core.js';
 import {rulesCopy,languages} from '../alliance-rules-copy.js';
 const publication=JSON.parse(await readFile(new URL('../content/alliance-rules/nvsp/publication.json',import.meta.url)));
-test('all eight full translations retain twelve numbered rules and meet storage limits',()=>{
+test('all supported translations retain twelve numbered rules and meet storage limits',()=>{
  assert.deepEqual(Object.keys(publication.translations).sort(),Object.keys(languages).sort());
  for(const [lang,copy]of Object.entries(publication.translations)){
   assert.ok(copy.introduction.length<=2000);assert.ok(copy.guidelines.length<=12000);

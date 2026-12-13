@@ -1,4 +1,4 @@
-export const LANGUAGES=['en','es','pt','fr','ar','vi','ko','de'];
+export const LANGUAGES=['en','es','pt','fr','ar','vi','ko','de','zh-CN','zh-TW'];
 export const DRAFT_KEY='server1616-transfer-application-S5-v1';
 export const CODE=/^S5-[1-9][0-9]{0,5}-[0-9]{4}-[0-9]{5}$/;
 export const blankValues=()=>({server:'',username:'',alliance:'',profession:'',kills:'',hero:'',withGroup:'unsure',groupName:'',expected:'',comments:'',referrer:'',referrerAlliance:'',preferredAlliance:'',members:[]});
