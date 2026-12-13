@@ -20,5 +20,17 @@ test('create and edit payloads cannot contain destination as current server',()=
  }
 });
 test('every supported language explains the destination-server mistake',()=>{
- for(const lang of ['en','es','pt','fr','ar','vi','ko','de'])assert.ok(uiCopy[lang].currentServerDestination.includes('1616'));
+ for(const lang of ['en','es','pt','fr','ar','vi','ko','de','zh-CN','zh-TW'])assert.ok(uiCopy[lang].currentServerDestination.includes('1616'));
+});
+test('Chinese script choice survives a draft and submission without changing player data',async()=>{
+ const {restoreDraft,saveDraft}=await import('../season5/application-core.mjs');
+ for(const lang of ['zh-CN','zh-TW']){
+  const model={values:{...valid(),username:'小龍123'},step:0,lang};
+  const data=new Map();
+  saveDraft({setItem:(k,v)=>data.set(k,v)},model);
+  const restored=restoreDraft({getItem:k=>data.get(k)});
+  assert.equal(restored.lang,lang);
+  assert.equal(payloadFor(model).language,lang);
+  assert.equal(payloadFor(model).username,'小龍123');
+ }
 });

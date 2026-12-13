@@ -1,4 +1,17 @@
 export const receiptCopy = {
+"zh-CN":{
+  "wanted": "通缉",
+  "invitation": "你会是下一位加入我们的玩家吗？",
+  "note": "您的申请已提交。但这并不意味着转服申请已获批准。",
+  "copyFallback": "选择并复制确认码，或截屏保存。"
+},
+"zh-TW":{
+  "wanted": "通緝",
+  "invitation": "你會是下一位加入我們的玩家嗎？",
+  "note": "您的申請已提交。但這並不意味著轉服申請已獲批准。",
+  "copyFallback": "選擇並複製確認碼，或截圖儲存。"
+},
+
   en: {wanted:'WANTED', invitation:'Will you be our next transfer?', note:'Your application has been submitted. This is not a transfer approval.', copyFallback:'Select and copy the code, or take a screenshot.'},
   es: {wanted:'SE BUSCA', invitation:'¿Serás nuestro próximo fichaje por transferencia?', note:'Tu solicitud ha sido enviada. Esto no significa que tu transferencia esté aprobada.', copyFallback:'Selecciona y copia el código, o haz una captura de pantalla.'},
   pt: {wanted:'PROCURA-SE', invitation:'Você será nossa próxima transferência?', note:'Sua inscrição foi enviada. Isso não significa que sua transferência foi aprovada.', copyFallback:'Selecione e copie o código ou faça uma captura de tela.'},
@@ -10,6 +23,15 @@ export const receiptCopy = {
 };
 const escapeHTML = value => String(value ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const posterCopy = {
+"zh-CN":{
+  "season": "第五赛季",
+  "keep": "保存此确认码以查看或编辑您的申请。"
+},
+"zh-TW":{
+  "season": "第五賽季",
+  "keep": "儲存此確認碼以檢視或編輯您的申請。"
+},
+
   en: {season:'SEASON 5', keep:'Save this code to view or edit your application.'},
   es: {season:'TEMPORADA 5', keep:'Guarda este código para consultar o editar tu solicitud.'},
   pt: {season:'TEMPORADA 5', keep:'Guarde este código para consultar ou editar sua inscrição.'},

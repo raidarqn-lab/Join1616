@@ -31,7 +31,7 @@ test('legacy unknown preferences remain intact and BaDa keeps its storage identi
  assert.equal(valuesFrom({preferred1616Alliance:'Legacy alliance'}).preferredAlliance,'Legacy alliance');
  assert.equal(preferenceLabel('[NvEM] Nova Emerald'),'[BaDa] BadaBingBadaBoom');
  assert.ok(alliancePreferences.some(([v])=>v==='[NvEM] Nova Emerald'));
- for(const lang of ['en','es','pt','fr','ar','vi','ko','de'])for(const key of ['alliancePreferenceQuestion','alliancePreferenceDisclaimer','alliancePreferenceReview','selectReferralAlliance','otherNotListed','noAlliancePreference'])assert.ok(preferenceCopy[lang][key],`${lang}.${key}`);
+ for(const lang of ['en','es','pt','fr','ar','vi','ko','de','zh-CN','zh-TW'])for(const key of ['alliancePreferenceQuestion','alliancePreferenceDisclaimer','alliancePreferenceReview','selectReferralAlliance','otherNotListed','noAlliancePreference'])assert.ok(preferenceCopy[lang][key],`${lang}.${key}`);
 });
 test('the deployed intake normalizer accepts and retains the restored preference',()=>{
  const src=fs.readFileSync(new URL('../backend/intake-public.ts',import.meta.url),'utf8');
