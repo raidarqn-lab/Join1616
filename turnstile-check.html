@@ -1,4 +1,5 @@
 <!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><title>1616 verification check</title>
+<link rel="stylesheet" href="./project-credit.css">
 <style>body{font:17px system-ui;background:#fffaf2;color:#272326;max-width:600px;margin:8vh auto;padding:24px}button{padding:12px 20px;font:inherit}#widget{margin:24px 0}#status{white-space:pre-wrap}</style>
 <h1>1616 verification check</h1><p>This checks the security connection only. It does not submit or change an application.</p>
 <button id="start" disabled>Run verification check</button><div id="widget"></div><p id="status" role="status">Loading verification...</p>
@@ -18,4 +19,4 @@ button.onclick=()=>{
   finally{button.disabled=false;}
  },'error-callback':()=>{status.textContent='Widget verification failed. Please retry.';button.disabled=false;},'expired-callback':()=>{status.textContent='Verification expired. Please retry.';button.disabled=false;}});
 };
-</script><script src="https://challenges.cloudflare.com/turnstile/v0/api.js?onload=ready&render=explicit" async defer></script></html>
+</script><script src="https://challenges.cloudflare.com/turnstile/v0/api.js?onload=ready&render=explicit" async defer></script><small class="project-credit" lang="en" dir="ltr" translate="no">A project led and developed by RaidARQN and SunnyHarry</small></html>
