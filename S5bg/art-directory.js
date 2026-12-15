@@ -16,6 +16,7 @@ const events=[
  ['meteorite','Meteorite','meteor iron ore gathering'],
  ['desert-storm','Desert Storm','DS oil field refinery'],
  ['canyon-storm','Canyon Storm','CS power tower'],
+ ['alliance-donations','Alliance Donations','Tech donate contribution donations resources DN'],
  ['code-boss','Code Boss','Wanted Boss 39 64 87']
 ].map(([id,name,searchTerms])=>{
  const file='assets/events/'+id;
