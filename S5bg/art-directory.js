@@ -10,6 +10,9 @@ function treeSections(sections){
  category.append(group);
 }
 const events=[
+ ['glittering-market','Glittering Market','Shop hot deals crystals market'],
+ ['overlord-training-pass','Overlord Training Battle Pass','Shop hot deals gorilla pass'],
+ ['energy-loot-quest','Energy Loot Quest','Shop hot deals crystals lightning'],
  ['zombie-siege','Zombie Siege','ZS defense horde zombies'],
  ['marshals-guard',"Marshall’s Guard",'MG Marshal Guard Alliance Exercise'],
  ['street-rush','Street Rush','SR runner distance truck coins'],
