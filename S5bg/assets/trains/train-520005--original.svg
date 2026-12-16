@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="2048" height="2048" viewBox="0 0 64 64" stroke="none" stroke-linecap="round" stroke-linejoin="round" role="img" aria-label="Iron Chest (SSR)">
+<defs><g id="rail-basket" stroke-width="1.5" stroke="#452735" stroke-linejoin="round">
+<path fill="url(#rail-wood)" d="M6 21 36 13 58 21 54 47 38 55 11 48Z"/>
+<path fill="#562c2b" d="M6 21 36 13 58 21 39 30Z"/>
+<path fill="#5e2e20" d="M39 30 58 21 54 47 38 55Z"/>
+<path fill="#85471a" d="m44 34 11-5-2 14-10 6z"/>
+<path fill="url(#rail-bronze)" d="m8 25 6 2 4 22-6-1Zm21 5 8 2-1 22-7-2Zm21-4 6-2-3 22-6 3Z"/>
+<path fill="url(#rail-bright)" d="m5 21 34 7 20-8-1 6-19 9-33-8Z"/>
+<path stroke="#fff2a4" fill="none" d="m8 23 31 7 16-7"/>
+<path fill="#ffe777" d="m20 33 7 2v6l-3 2-4-3Z"/>
+</g>
+<linearGradient id="rail-wood" x2="0" y2="1"><stop stop-color="#ffc668"/><stop offset=".6" stop-color="#ad5421"/><stop offset=".65" stop-color="#78331d"/><stop offset="1" stop-color="#cb7229"/></linearGradient>
+<linearGradient id="rail-bronze" x2="1" y2=".15"><stop stop-color="#915524"/><stop offset=".23" stop-color="#ffdb63"/><stop offset=".41" stop-color="#fff6a1"/><stop offset=".6" stop-color="#bc651c"/><stop offset=".78" stop-color="#ffde61"/><stop offset="1" stop-color="#a8501b"/></linearGradient>
+<linearGradient id="rail-bright" x2="0" y2="1"><stop stop-color="#ffffff"/><stop offset=".26" stop-color="#fff67b"/><stop offset=".7" stop-color="#ffbc2f"/><stop offset="1" stop-color="#eb7820"/></linearGradient>
+<g id="rail-billet" stroke="#33405a" stroke-width="1.4" stroke-linejoin="round"><path d="M0 9 13 0l15 4 1 10-14 10L0 19Z" fill="#66789b"/><path d="M1 9 13 0l15 4-14 10Z" fill="#f8fdff"/><path d="m0 9 14 4 1 11-15-5Z" fill="#bcd3e4"/><path d="m6 8 10-7" stroke="#91aac6" stroke-width="3"/></g>
+<path id="rail-glow" fill="#fff" d="M0-8 1.6-1.4 7 0 1.5 1.2 0 7-1.3 1.5-7 0-1.5-1.5Z"/></defs>
+<use href="#rail-basket"/><use href="#rail-billet" transform="translate(24 4) scale(.83)"/><use href="#rail-billet" transform="translate(9 6) scale(.81)"/><use href="#rail-billet" transform="translate(28 10) scale(.84)"/><path d="m6 22 33 7 19-8" stroke="#ffce54" stroke-width="4" fill="none"/><use href="#rail-billet" transform="translate(2 36) scale(.85)"/><use href="#rail-billet" transform="translate(7 29) scale(.73)"/><use href="#rail-glow" x="21" y="9"/>
+</svg>

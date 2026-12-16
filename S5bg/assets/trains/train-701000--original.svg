@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="2048" height="2048" viewBox="0 0 64 64" stroke="none" stroke-linecap="round" stroke-linejoin="round" role="img" aria-label="Universal Decor Component">
+<defs><linearGradient id="rail-bronze" x2="1" y2=".15"><stop stop-color="#915524"/><stop offset=".23" stop-color="#ffdb63"/><stop offset=".41" stop-color="#fff6a1"/><stop offset=".6" stop-color="#bc651c"/><stop offset=".78" stop-color="#ffde61"/><stop offset="1" stop-color="#a8501b"/></linearGradient>
+<linearGradient id="rail-bright" x2="0" y2="1"><stop stop-color="#ffffff"/><stop offset=".26" stop-color="#fff67b"/><stop offset=".7" stop-color="#ffbc2f"/><stop offset="1" stop-color="#eb7820"/></linearGradient>
+<path id="rail-glow" fill="#fff" d="M0-8 1.6-1.4 7 0 1.5 1.2 0 7-1.3 1.5-7 0-1.5-1.5Z"/></defs>
+<g stroke="#934415" stroke-width="1.6" stroke-linejoin="round"><path fill="url(#rail-bronze)" d="m16 50 4-14 26-2 3 16 5 2v6H10v-6Z"/><path fill="url(#rail-bright)" d="M7 20 15 9 29 4 43 7 55 16 58 29 48 39 32 42 14 37 6 30Z"/><path fill="#ffcf45" d="M15 22 29 10 46 14 52 23 44 34 33 19 30 35 18 34 23 22Z"/><path fill="none" stroke="#fff59b" stroke-width="3" d="M12 52H49M14 16 28 8 43 12"/></g><use href="#rail-glow" x="19" y="11"/>
+</svg>

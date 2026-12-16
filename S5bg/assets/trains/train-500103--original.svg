@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="2048" height="2048" viewBox="0 0 64 64" stroke="none" stroke-linecap="round" stroke-linejoin="round" role="img" aria-label="Skill Chip Chest (SR)">
+<defs><linearGradient id="rail-box" x2=".21" y2="1"><stop stop-color="#a2d5ff"/><stop offset=".4" stop-color="#6779cc"/><stop offset="1" stop-color="#312578"/></linearGradient>
+<linearGradient id="rail-steel" x2=".1" y2="1"><stop stop-color="#ffffff"/><stop offset=".47" stop-color="#c6dcf6"/><stop offset=".51" stop-color="#93a2c6"/><stop offset="1" stop-color="#535988"/></linearGradient>
+<linearGradient id="rail-bright" x2="0" y2="1"><stop stop-color="#ffffff"/><stop offset=".26" stop-color="#fff67b"/><stop offset=".7" stop-color="#ffbc2f"/><stop offset="1" stop-color="#eb7820"/></linearGradient>
+<path id="rail-glow" fill="#fff" d="M0-8 1.6-1.4 7 0 1.5 1.2 0 7-1.3 1.5-7 0-1.5-1.5Z"/></defs>
+<g stroke="#223451" stroke-width="1.8" stroke-linejoin="round"><path d="M6 14 33 6 58 13V46L36 55 6 49Z" fill="url(#rail-box)"/><path d="M6 14 33 6 58 13 36 22Z" fill="url(#rail-steel)"/><path d="M6 29 36 36 58 27V39L36 48 6 41Z" fill="url(#rail-bright)"/><path d="M15 21v7m6-6v7m6-5v6" stroke-width="3"/><path d="M36 22V55L58 46V13Z" fill="#2d225e" opacity=".32"/></g><use href="#rail-glow" x="18" y="14"/>
+</svg>

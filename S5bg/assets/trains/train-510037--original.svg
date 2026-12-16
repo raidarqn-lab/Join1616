@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="2048" height="2048" viewBox="0 0 64 64" stroke="none" stroke-linecap="round" stroke-linejoin="round" role="img" aria-label="10K Battle Data">
+<defs><g id="rail-basket" stroke-width="1.5" stroke="#452735" stroke-linejoin="round">
+<path fill="url(#rail-wood)" d="M6 21 36 13 58 21 54 47 38 55 11 48Z"/>
+<path fill="#562c2b" d="M6 21 36 13 58 21 39 30Z"/>
+<path fill="#5e2e20" d="M39 30 58 21 54 47 38 55Z"/>
+<path fill="#85471a" d="m44 34 11-5-2 14-10 6z"/>
+<path fill="url(#rail-bronze)" d="m8 25 6 2 4 22-6-1Zm21 5 8 2-1 22-7-2Zm21-4 6-2-3 22-6 3Z"/>
+<path fill="url(#rail-bright)" d="m5 21 34 7 20-8-1 6-19 9-33-8Z"/>
+<path stroke="#fff2a4" fill="none" d="m8 23 31 7 16-7"/>
+<path fill="#ffe777" d="m20 33 7 2v6l-3 2-4-3Z"/>
+</g>
+<linearGradient id="rail-wood" x2="0" y2="1"><stop stop-color="#ffc668"/><stop offset=".6" stop-color="#ad5421"/><stop offset=".65" stop-color="#78331d"/><stop offset="1" stop-color="#cb7229"/></linearGradient>
+<linearGradient id="rail-bronze" x2="1" y2=".15"><stop stop-color="#915524"/><stop offset=".23" stop-color="#ffdb63"/><stop offset=".41" stop-color="#fff6a1"/><stop offset=".6" stop-color="#bc651c"/><stop offset=".78" stop-color="#ffde61"/><stop offset="1" stop-color="#a8501b"/></linearGradient>
+<linearGradient id="rail-bright" x2="0" y2="1"><stop stop-color="#ffffff"/><stop offset=".26" stop-color="#fff67b"/><stop offset=".7" stop-color="#ffbc2f"/><stop offset="1" stop-color="#eb7820"/></linearGradient>
+<linearGradient id="rail-tub" x2=".1" y2="1"><stop stop-color="#d9fcff"/><stop offset=".48" stop-color="#53cdff"/><stop offset=".65" stop-color="#0873b5"/><stop offset="1" stop-color="#264463"/></linearGradient></defs>
+<use href="#rail-basket"/><path fill="url(#rail-tub)" stroke="#253c55" stroke-width="2" d="M12 21 16 8 51 11 48 26 39 29Z"/><path stroke="#fafcff" stroke-width="3" fill="none" d="m16 19 9 1 5-6 4 10 5-5 10 1"/><rect x="5" y="31" width="27" height="25" rx="4" fill="url(#rail-tub)" stroke="#253e59" stroke-width="2"/><path fill="#fff" d="m20 33 7 1-7 8h5L11 54l5-10-6 1Z"/>
+</svg>
