@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="2048" height="2048" viewBox="0 0 64 64" stroke="none" stroke-linecap="round" stroke-linejoin="round" role="img" aria-label="Lv. 3 Drone Component Chest">
+<svg xmlns="http://www.w3.org/2000/svg" width="2048" height="2048" viewBox="0 0 64 64" stroke="none" stroke-linecap="round" stroke-linejoin="round" role="img" aria-label="Lv.3 Drone Component Chest">
 <defs><linearGradient id="royal" x1=".2" x2=".4" y2="1"><stop offset="0.00" stop-color="#939bea"/><stop offset="0.33" stop-color="#544caf"/><stop offset="0.67" stop-color="#393476"/><stop offset="1.00" stop-color="#282247"/></linearGradient>
 <linearGradient id="cool" x1=".2" x2=".4" y2="1"><stop offset="0.00" stop-color="#ffffff"/><stop offset="0.33" stop-color="#e6f4ff"/><stop offset="0.67" stop-color="#aebccc"/><stop offset="1.00" stop-color="#55688e"/></linearGradient>
 <linearGradient id="lemon" x1=".2" x2=".4" y2="1"><stop offset="0.00" stop-color="#fffde5"/><stop offset="0.33" stop-color="#ffed8c"/><stop offset="0.67" stop-color="#ffc439"/><stop offset="1.00" stop-color="#df8025"/></linearGradient>
