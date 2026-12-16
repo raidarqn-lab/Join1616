@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="2048" height="2048" viewBox="0 0 64 64" stroke="none" stroke-linecap="round" stroke-linejoin="round" role="img" aria-label="Gold / Silver Chest">
+<defs><linearGradient id="rail-steel" x2=".1" y2="1"><stop stop-color="#ffffff"/><stop offset=".47" stop-color="#c6dcf6"/><stop offset=".51" stop-color="#93a2c6"/><stop offset="1" stop-color="#535988"/></linearGradient>
+<linearGradient id="rail-bronze" x2="1" y2=".15"><stop stop-color="#915524"/><stop offset=".23" stop-color="#ffdb63"/><stop offset=".41" stop-color="#fff6a1"/><stop offset=".6" stop-color="#bc651c"/><stop offset=".78" stop-color="#ffde61"/><stop offset="1" stop-color="#a8501b"/></linearGradient>
+<path id="rail-glow" fill="#fff" d="M0-8 1.6-1.4 7 0 1.5 1.2 0 7-1.3 1.5-7 0-1.5-1.5Z"/></defs>
+<g stroke="#4f3442" stroke-width="1.5" stroke-linejoin="round"><path fill="url(#rail-steel)" d="M5 17 33 9 59 15V46L33 54 5 48Z"/><path fill="#616a8e" d="M34 22 59 15V46L34 54Z"/><path fill="#fffdf3" d="M5 17 33 9 59 15 34 24Z"/><path fill="url(#rail-bronze)" d="M6 18 34 24V54L6 48ZM33 24 40 22V52L33 54Z"/><path d="m5 28 29 6 25-7M48 20v28"/><path fill="#422c43" d="M15 28h9v10l-5 4-4-4Z"/></g><use href="#rail-glow" x="14" y="17"/>
+</svg>

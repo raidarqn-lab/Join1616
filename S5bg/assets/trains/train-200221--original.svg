@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="2048" height="2048" viewBox="0 0 64 64" stroke="none" stroke-linecap="round" stroke-linejoin="round" role="img" aria-label="5-minute Speed-Up">
+<defs><linearGradient id="rail-bright" x2="0" y2="1"><stop stop-color="#ffffff"/><stop offset=".26" stop-color="#fff67b"/><stop offset=".7" stop-color="#ffbc2f"/><stop offset="1" stop-color="#eb7820"/></linearGradient>
+<linearGradient id="rail-steel" x2=".1" y2="1"><stop stop-color="#ffffff"/><stop offset=".47" stop-color="#c6dcf6"/><stop offset=".51" stop-color="#93a2c6"/><stop offset="1" stop-color="#535988"/></linearGradient>
+<linearGradient id="rail-tub" x2=".1" y2="1"><stop stop-color="#d9fcff"/><stop offset=".48" stop-color="#53cdff"/><stop offset=".65" stop-color="#0873b5"/><stop offset="1" stop-color="#264463"/></linearGradient></defs>
+<path d="M5 9 27 22V9L57 28 27 47V35L5 47Z" stroke-linejoin="round" fill="url(#rail-bright)" stroke="#905525" stroke-width="2"/><path d="M6 11 27 24M28 11l26 17" fill="none" stroke="#fffaa7" stroke-width="3"/><path fill="#a65b12" d="M26 20 35 28 26 36Z"/><g transform="translate(43 40)" stroke="#203653" stroke-width="2"><path fill="url(#rail-steel)" d="m-4-17h9v8h-9Z"/><circle r="14" fill="url(#rail-tub)"/><circle r="10" fill="#fbffff"/><path d="M0-8v9l6 3" fill="none" stroke-width="3"/></g>
+</svg>

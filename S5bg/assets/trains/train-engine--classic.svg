@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="2048" height="2048" viewBox="0 0 84 164" stroke="none" stroke-linecap="round" stroke-linejoin="round" role="img" aria-label="Alliance train engine">
+<defs><linearGradient id="brass" x1=".2" x2=".4" y2="1"><stop offset="0.00" stop-color="#fff8e8"/><stop offset="0.25" stop-color="#ffebb0"/><stop offset="0.50" stop-color="#e6a32d"/><stop offset="0.75" stop-color="#ffebb0"/><stop offset="1.00" stop-color="#bc7224"/></linearGradient></defs>
+
+ <defs>
+  <linearGradient id="metal"><stop stop-color="#98511f"/><stop offset=".1" stop-color="#f9d17c"/><stop offset=".27" stop-color="#fff8e8"/><stop offset=".43" stop-color="#f9d17c"/><stop offset=".78" stop-color="#bc7224"/><stop offset=".94" stop-color="#ffebb0"/><stop offset="1" stop-color="#98511f"/></linearGradient>
+  <linearGradient id="glass" x2=".2" y2=".9"><stop stop-color="#e4e4bf"/><stop offset=".4" stop-color="#19777a"/><stop offset="1" stop-color="#07565b"/></linearGradient>
+ </defs>
+ <path fill="#07565b" d="M34 24h16v140H34zM5 43h74v98H5z"/>
+ <path stroke="#19777a" stroke-width="7" stroke-dasharray="12 4" d="M8 40v100m68-100v100"/>
+ <g stroke="#98511f" stroke-width="2" fill="url(#metal)">
+  <path d="M11 51Q20 10 42 2q22 8 31 49v85H11Z"/>
+  <path d="M20 40Q27 12 42 10q15 2 22 30v73H20Z"/>
+  <path fill="#f9d17c" d="M32 23 42 10l10 13-10-2z"/><circle cx="42" cy="28" r="6" fill="#fff8e8"/>
+  <rect x="16" y="41" width="52" height="62" rx="20"/>
+  <path d="M14 54h56v6H14zm0 28h56v6H14z"/>
+  <circle cx="42" cy="67" r="15"/><circle cx="42" cy="67" r="10" fill="#98511f"/>
+  <circle cx="42" cy="67" r="6" fill="#092f34"/>
+  <rect x="9" y="97" width="66" height="61" rx="6"/>
+  <path fill="url(#glass)" d="m16 109 22-5v17H16zm52 0-22-5v17h22z"/>
+  <rect x="14" y="125" width="56" height="27" rx="4"/>
+  <path stroke="#fff8e8" fill="none" d="M16 128h50M27 33l8-14"/>
+  <path fill="#98511f" d="M13 153h58v5H13z"/>
+ </g>
+<path d="M16 134H68V143H16Z" fill="#07565b" stroke="#98511f" stroke-width="1.4"/><g transform="translate(42 139) scale(.76)"><path d="M0-12 3-4 12-4 5 2 8 11 0 6-8 11-5 2-12-4-3-4Z" fill="url(#brass)" stroke="#98511f" stroke-width="1.1"/></g>
+</svg>

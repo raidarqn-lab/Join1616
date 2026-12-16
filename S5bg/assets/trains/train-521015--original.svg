@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="2048" height="2048" viewBox="0 0 64 64" stroke="none" stroke-linecap="round" stroke-linejoin="round" role="img" aria-label="Gold Component Chest">
+<defs><g id="rail-case" stroke="#332747" stroke-width="1.5" stroke-linejoin="round">
+<path d="m5 13 30-8 24 9v33l-22 10L6 49Z" fill="currentColor"/><path fill="#211542" opacity=".32" d="m37 23 22-9v33l-22 10Z"/><path fill="url(#rail-steel)" d="M5 14 14 7 34 4 52 8 59 14V29L37 37 5 31Z"/><path d="m6 14 31 6 20-6-8-5-16-4-18 3Z" fill="#f8fcff" stroke="none"/><path d="M37 20v16l21-8V15Z" fill="#656b99" stroke="none"/><path fill="url(#rail-bright)" d="M16 33V14L29 5l10 1-11 10v19Z"/>
+<path fill="#352650" d="m15 30 14 3-1 12-6 5-7-8Z"/>
+<path d="m17 34 5 4 5-2v5l-5 4-5-5Z" stroke="none" fill="#fff35c"/>
+<path d="m40 42 15-6m-15 12 15-6" stroke="#251e62" opacity=".66" stroke-width="2.5"/>
+<path d="M7 35l5 1v10l-5-2ZM31 39l4 1v11l-4-1Z" fill="#fff" opacity=".44" stroke="none"/></g>
+<linearGradient id="rail-steel" x2=".1" y2="1"><stop stop-color="#ffffff"/><stop offset=".47" stop-color="#c6dcf6"/><stop offset=".51" stop-color="#93a2c6"/><stop offset="1" stop-color="#535988"/></linearGradient>
+<linearGradient id="rail-bright" x2="0" y2="1"><stop stop-color="#ffffff"/><stop offset=".26" stop-color="#fff67b"/><stop offset=".7" stop-color="#ffbc2f"/><stop offset="1" stop-color="#eb7820"/></linearGradient>
+<g id="rail-cog" fill="url(#rail-bright)" stroke="#8c4b19" stroke-width="1.5" stroke-linejoin="round">
+<path d="M-5-17H5L6-12 10-10 15-12 20-4 15 0 15 4 19 8 14 16 8 14 5 16 4 21H-5L-7 16-10 14-15 16-20 8-16 4-16 0-20-4-15-12-10-10-6-12Z"/><circle cy="2" r="11" fill="url(#rail-bronze)" stroke="#fff597" stroke-width="3"/><circle cy="2" r="5" fill="#A95D27"/></g>
+<linearGradient id="rail-bronze" x2="1" y2=".15"><stop stop-color="#915524"/><stop offset=".23" stop-color="#ffdb63"/><stop offset=".41" stop-color="#fff6a1"/><stop offset=".6" stop-color="#bc651c"/><stop offset=".78" stop-color="#ffde61"/><stop offset="1" stop-color="#a8501b"/></linearGradient></defs>
+<use href="#rail-case" color="#e7992c"/><use href="#rail-cog" transform="translate(25 39) scale(.66)"/>
+</svg>
