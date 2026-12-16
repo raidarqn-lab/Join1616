@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="2048" height="2048" viewBox="0 0 64 64" stroke="none" stroke-linecap="round" stroke-linejoin="round" role="img" aria-label="Skill Chip Chest (SSR)">
+<svg xmlns="http://www.w3.org/2000/svg" width="2048" height="2048" viewBox="0 0 64 64" stroke="none" stroke-linecap="round" stroke-linejoin="round" role="img" aria-label="SSR Gear Chest">
 <defs><linearGradient id="rail-box" x2=".21" y2="1"><stop stop-color="#a2d5ff"/><stop offset=".4" stop-color="#6779cc"/><stop offset="1" stop-color="#312578"/></linearGradient>
 <linearGradient id="rail-steel" x2=".1" y2="1"><stop stop-color="#ffffff"/><stop offset=".47" stop-color="#c6dcf6"/><stop offset=".51" stop-color="#93a2c6"/><stop offset="1" stop-color="#535988"/></linearGradient>
 <linearGradient id="rail-bright" x2="0" y2="1"><stop stop-color="#ffffff"/><stop offset=".26" stop-color="#fff67b"/><stop offset=".7" stop-color="#ffbc2f"/><stop offset="1" stop-color="#eb7820"/></linearGradient>

@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="2048" height="2048" viewBox="0 0 64 64" stroke="none" stroke-linecap="round" stroke-linejoin="round" role="img" aria-label="Lv. 3 Drone Component Chest">
+<svg xmlns="http://www.w3.org/2000/svg" width="2048" height="2048" viewBox="0 0 64 64" stroke="none" stroke-linecap="round" stroke-linejoin="round" role="img" aria-label="Lv.3 Drone Component Chest">
 <defs><g id="rail-case" stroke="#332747" stroke-width="1.5" stroke-linejoin="round">
 <path d="m5 13 30-8 24 9v33l-22 10L6 49Z" fill="currentColor"/><path fill="#211542" opacity=".32" d="m37 23 22-9v33l-22 10Z"/><path fill="url(#rail-steel)" d="M5 14 14 7 34 4 52 8 59 14V29L37 37 5 31Z"/><path d="m6 14 31 6 20-6-8-5-16-4-18 3Z" fill="#f8fcff" stroke="none"/><path d="M37 20v16l21-8V15Z" fill="#656b99" stroke="none"/><path fill="url(#rail-bright)" d="M16 33V14L29 5l10 1-11 10v19Z"/>
 <path fill="#352650" d="m15 30 14 3-1 12-6 5-7-8Z"/>

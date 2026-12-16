@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="2048" height="2048" viewBox="0 0 64 64" stroke="none" stroke-linecap="round" stroke-linejoin="round" role="img" aria-label="10K Battle Data">
+<svg xmlns="http://www.w3.org/2000/svg" width="2048" height="2048" viewBox="0 0 64 64" stroke="none" stroke-linecap="round" stroke-linejoin="round" role="img" aria-label="Battle Data 10K">
 <defs><linearGradient id="royal" x1=".2" x2=".4" y2="1"><stop offset="0.00" stop-color="#a6c8b6"/><stop offset="0.33" stop-color="#19777a"/><stop offset="0.67" stop-color="#07565b"/><stop offset="1.00" stop-color="#07565b"/></linearGradient>
 <linearGradient id="brass" x1=".2" x2=".4" y2="1"><stop offset="0.00" stop-color="#fff8e8"/><stop offset="0.25" stop-color="#ffebb0"/><stop offset="0.50" stop-color="#e6a32d"/><stop offset="0.75" stop-color="#ffebb0"/><stop offset="1.00" stop-color="#bc7224"/></linearGradient>
 <linearGradient id="cyan" x1=".2" x2=".4" y2="1"><stop offset="0.00" stop-color="#fff8e8"/><stop offset="0.33" stop-color="#a6c8b6"/><stop offset="0.67" stop-color="#5b9b95"/><stop offset="1.00" stop-color="#07565b"/></linearGradient>

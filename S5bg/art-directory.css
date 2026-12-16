@@ -20,3 +20,7 @@
 .inspector-layout span{min-height:34px;display:flex;align-items:center;text-align:center;line-height:1.2}
 [data-surface=paper] img[data-dark-surface=true],.inspector-options img[data-dark-surface=true]{background:#173b3e}
 @media(max-width:700px){#inspector-layouts{gap:5px;margin:8px 0}.inspector-layout{padding:5px}.inspector-layout[aria-pressed=true]{padding:4px}.inspector-layout img{height:56px}}
+
+/* Allow the longer game names to wrap without crowding the image. */
+.train-reward-card .directory-card-copy strong{white-space:normal;overflow-wrap:anywhere;font-size:clamp(13px,1.4vw,16px);line-height:1.16;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:3}
+.train-reward-card .directory-card-copy>span{font-size:12px}
