@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en">
+<head>
+ <meta charset="utf-8">
+ <meta name="viewport" content="width=device-width, initial-scale=1">
+ <meta name="referrer" content="no-referrer">
+ <title>1616 · Public tracker</title>
+ <link rel="stylesheet" href="./tracker.css">
+ <script type="module" src="./tracker.mjs"></script>
+</head>
+<body>
+ <header>
+  <nav><a href="/" class="brand" dir="ltr">JOIN <b>1616</b></a><select id="language" aria-label="Language"></select></nav>
+  <div class="hero">
+   <div><div class="kicker" dir="ltr">NOVA FAMILY &nbsp; ✦ &nbsp; 1616</div>
+   <h1 data-copy="title">Public tracker</h1>
+   <p data-copy="intro">Known issues, community ideas and fixes across our websites.</p></div>
+   <svg class="frontier" viewBox="0 0 480 182" aria-hidden="true">
+    <circle cx="291" cy="108" r="86" fill="#efac35"/>
+    <g fill="none" stroke="#f8dc99" stroke-width="3" stroke-linecap="round"><path d="M212 53h64m-31 10h50m53 22h79m-30 9h41M96 84h70m-29-10h43"/><path d="M145 29v14m-7-7h14m-42 12v8m-4-4h8m279-26v10m-5-5h10"/></g>
+    <path fill="#cf7743" d="M0 182l62-33 36-6 30-27 25-1 12-20 32-1 3 21 8 8 3 10 33 6 11-22 6-1 5-23 7-4 4-19 28 1 6 22 19 2 4 20 52 29 50 38Z"/>
+    <path fill="#984f33" d="m267 70 28 1 6 22 19 2 4 20 52 29-49 7-19-31-23-10-5-25-13-2zm-102 25 32-1 3 21 8 8 3 10-29-9Z"/>
+    <path fill="#083f42" d="M0 182q115-61 211-34t131-6q72-32 138-19v59Z"/>
+    <path d="M107 157V72m0 49q-27 0-27-20V90m27 15q21 0 21-18V77m271 59V73m0 35q-16 0-16-12V89m16 28q20 0 20-16V91" stroke="#083f42" stroke-width="10" fill="none" stroke-linecap="round"/>
+    <path d="M9 180h471M51 173q99-37 190-10t166-9" stroke="#e6ad56" stroke-width="2" fill="none"/>
+   </svg>
+  </div>
+ </header>
+ <main>
+  <div class="notice"><span data-copy="send">Discord · Nova Family</span> <b dir="ltr">#hub-bugs-feedback</b></div>
+  <div class="filters">
+   <label><span data-copy="area">Area</span><select id="area"></select></label>
+   <label><span data-copy="status">Status</span><select id="status"></select></label>
+   <button id="refresh" type="button" data-copy="refresh">Refresh</button>
+  </div>
+  <div id="message" role="status"></div>
+  <div id="list"></div>
+  <noscript>JavaScript is required to load published feedback.</noscript>
+ </main>
+ <footer><span lang="en" dir="ltr" translate="no">A project led and developed by RaidARQN and SunnyHarry</span></footer>
+</body>
+</html>
