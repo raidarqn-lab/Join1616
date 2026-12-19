@@ -7,22 +7,7 @@ window.guidelines=(()=>{
   const download=(name,title)=>link('downloads/nova-'+name+'.zip',title,'secondary');
   const file=(path,label)=>link(path,label,'file-link');
   const matchesQuery=(item,phrase)=>phrase.trim().split(/\s+/).every(token=>normalize(item.flat().join(' ')).includes(normalize(token)));
-  function matches(){
-    const q=$('#search').value;
-    const count=q&&Object.entries({...ornaments,...paint}).filter(x=>matchesQuery(x,q)).length;
-    $('#to-graphics').hidden=!count;
-    $('#to-graphics').innerHTML=t('marks')+' · '+count+icon('next');
-  }
-  function jump(id){document.getElementById(id)?.scrollIntoView({block:'start'})}
-  function open(value){
-    find.value=value;
-    if(value&&Object.entries(paint).some(x=>matchesQuery(x,value))&&!Object.entries(ornaments).some(x=>matchesQuery(x,value)))finish='paint';
-    if(location.hash!=='#guide/graphics')location.hash='guide/graphics';
-    else show();
-    requestAnimationFrame(()=>requestAnimationFrame(()=>jump('custom-graphics')));
-  }
-  $('#to-graphics').onclick=()=>open($('#search').value);
-  $('#pickMarks').onclick=()=>open('');
+  const sections={logos:'classic-logos',colours:'brand-colours',type:'brand-type',graphics:'custom-graphics',styles:'brand-art'};
   let loadedGraphics=false,loadingGraphics=false;
   function graphics(){
     if(!loadedGraphics){
@@ -123,11 +108,15 @@ window.guidelines=(()=>{
   }
   $('#try-text').oninput=samples;
   function show(){
-    const nav={'classic-logos':'logos','brand-colours':'colours','brand-type':'type','custom-graphics':'marks','brand-art':'styles'};
-    $('.jump-links').innerHTML=Object.entries(nav).map(([key,name],i)=>`<button data-jump="${key}"><span>0${i+1}</span> ${t(name)}</button>`).join('');
-    $('.jump-links').onclick=e=>jump(e.target.closest('button')?.dataset.jump);
+    const [,section,id]=location.hash.split('/');
+    const item=Object.hasOwn(paint,id)?paint[id]:Object.hasOwn(ornaments,id)?ornaments[id]:null;
+    if(section==='graphics'){
+      find.value=item?item[0]:'';
+      if(item)finish=Object.hasOwn(paint,id)?'paint':'grit';
+    }
+    $('#guide .jump-links').innerHTML=Object.keys(sections).map((key,i)=>`<a href="#guide/${key}" aria-controls="${sections[key]}"><span>0${i+1}</span> ${t(key==='graphics'?'marks':key)}</a>`).join('');
     $('#brand-cover').style.backgroundImage='url("'+asset(preview('banners','nova-horizon'))+'")';
-    $('#kit-links').innerHTML=download('logos',t('logos'))+download('desktop',t('desktop'))+download('motifs',t('marks'));
+    const active=switchSection('guide','logos');
     $('#logo-pack').innerHTML=download('logos',t('download')+' ZIP');
     $('#mark-pack').innerHTML=download('motifs',t('download')+' ZIP');
     $('#palette-pack').innerHTML=download('colours','ASE · GPL · CSS · JSON');
@@ -136,10 +125,10 @@ window.guidelines=(()=>{
     find.placeholder=t('search');
     $('#sky-pair').innerHTML=['dark','light'].map(mode=>`<div><img alt="${t(mode)}" src="${asset(preview('banners','nova-horizon',null,mode))}">${file(preview('banners','nova-horizon',null,mode),t(mode)+' · WebP')}</div>`).join('');
     $('#art-links').innerHTML=download('art',t('original'))+download('icons',t('icons'))+'<a href="#studio" class="action">'+t('studio')+icon('next')+'</a>';
-    logos();graphics();palette();samples();
-    if(location.hash==='#guide/graphics')requestAnimationFrame(()=>jump('custom-graphics'));
+    if(active==='logos')logos();
+    if(active==='graphics')graphics();
+    if(active==='colours')palette();
+    if(active==='type')samples();
   }
-  matches();
-  if(!$('#guide').hidden)show();
-  return {show,matches};
+  return {show,paint};
 })();

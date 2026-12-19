@@ -5,7 +5,7 @@ window.eventBrowser=(()=>{
   const title=$('#ev-title'),find=$('#ev-find'),select=$('#ev-group'),list=$('#ev-list'),picker=$('#ev-picker');
   const groups=[...new Set(eventItems.map(it=>it.group))];
   const alias={Deals:'evDeals',Festivals:'evFest',Alliance:'evAllies'};
-  const label=id=>alias[id]?t(alias[id]):id;
+  const label=id=>alias[id]?t(alias[id]):/^S\d$/.test(id)?t('game_season5').replace('5',id.slice(1)):id;
   const match=(item,query)=>{
     const data=normalize([item.name,item.id,item.group,label(item.group),item.tags,item.group.match(/^S\d$/)?'season '+item.group.slice(1):''].join(' '));
     return query.trim().split(/\s+/).every(token=>data.includes(normalize(token)));
@@ -69,14 +69,17 @@ window.eventBrowser=(()=>{
     if(!item)return;
     if(selected!==item||!title.value)title.value=item.name;
     selected=item;
+    if(!$('#events').hidden && location.hash!=='#events/'+id)history.replaceState(null,'','#events/'+id);
     picker.value=item.id;
     list.querySelector('[aria-current]')?.removeAttribute('aria-current');
     const button=list.querySelector('[data-item="'+id+'"]');
     button?.setAttribute('aria-current','true');
     showDesigns();
   }
+  const inGroup=(item,key)=>!key||item.group===key||item.tags.split(' ').includes(key);
   function filterEvents(){
-    const options=eventItems.filter(it=>(!select.value||it.group===select.value||it.tags.split(' ').includes(select.value))&&match(it,find.value));
+    $('#ev-reset').hidden=!(select.value||find.value);
+    const options=eventItems.filter(it=>inGroup(it,select.value)&&match(it,find.value));
     $('#ev-count').textContent=options.length?options.length+' / '+eventItems.length:t('none');
     $('#ev-stage').hidden=!options.length;
     picker.disabled=!options.length;
@@ -88,20 +91,20 @@ window.eventBrowser=(()=>{
       if(active)list.scrollTop=active.offsetTop-80;
     }
   }
-  function show(){
+  function show(id){
+    const event=eventItems.find(it=>it.id===id);
+    if(event){
+      if(selected!==event||!inGroup(event,select.value)||!match(event,find.value))find.value=select.value='';
+      if(selected!==event)title.value=event.name;
+      selected=event;
+    }
     const filter=select.value;
-    select.innerHTML='<option value="">'+t('categories')+'</option>'+groups.map(k=>'<option value="'+k+'">'+label(k)+'</option>').join('');
+    select.innerHTML='<option value="">'+t('categories')+'</option>'+groups.map(k=>'<option value="'+k+'">'+label(k)+' · '+eventItems.filter(it=>inGroup(it,k)).length+'</option>').join('');
     select.value=filter;
     find.placeholder=t('evSearch');
     updateZip();filterEvents();
   }
-  function matches(){
-    const query=$('#search').value;
-    const count=query.trim()?eventItems.filter(it=>match(it,query)).length:0;
-    $('#to-events').hidden=!count;
-    $('#to-events').innerHTML=t('events')+' · '+count+icon('next');
-  }
-  $('#to-events').onclick=()=>{find.value=$('#search').value;select.value='';location.hash='events'};
+  $('#ev-reset').onclick=()=>{find.value=select.value='';filterEvents();find.focus()};
   picker.onchange=()=>choose(picker.value);
   list.onclick=e=>{const item=e.target.closest('[data-item]');if(item)choose(item.dataset.item)};
   select.onchange=find.oninput=filterEvents;
@@ -111,7 +114,8 @@ window.eventBrowser=(()=>{
   $('#ev-blank').onchange=e=>{title.disabled=e.target.checked;showDesigns()};
   function gamePacks(){
     const host=$('#game-packs');host.replaceChildren();
-    for(const [group,name] of Object.entries(gameLibrary.families)){
+    for(const group of gameLibrary.families){
+      const name=gameLibrary.family(group);
       const assets=catalogue.filter(item=>item.group===group),total=assets.reduce((n,it)=>n+it.images.length*2,0);
       const button=document.createElement(window.portableFiles?'a':'button');
       button.className='secondary';
@@ -136,7 +140,5 @@ window.eventBrowser=(()=>{
       host.append(button);
     }
   }
-  gamePacks();matches();
-  if(!$('#events').hidden)show();
-  return {show,gamePacks,matches};
+  return {show,gamePacks,label,groups};
 })();

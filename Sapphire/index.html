@@ -9,27 +9,28 @@
   <link rel="stylesheet" href="faces.css">
   <link rel="stylesheet" href="../project-credit.css">
   <link rel="stylesheet" href="palette.css">
-  <link rel="stylesheet" href="library.css">
-  <script defer src="copy.js"></script>
+  <link rel="stylesheet" href="library.css?v=2">
+  <script defer src="copy.js?v=2"></script>
   <script defer src="catalogue.js"></script>
   <script defer src="editions.js"></script>
-  <script defer src="game.js"></script>
+  <script defer src="game.js?v=2"></script>
   <script defer src="media.js"></script>
-  <script defer src="library.js"></script>
+  <script defer src="library.js?v=2"></script>
   <script defer src="poster.js"></script>
   <script defer src="jszip.min.js"></script>
   <script defer src="events.js"></script>
   <script defer src="event-art.js"></script>
-  <script defer src="event-browser.js"></script>
+  <script defer src="event-browser.js?v=2"></script>
   <script defer src="motifs.js"></script>
-  <script defer src="guidelines.js"></script>
+  <script defer src="guidelines.js?v=2"></script>
+  <script defer src="directory.js?v=2"></script>
 </head>
 <body>
   <header>
     <div class="wrap header">
       <a class="brand" href="#directory"><img alt="" width="40" height="40" src="favicon.svg">Nova Sapphire</a>
-      <nav>
-        <a href="#directory" data-label="directory"></a>
+      <nav class="main-nav">
+        <a href="#directory" data-label="browse"></a>
         <a href="#events" data-label="events"></a>
         <a href="#studio" data-label="studio"></a>
         <a href="#guide" data-label="guide"></a>
@@ -45,34 +46,50 @@
         <div class="wrap hero-copy">
           <div class="eyebrow"><span data-label="server"></span><i></i>NvSP</div>
           <h1 data-label="library"></h1>
-          <button id="feature" class="action"><span data-label="open"></span><span data-icon="expand"></span></button>
+          <div class="search" role="search">
+            <span data-icon="search"></span>
+            <input type="search" id="search" autocomplete="off" maxlength="120" aria-keyshortcuts="/" aria-controls="results">
+            <kbd>/</kbd>
+            <button id="clear-search" data-icon="close" data-hint="clearSearch" hidden></button>
+          </div>
           <div class="slider">
-            <span id="caption" aria-live="polite"></span>
+            <button id="feature" class="caption"><span id="caption" aria-live="polite"></span><span data-icon="expand"></span></button>
             <button id="prev" data-icon="prev" data-hint="previous"></button>
             <button id="next" data-icon="next" data-hint="next"></button>
           </div>
         </div>
       </section>
-      <div class="wrap">
-        <div class="collections">
-          <button id="pickGame"><span data-label="game"></span><b>1,020</b></button>
-          <button id="pickNova"><span data-label="original"></span><b>39</b></button>
-          <button id="pickMarks"><span data-label="marks"></span><b>19</b></button>
-        </div>
-        <div class="toolbar">
-          <div id="gameControls"><select id="group"></select><span id="total"></span></div>
-          <div id="filters" class="tabs"></div>
-          <label class="search"><span data-icon="search"></span><input type="search" id="search" autocomplete="off"></label>
-        </div>
-        <button id="to-graphics" class="secondary" hidden></button>
-        <button id="to-events" class="secondary" hidden></button>
-        <div id="counter" class="sr" role="status"></div>
-        <div id="grid"></div>
-        <div id="game"></div>
-        <div class="pager" hidden><button id="back" data-hint="previous" data-icon="prev"></button><span></span><button id="forward" data-hint="next" data-icon="next"></button></div>
-        <div id="empty" hidden>
-          <h2 data-label="none"></h2>
-          <button class="action" id="reset" data-label="reset"></button>
+      <div class="wrap browser" id="browse">
+        <aside class="index">
+          <h2 data-label="collections"></h2>
+          <div id="collections"></div>
+          <h2 data-label="shortcuts"></h2>
+          <div id="shortcuts"></div>
+        </aside>
+        <div class="listing">
+          <div class="mobile-browse">
+            <select id="collection" data-hint="collections"></select>
+            <select id="quick" data-hint="shortcuts"></select>
+          </div>
+          <div id="trail"></div>
+          <div id="tools" hidden>
+            <select id="group" data-hint="categories"></select>
+            <select id="subset" data-hint="subgroup"></select>
+            <select id="sort" data-hint="sort"></select>
+            <a id="reset" data-label="reset" href="#directory"></a>
+          </div>
+          <div id="counter" class="sr" role="status"></div>
+          <div id="results"></div>
+          <div class="pager" hidden>
+            <button id="back" data-hint="previousPage" data-icon="prev"></button>
+            <select id="page" data-hint="page"></select>
+            <button id="forward" data-hint="nextPage" data-icon="next"></button>
+          </div>
+          <div id="empty" hidden>
+            <h2 data-label="none"></h2>
+            <a class="secondary" id="widen" data-label="searchAll"></a>
+            <a class="action" href="#directory" data-label="reset"></a>
+          </div>
         </div>
       </div>
     </div>
@@ -85,7 +102,9 @@
             <input id="ev-find" type="search" autocomplete="off" data-hint="evSearch">
             <select id="ev-group" data-hint="categories"></select>
           </div>
-          <div id="ev-count" role="status"></div>
+          <div class="ev-summary"><div id="ev-count" role="status"></div>
+            <button id="ev-reset" data-label="reset" hidden></button>
+          </div>
           <select id="ev-picker" data-hint="events"></select>
           <div id="ev-list"></div>
         </aside>
@@ -136,7 +155,7 @@
       <div id="brand-cover">
         <div class="eyebrow">Nova Sapphire<i></i>NvSP</div>
         <h1 data-label="guide"></h1>
-        <div class="quick-links" id="kit-links"></div>
+        <a class="secondary" href="#downloads" id="kit-links"><span data-icon="download"></span><span data-label="downloads"></span></a>
       </div>
       <div class="jump-links"></div>
       <article id="classic-logos">
@@ -187,9 +206,16 @@
     <section class="wrap sheet" id="downloads" hidden>
       <div class="eyebrow">Nova Sapphire<i></i>NvSP</div>
       <h1 data-label="downloads"></h1>
-      <div id="packs"></div>
-      <article><h2 data-label="game"></h2><div id="game-packs"></div></article>
-      <article><h2 data-label="logos"></h2><p data-label="logosHelp"></p><div id="originals"></div></article>
+      <div class="jump-links" id="download-links">
+        <a href="#downloads/brand" aria-controls="download-brand" data-label="kit"></a>
+        <a href="#downloads/fonts" aria-controls="download-fonts" data-label="fontFiles"></a>
+        <a href="#downloads/game" aria-controls="download-game" data-label="game"></a>
+        <a href="#downloads/logos" aria-controls="download-logos" data-label="baseLogos"></a>
+      </div>
+      <article id="download-brand"><h2 data-label="kit"></h2><div id="packs"></div></article>
+      <article id="download-fonts"><h2 data-label="fontFiles"></h2><div id="font-files"></div></article>
+      <article id="download-game"><h2 data-label="game"></h2><div id="game-packs"></div></article>
+      <article id="download-logos"><h2 data-label="baseLogos"></h2><p data-label="logosHelp"></p><div id="originals"></div></article>
     </section>
   </main>
   <footer class="wrap">Nova Sapphire <i></i> <span data-label="server"></span><small class="project-credit">A project led and developed by RaidARQN and SunnyHarry</small></footer>

@@ -57,7 +57,7 @@ const paired = group => group==='scenes' || group==='banners' || group==='templa
 const preview = (group,id,edition,mode=theme) => group === 'icons' ? `icons/${edition}/${id}-${edition}.svg` : `art/${id}${paired(group)&&mode==="light"?"-light":""}.webp`;
 const source = (group,id,edition,mode=theme) => group === 'logos' ? `logos/${id}.png` : preview(group,id,edition,mode);
 const size = id => (dimensions[id] || (groups.banners.includes(id) ? [2172,724] : [512,512])).join(' × ');
-let locale = 'en', current = 0, filter = 'all', colour = 'cyan', surface = 'dark';
+let locale = 'en', current = 0, colour = 'cyan', surface = 'dark';
 let chosen, timer;
 const t = key => messages[key][Object.keys(languages).indexOf(locale)];
 const normalize = value => value.toLowerCase().normalize('NFKD').replace(/\p{M}/gu,'').replace(/[^\p{L}\p{N}]/gu,'');
@@ -88,26 +88,6 @@ function options(kind,values,active) {
   return `<div class="options" role="group" aria-label="${t(kind)}"><span>${t(kind)}</span><div class="switch">
     ${values.map(v=>`<button data-${kind}="${v}" aria-pressed="${active===v}"><i class="${v}"></i>${editions[v]||t(v)}</button>`).join('')}
   </div></div>`;
-}
-function drawGrid() {
-  window.eventBrowser?.matches();
-  window.guidelines?.matches();
-  if (gameLibrary.render()) return;
-  const query = normalize($('#search').value);
-  let count = 0, html = '';
-  for (const [group,ids] of Object.entries(groups)) {
-    if(filter !== 'all' && group !== filter) continue;
-    const matches = ids.filter(id => normalize([id,t(id),t(group),messages[id][0],keywords[id]||'',group==='icons'?'SVG PNG':group==='logos'?'NOVA PNG':'WebP'].join(' ')).includes(query));
-    if(!matches.length) continue;
-    count += matches.length;
-    const controls = group==='icons' ? options('edition',Object.keys(editions),colour) : '';
-    html += `<section><div class="group-head"><h2>${t(group)} <sup>${matches.length}</sup></h2>${controls}</div>
-      <div class="tiles ${group}">${matches.map(id=>card(group,id)).join('')}</div></section>`;
-  }
-  $('#grid').innerHTML = html;
-  $('#counter').textContent = count ? t('directory')+' · '+count : t('none');
-  $('#empty').hidden = !!count;
-  all('[data-filter]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.filter===filter));
 }
 function showDetails(id) {
   const group = Object.keys(groups).find(g=>groups[g].includes(id));
@@ -149,34 +129,49 @@ function drawDownloads() {
   const row = (thumb,title,meta,path) => `<div class="pack">
     <img alt="" src="${asset(thumb)}" loading="lazy"><div><h2>${title}</h2><p>${meta}</p></div>
     ${link(path, t('download')+' '+path.split('.').pop().toUpperCase(),'secondary')}</div>`;
-  $('#packs').innerHTML = [
+  const files = [
     ['art/meteorite.webp', t('original'), '34 WebP · 11 MB','downloads/nova-art.zip'],
     ['logos/nova-transparent.webp',t('logos'),'PNG · WebP · 7.9 MB','downloads/nova-logos.zip'],
     ['motifs/glint-grit-blue.svg', t('marks'), '16 × 7 × 2 · SVG · PNG + 3 WebP','downloads/nova-motifs.zip'],
     ['icons/cyan/crystal-cyan.svg', t('colours'),'ASE · GPL · CSS · JSON','downloads/nova-colours.zip'],
     ['icons/cyan/crystal-cyan.svg', t('icons'), '12 × 3 · SVG + PNG · 279 KB','downloads/nova-icons.zip'],
     ['icons/cyan/notice-cyan.svg',t('desktop'),'Anton · Tomorrow · Barlow Condensed · Noto Sans · Noto Sans KR · 6.4 MB','downloads/nova-desktop.zip'],
-    ['icons/cyan/notice-cyan.svg', t('fonts'), 'Anton · Tomorrow · Barlow Condensed · Noto Sans · 325 KB','downloads/nova-type.zip'],
+    ['icons/cyan/notice-cyan.svg', t('webfonts'), 'Anton · Tomorrow · Barlow Condensed · Noto Sans · 325 KB','downloads/nova-type.zip'],
     ['icons/cyan/members-cyan.svg','Noto Sans KR','한국어 · WOFF2 + CSS · 3.4 MB','downloads/noto-sans-kr.zip']
-  ].map(args=>row(...args)).join('');
+  ];
+  $('#packs').innerHTML = files.slice(0,5).map(args=>row(...args)).join('');
+  $('#font-files').innerHTML = files.slice(5).map(args=>row(...args)).join('');
   window.eventBrowser?.gamePacks();
   $('#originals').innerHTML = groups.logos.map(id=>row(preview('logos',id),'NOVA · '+t(id),size(id)+' px',source('logos',id))).join('');
 }
 function route() {
   const views = ['directory','events','studio','guide','downloads'];
-  const page = location.hash.slice(1).split('/')[0];
+  const page = location.hash.slice(1).split(/[/?]/)[0];
   const view = views.includes(page) ? page : 'directory';
   views.forEach(id=>{
     $('#'+id).hidden = id!==view;
-    const tab = $('nav a[href="#'+id+'"]');
+    const tab = $('.main-nav a[href="#'+id+'"]');
     if (id===view) tab.setAttribute('aria-current','page');
     else tab.removeAttribute('aria-current');
   });
   document.title = 'Nova Sapphire · '+t(view==='directory'?'library':view);
-  if (view === 'events') window.eventBrowser?.show();
+  if (view === 'directory') directory.render();
+  if (view === 'events') window.eventBrowser.show(location.hash.split('/')[1]);
   if (view === 'guide') window.guidelines?.show();
   if (view === 'studio') window.posterStudio?.show();
   window.scrollTo(0,0);
+  if (view === 'downloads') switchSection(view,'brand');
+}
+function switchSection(view,defaultKey) {
+  const links=all('#'+view+' .jump-links a');
+  const key=location.hash.split('/')[1];
+  const active=links.find(a=>a.hash==='#'+view+'/'+key)||links.find(a=>a.hash==='#'+view+'/'+defaultKey);
+  links.forEach(a=>{
+    if(a===active)a.setAttribute('aria-current','page');
+    else a.removeAttribute('aria-current');
+    document.getElementById(a.getAttribute('aria-controls')).hidden=a!==active;
+  });
+  return active.hash.split('/')[1];
 }
 function updateTheme(){
   document.documentElement.dataset.theme=theme;
@@ -192,7 +187,7 @@ $('#mode').onclick=()=>{
   try {localStorage.setItem('nova-art-theme',theme)} catch {}
   colour=theme==='light'?'midnight':'cyan';
   updateTheme();
-  drawGrid();
+  if(!$('#directory').hidden) directory.render();
   drawGuide();
   window.posterStudio?.useTheme(theme);
   if(!$('#events').hidden)window.eventBrowser?.show();
@@ -205,11 +200,8 @@ function translate(lang) {
   $('#language').setAttribute('aria-label',t('language'));
   all('[data-label]').forEach(el=>el.textContent = t(el.dataset.label));
   all('[data-hint]').forEach(el=>el.setAttribute('aria-label',t(el.dataset.hint)));
-  $('#search').placeholder = t('search');
-  $('#search').setAttribute('aria-label',t('search'));
-  $('#filters').innerHTML = ['all',...Object.keys(groups)].map(id=>`<button data-filter="${id}">${t(id)}</button>`).join('');
   updateTheme();
-  drawGrid();
+  directory.index();
   drawGuide();
   drawDownloads();
   route();
@@ -233,9 +225,9 @@ function changeChoice(el) {
     paintDetails();
   } else {
     colour = el.dataset.edition;
-    drawGrid();
+    directory.render();
   }
-  $(($('dialog').open ? 'dialog ' : '#grid ') + (el.dataset.edition ? '[data-edition]' : '[data-surface]')+'[aria-pressed="true"]').focus({preventScroll:true});
+  $(($('dialog').open ? 'dialog ' : '#results ') + (el.dataset.edition ? '[data-edition]' : '[data-surface]')+'[aria-pressed="true"]').focus({preventScroll:true});
 }
 
 all('[data-icon]').forEach(node=>node.innerHTML=icon(node.dataset.icon));
@@ -245,19 +237,11 @@ $('#language').onchange = e=>{
   translate(e.target.value);
   try { localStorage.setItem('nova-art-language',locale); } catch {}
 };
-$('#search').oninput = ()=>gameLibrary.home();
 $('#feature').onclick = ()=>showDetails(groups.banners[current]);
 $('#prev').onclick = ()=>setFeature(current-1);
 $('#next').onclick = ()=>setFeature(current+1);
 $('#close').onclick = ()=>$('dialog').close();
 $('dialog').onclose = ()=>document.body.classList.remove('modal');
-$('#reset').onclick = ()=>{
-  $('#search').value='';
-  filter='all';
-  $('#group').value='all';
-  gameLibrary.home();
-  $('#search').focus();
-};
 document.addEventListener('click',e=>{
   if(e.target === $('dialog')) return $('dialog').close();
   const target=e.target.closest('button');
@@ -265,11 +249,12 @@ document.addEventListener('click',e=>{
   const data=target.dataset;
   if (target.id==='edit-art') { $('dialog').close(); window.posterStudio.show(chosen.id,surface); location.hash='studio'; }
   if (data.id) showDetails(data.id);
-  if (data.filter) { filter=data.filter; drawGrid(); }
   if (data.edition || data.surface) changeChoice(target);
   if (data.colour) copyHex(data.colour);
 });
 window.addEventListener('hashchange',route);
 let preferred;
 try { preferred = localStorage.getItem('nova-art-language') || localStorage.getItem('nova-language'); } catch {}
-translate(new URLSearchParams(location.search).get('lang') || preferred || 'en');
+document.addEventListener('DOMContentLoaded',()=>{
+  translate(new URLSearchParams(location.search).get('lang') || preferred || 'en');
+});
