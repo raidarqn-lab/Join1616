@@ -404,7 +404,7 @@ dialog .icons img {padding:36px}
 .categories,.result-links {display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:12px}
 .categories a,.result-links :is(a,button) {border:1px solid var(--line); border-radius:13px; padding:10px 14px; min-height:91px; gap:15px; background:linear-gradient(100deg,color-mix(in srgb,var(--tint) 55%,var(--surface)),var(--surface) 55%)}
 .categories a:hover,.result-links :is(a,button):hover {border-color:var(--focus); background:var(--tint)}
-.categories i {flex:none; width:clamp(55px,5vw,74px); aspect-ratio:1; background:url(categories.webp) no-repeat 0 0 / 300% 700%}
+.categories i {flex:none; width:clamp(55px,5vw,74px); aspect-ratio:1; background:url(categories.webp?v=2605986) no-repeat 0 0 / 300% 700%}
 .categories span,.result-links span {display:flex; flex-direction:column; gap:5px; overflow-wrap:anywhere}
 .categories strong,.result-links strong {font-weight:710; font-size:16px; line-height:1.32}
 .categories small,.result-links small {font-size:13px; color:var(--muted); line-height:1.3}
@@ -417,7 +417,7 @@ dialog .icons img {padding:36px}
 .result-links button {text-align:left}
 .result-links i {width:44px; height:44px; flex:none; display:grid; place-items:center}
 .result-links i :is(img,canvas) {height:44px; width:44px; object-fit:contain}
-.ornament {background:url(graphics.webp) no-repeat 0 0 / 500% 400%}
+.ornament {background:url(graphics.webp?v=2605986) no-repeat 0 0 / 500% 400%}
 [data-theme=light] .ornament {background-color:var(--midnight); border-radius:6px}
 #guide .jump-links a:hover,#download-links a:hover {background:none; color:var(--focus)}
 #guide article .brand-row {gap:10px}
