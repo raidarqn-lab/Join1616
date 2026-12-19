@@ -1,0 +1,218 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#0B1423">
+  <title>Nova Sapphire · Artwork library</title>
+  <link rel="icon" href="favicon.svg">
+  <link rel="stylesheet" href="faces.css">
+  <link rel="stylesheet" href="../project-credit.css">
+  <link rel="stylesheet" href="palette.css">
+  <link rel="stylesheet" href="library.css">
+  <script defer src="copy.js"></script>
+  <script defer src="catalogue.js"></script>
+  <script defer src="editions.js"></script>
+  <script defer src="game.js"></script>
+  <script defer src="media.js"></script>
+  <script defer src="library.js"></script>
+  <script defer src="poster.js"></script>
+  <script defer src="jszip.min.js"></script>
+  <script defer src="events.js"></script>
+  <script defer src="event-art.js"></script>
+  <script defer src="event-browser.js"></script>
+  <script defer src="motifs.js"></script>
+  <script defer src="guidelines.js"></script>
+</head>
+<body>
+  <header>
+    <div class="wrap header">
+      <a class="brand" href="#directory"><img alt="" width="40" height="40" src="favicon.svg">Nova Sapphire</a>
+      <nav>
+        <a href="#directory" data-label="directory"></a>
+        <a href="#events" data-label="events"></a>
+        <a href="#studio" data-label="studio"></a>
+        <a href="#guide" data-label="guide"></a>
+        <a href="#downloads" data-label="downloads"></a>
+      </nav>
+      <div class="preferences"><button id="mode"></button><label class="language"><span data-icon="globe"></span><select id="language" aria-label="Language"></select><span data-icon="down"></span></label></div>
+    </div>
+  </header>
+  <main>
+    <div id="directory">
+      <section class="hero">
+        <div class="sky"></div>
+        <div class="wrap hero-copy">
+          <div class="eyebrow"><span data-label="server"></span><i></i>NvSP</div>
+          <h1 data-label="library"></h1>
+          <button id="feature" class="action"><span data-label="open"></span><span data-icon="expand"></span></button>
+          <div class="slider">
+            <span id="caption" aria-live="polite"></span>
+            <button id="prev" data-icon="prev" data-hint="previous"></button>
+            <button id="next" data-icon="next" data-hint="next"></button>
+          </div>
+        </div>
+      </section>
+      <div class="wrap">
+        <div class="collections">
+          <button id="pickGame"><span data-label="game"></span><b>1,020</b></button>
+          <button id="pickNova"><span data-label="original"></span><b>39</b></button>
+          <button id="pickMarks"><span data-label="marks"></span><b>19</b></button>
+        </div>
+        <div class="toolbar">
+          <div id="gameControls"><select id="group"></select><span id="total"></span></div>
+          <div id="filters" class="tabs"></div>
+          <label class="search"><span data-icon="search"></span><input type="search" id="search" autocomplete="off"></label>
+        </div>
+        <button id="to-graphics" class="secondary" hidden></button>
+        <button id="to-events" class="secondary" hidden></button>
+        <div id="counter" class="sr" role="status"></div>
+        <div id="grid"></div>
+        <div id="game"></div>
+        <div class="pager" hidden><button id="back" data-hint="previous" data-icon="prev"></button><span></span><button id="forward" data-hint="next" data-icon="next"></button></div>
+        <div id="empty" hidden>
+          <h2 data-label="none"></h2>
+          <button class="action" id="reset" data-label="reset"></button>
+        </div>
+      </div>
+    </div>
+    <section class="wrap sheet" id="events" hidden>
+      <div class="eyebrow">Nova Sapphire <i></i> Last War</div>
+      <div class="ev-header"><h1 data-label="events"></h1><p data-label="evScope"></p></div>
+      <div class="ev-layout">
+        <aside>
+          <div class="ev-filters">
+            <input id="ev-find" type="search" autocomplete="off" data-hint="evSearch">
+            <select id="ev-group" data-hint="categories"></select>
+          </div>
+          <div id="ev-count" role="status"></div>
+          <select id="ev-picker" data-hint="events"></select>
+          <div id="ev-list"></div>
+        </aside>
+        <div id="ev-stage">
+          <div class="ev-current">
+            <div><small id="ev-label"></small><h2 id="ev-name"></h2></div>
+            <button id="ev-zip" class="action"></button>
+          </div>
+          <div class="ev-tools">
+            <input maxlength="68" data-hint="headline" id="ev-title">
+            <select id="ev-colour" data-hint="accent">
+              <option value="auto" data-label="automatic"></option><option value="solid" data-label="solid"></option>
+              <option value="gradient" data-label="gradient"></option>
+            </select>
+            <button id="ev-restore" data-label="evReset"></button>
+            <label><input type="checkbox" id="ev-blank"><span data-label="evCut"></span></label>
+          </div>
+          <div id="ev-designs"></div>
+          <p id="ev-notice" role="status"></p>
+        </div>
+      </div>
+    </section>
+    <section class="wrap sheet" id="studio" hidden>
+      <div class="studio-head">
+        <h1 data-label="studio"></h1>
+        <label class="template-picker"><span data-label="templates"></span><select id="layout"></select></label>
+      </div>
+      <div class="designer">
+        <div class="preview-panel">
+          <canvas id="print" width="1024" height="1536" role="img"></canvas>
+          <div class="export"><span id="resolution"></span><button id="export" class="action"><span data-icon="download"></span>PNG</button></div>
+          <div role="alert" id="warning"></div>
+        </div>
+        <div class="fields">
+          <div class="switches"><select id="paper" aria-label="Edition"></select>
+            <label><input type="checkbox" id="gradient" checked><span data-label="gradient"></span></label>
+            <label><input type="checkbox" id="glow" checked><span data-label="glow"></span></label>
+          </div>
+          <div id="headlines"></div>
+          <h2 data-label="message"></h2>
+          <p data-label="sample"></p>
+          <div id="translations"></div>
+          <button class="secondary" id="restore" data-label="restore"></button>
+        </div>
+      </div>
+    </section>
+    <section class="wrap sheet" id="guide" hidden>
+      <div id="brand-cover">
+        <div class="eyebrow">Nova Sapphire<i></i>NvSP</div>
+        <h1 data-label="guide"></h1>
+        <div class="quick-links" id="kit-links"></div>
+      </div>
+      <div class="jump-links"></div>
+      <article id="classic-logos">
+        <div class="brand-row"><h2 data-label="baseLogos"></h2><div class="quick-links" id="logo-pack"></div></div>
+        <p data-label="logosHelp"></p>
+        <div id="logo-examples"></div>
+      </article>
+      <article id="brand-colours">
+        <div class="brand-row"><h2 data-label="colours"></h2><div id="palette-pack"></div></div>
+        <p data-label="coloursHelp"></p>
+        <div id="swatches"></div>
+        <div role="status" id="copied"></div>
+        <div id="tone-pairs"></div>
+        <div class="gradient-bars"></div>
+        <p data-label="effectTip"></p>
+      </article>
+      <article id="brand-type">
+        <div class="brand-row"><h2 data-label="type"></h2><div class="quick-links" id="font-packs"></div></div>
+        <input type="text" maxlength="55" id="try-text" data-hint="typePreview">
+        <p data-label="typeHelp"></p>
+        <div class="specimens">
+          <div><b>Anton · <span data-label="titles"></span></b><div class="display" data-label="desert-storm"></div></div>
+          <div><b>Tomorrow ExtraBold Italic · <span data-label="accent"></span></b><div class="rush" data-label="crystal-market"></div></div>
+          <div><b>Barlow Condensed · <span data-label="message"></span></b><div class="notice" data-label="welcome"></div></div>
+          <div><b>Noto Sans · <span data-label="text"></span></b><div data-label="example"></div></div>
+        </div>
+      </article>
+      <article id="custom-graphics">
+        <div class="brand-row"><h2 data-label="marks"></h2><div class="quick-links" id="mark-pack"></div></div>
+        <p data-label="logoTip"></p>
+        <div class="brand-row">
+          <div id="finish" class="tabs"></div>
+          <input type="search" id="mark-search" data-hint="search">
+        </div>
+        <div id="mark-variants"></div>
+        <p data-label="brushTip"></p>
+        <div id="mark-list"></div>
+      </article>
+      <article id="brand-art">
+        <h2 data-label="styles"></h2>
+        <p data-label="orbitTip"></p>
+        <div id="sky-pair"></div>
+        <p data-label="bannersHelp"></p>
+        <div class="example"><div data-label="welcome" class="display"></div></div>
+        <div class="quick-links" id="art-links"></div>
+      </article>
+    </section>
+    <section class="wrap sheet" id="downloads" hidden>
+      <div class="eyebrow">Nova Sapphire<i></i>NvSP</div>
+      <h1 data-label="downloads"></h1>
+      <div id="packs"></div>
+      <article><h2 data-label="game"></h2><div id="game-packs"></div></article>
+      <article><h2 data-label="logos"></h2><p data-label="logosHelp"></p><div id="originals"></div></article>
+    </section>
+  </main>
+  <footer class="wrap">Nova Sapphire <i></i> <span data-label="server"></span><small class="project-credit">A project led and developed by RaidARQN and SunnyHarry</small></footer>
+  <dialog id="original-dialog" aria-labelledby="art-name">
+    <div class="viewer">
+      <div class="dialog-top"><span class="eyebrow" id="art-group"></span><button id="close" data-icon="close" data-hint="close" autofocus></button></div>
+      <div class="canvas" id="canvas"><img alt="" id="full"></div>
+      <div class="info">
+        <div><h2 id="art-name"></h2><div id="size"></div></div>
+        <div id="files"></div>
+      </div>
+      <div id="options"></div>
+      <p id="tip"></p>
+    </div>
+  </dialog>
+  <dialog id="game-dialog" aria-labelledby="subject">
+    <div class="viewer">
+      <div class="dialog-top"><span id="family" class="eyebrow"></span><button data-icon="close" data-hint="close" id="dismiss"></button></div>
+      <div class="canvas" id="edition-art"></div>
+      <div class="info"><h2 id="subject"></h2><div id="get-game"></div></div>
+      <div id="poses" class="switch"></div>
+      <div id="variants" class="switch"></div>
+    </div>
+  </dialog>
+</body>
+</html>
