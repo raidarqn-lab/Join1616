@@ -73,7 +73,8 @@
     write('.trail b',english?'Code Boss · Wanted Boss':t.wanted);
     const destinations=[['./',t.season],['/guides/',t.all],['/guides/',t.guides],['/guides/?topic=bosses',t.bosses]];
     all('nav a,.trail a').forEach((a,i)=>{
-      a.textContent=destinations[i][1];a.href=localized(destinations[i][0],lang);
+      a.textContent=destinations[i][1];
+      a.href=localized(destinations[i][0],lang)+(i===0?'&theme='+mode:'');
     });
     for(const link of [...choices,...themes]){
       const {view,mode:theme}=link.dataset;

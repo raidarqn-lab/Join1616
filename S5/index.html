@@ -8,6 +8,16 @@
 <link rel="canonical" href="https://join1616.com/S5/"><link rel="icon" href="./lotti.webp">
 <meta property="og:title" content="Wild West Academy · Season 5 mail">
 <meta property="og:image" content="https://join1616.com/S5/welcome.webp">
+<script>
+(() => {
+  let theme = new URLSearchParams(location.search).get('theme');
+  if (!['light','dark'].includes(theme)) {
+    try { theme=localStorage.getItem('nvsp-s5-theme') } catch {}
+  }
+  document.documentElement.dataset.theme = ['light','dark'].includes(theme) ? theme :
+    matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+})();
+</script>
 <style>
 @font-face{font-family:Bevan;src:url(../S5bg/fonts/bevan-Bevan-Regular.ttf);font-display:swap}
 @font-face{font-family:Source;src:url(../S5bg/fonts/SourceSans3-Regular.ttf);font-display:swap}
@@ -79,29 +89,427 @@ article{padding:18px 14px 26px}.cover{max-height:120px}.banner{border-radius:12p
 .avatar{font-weight:700;color:var(--sea)}.bar .avatar{color:white}
 .who strong,#author{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .bar>.flex:first-child,.bar>.flex:first-child>div{min-width:0}.tools{flex:none}
+
+/* Mail controls share the original inbox palette. */
+:root {
+  --panel:#fffdf7; --wash:#f7f3e9; --tint:#e1efea; --action:#07565b;
+  --on-action:#fff; --edge:#f1d99e75; --open:#faedcc; --selected:#dfbd75;
+}
+option {background:var(--panel)}
+#theme,.library summary {
+  display:flex;align-items:center;justify-content:center;gap:9px;
+  border:1px solid var(--edge);border-radius:24px;min-height:42px;
+  color:var(--paper);font-weight:600;cursor:pointer;list-style:none
+}
+.library summary {padding:7px 16px}
+.library summary::-webkit-details-marker {display:none}
+.library summary::after {
+  content:"";width:7px;height:7px;transform:translateY(-2px) rotate(45deg);
+  border:solid currentColor;border-width:0 2px 2px 0
+}
+.library[open] summary::after {transform:translateY(2px) rotate(225deg)}
+#theme {width:42px}
+#theme:hover,.library summary:hover,.library[open] summary {color:var(--green);background:var(--panel)}
+#theme .sun {display:none}
+.library {position:relative;z-index:10}
+.menu-panel {
+  position:absolute;inset-inline-end:0;inset-block-start:calc(100% + 8px);
+  width:385px;max-height:calc(100dvh - 90px);overflow:auto;overscroll-behavior:contain;
+  padding:10px 12px;border-radius:18px;border:1px solid var(--selected);
+  background:var(--panel);color:var(--ink);box-shadow:0 14px 45px #00172252;
+  font-size:16px;line-height:1.25;scrollbar-width:thin
+}
+.menu-panel h3 {
+  display:flex;align-items:center;gap:10px;padding:9px 10px 5px;
+  font:400 16px/1.3 var(--display);color:var(--sea)
+}
+.menu-panel h3::after {content:"";height:1px;background:var(--line);flex:1}
+.menu-panel a {
+  display:flex;align-items:center;gap:11px;min-height:44px;border-radius:10px;
+  font-weight:600;padding:7px 10px;color:var(--green);overflow-wrap:anywhere
+}
+.menu-panel a[aria-current] {background:var(--open);box-shadow:inset 0 0 0 1px var(--selected)}
+.menu-panel a:is(:hover,:focus-visible) {background:var(--tint)}
+.menu-panel img,.art-icon {width:55px;height:34px;object-fit:cover;border-radius:7px;flex:none}
+.art-icon {display:grid;place-items:center;background:var(--tint);color:var(--green)}
+.art-icon svg {width:24px;height:24px}
+.menu-panel .boss {font-size:18px}
+.codes,.files {display:flex;align-items:center;flex-wrap:wrap;gap:5px;padding:3px 9px}
+.codes a,.files a {justify-content:center;flex:auto;border:1px solid var(--line);min-height:38px;font-size:14px;padding:6px}
+.files {margin-bottom:3px;font-size:14px;color:var(--mute)}
+.files span {flex:1;min-width:118px}
+.files a {flex:0 0 66px}
+.menu-panel small {margin-inline-start:auto;font-size:13px;color:var(--mute)}
+.menu-panel .all-guides {justify-content:space-between;margin-block-start:6px;border-top:1px solid var(--line);border-radius:0 0 10px 10px}
+#inbox {flex:1}
+#inbox:has(+ #empty:not([hidden])) {flex:none;padding-bottom:0}
+.sectionTitle {gap:8px}
+#title {min-width:0}
+.count {margin-inline-end:auto}
+.mail-controls {display:flex;align-items:center;gap:2px}
+.mail-controls button {min-width:35px;min-height:35px;border-radius:10px}
+.mail-controls svg {width:19px;height:19px}
+.mail-controls button[aria-pressed=true] {background:var(--tint)}
+#sort[aria-pressed=true] svg {transform:scaleY(-1)}
+.compact .snippet {display:none}
+.compact .thread {padding-block:7px;gap:10px}
+.compact .thread .avatar {width:35px;height:35px}
+.compact .thread .teaser b {font-size:16px;margin-bottom:0;-webkit-line-clamp:1}
+.compact .thread+.thread::before {inset-inline-start:54px}
+#notice {z-index:3;pointer-events:none}
+input::placeholder {color:var(--mute);opacity:1}
+#original {max-width:140px;line-height:1.2}
+[dir=rtl] .bar {padding-inline-start:12px}
+[dir=rtl] article[dir=ltr] .bubble:not(.ticket) {border-radius:20px 20px 20px 4px}
+:lang(ar) :is(h1,h2,h3),:lang(ko) :is(h1,h2,h3),:lang(zh) :is(h1,h2,h3) {letter-spacing:normal;font-family:inherit;font-weight:700}
+[dir=rtl] :is(h1,h2,h3) {line-height:1.45}
+
+/* Sapphire night uses the same artwork, conversation and controls. */
+:root[data-theme=dark] {
+  color-scheme:dark;--green:#76ebf2;--sea:#f4f8fc;--gold:#27dde8;--paper:#f4f8fc;
+  --ink:#e7f2fc;--line:#304d6a;--mute:#b3c7de;--panel:#10253c;--wash:#0b1c30;
+  --tint:#124159;--action:#27dde8;--on-action:#082b50;--open:#123b58;
+  --selected:#2898ac;--edge:#81cee66e
+}
+[data-theme=dark] body {background:radial-gradient(ellipse at 20% 0%,#082b50,transparent 64%),#0b1423}
+[data-theme=dark] :focus-visible {outline-color:#b5dd4a}
+[data-theme=dark] #theme .moon {display:none}
+[data-theme=dark] #theme .sun {display:block}
+[data-theme=dark] :is(main,aside,.bar,.go) {background:var(--panel);border-color:var(--line)}
+[data-theme=dark] .bar {box-shadow:0 1px var(--line)}
+[data-theme=dark] :is(.count,#original,.icon:hover,.avatar,.selected .avatar) {background:var(--tint)}
+[data-theme=dark] .search {background:var(--wash)}
+[data-theme=dark] .thread+.thread::before {border-color:var(--line)}
+[data-theme=dark] .thread:hover {background:#173550}
+[data-theme=dark] .thread.selected {background:var(--open);border-color:var(--selected)}
+[data-theme=dark] :is(.snippet,.day,footer) {color:var(--mute)}
+[data-theme=dark] .day::before,[data-theme=dark] .day::after {background:var(--line)}
+[data-theme=dark] .reader {background-color:#0b192b;background-image:radial-gradient(#70ddec1a 1px,transparent 1.2px)}
+[data-theme=dark] .bubble {background:#142e4a;box-shadow:0 1px 4px #030b1766}
+[data-theme=dark] .bubble.illustrated {background:#15334e}
+[data-theme=dark] :is(.bubble.ticket,.flag,.signed) {background:#124159;color:#b3f8e6}
+[data-theme=dark] .ticket h3 {color:#86f0d0}
+[data-theme=dark] :is(#next,#notice) {background:var(--action);color:var(--on-action)}
+@media(max-width:780px){
+  .library summary {font-size:15px;padding-inline:12px}
+  .menu-panel {font-size:16px}
+  .mail-controls button {min-width:40px;min-height:40px}
+}
+@media(max-width:615px){
+  .select svg {display:none}
+  nav {padding:10px 12px;gap:6px}
+  #theme {border:0;width:36px}
+  .bar .tools .icon {min-width:36px}
+  .bar .flex {gap:4px}
+  #original {max-width:94px}
+}
+@media(max-width:440px){
+  .library summary {gap:7px;padding-inline:10px}
+  .options .select {max-width:104px}
+  .options .select select {width:100%}
+  .bar .avatar {width:34px;height:34px}
+  .bar small {font-size:12px;line-height:1.15}
+  #original {font-size:13px;padding-inline:7px}
+}
+@media(max-width:360px){
+  nav {padding-inline:8px}
+  .bar .tools .icon {min-width:32px}
+  .bar #original {max-width:80px}
+  .bar #author {font-size:15px}
+  .go a {white-space:normal;font-size:14px}
+  .go #next {padding-inline:8px}
+  .menu-panel {padding:7px}
+}
+@media(max-height:540px) {
+  nav {min-height:50px;padding-block:4px}
+  .intro {padding-block:4px}
+  .search {margin-top:4px}
+  .bar,.go {padding-block:4px}
+  footer {display:none}
+}
+@media print {
+  :root,:root[data-theme=dark] {color-scheme:light;--ink:#252525;--green:#07565b;--sea:#063f43;--mute:#555}
+  nav,aside,.tools,#back,.go,#notice,footer {display:none!important}
+  body,main,.reader,#view,.wrap {display:block!important;width:100%;height:auto;overflow:visible;border:0;box-shadow:none}
+  body,main,.bar,.reader,.bubble {background:white!important;color:var(--ink)!important;box-shadow:none!important}
+  article {padding:12px;font-size:11pt}
+  .bubble {break-inside:avoid;margin:0!important;padding:8px 0}
+  .ticket h3 {color:var(--sea)!important}
+  .banner {max-height:180px;object-fit:cover}
+}
+
+/* A site masthead above the original split inbox. */
+body {display:block;height:auto;min-height:100dvh;background:#fff5df}
+[data-theme=dark] body {background:#0b1423}
+.wrap {margin-inline:auto}
+.masthead {color:var(--paper);background:#063f43}
+[data-theme=dark] .masthead {background:#091c31}
+.top {min-height:68px;display:flex;align-items:center;gap:clamp(24px,5vw,76px)}
+.top .brand {display:inline-flex;align-items:center;gap:9px;font:400 22px/1 Bevan,Georgia,serif;color:var(--paper);letter-spacing:-.7px;white-space:nowrap}
+.brand svg {width:36px;height:36px;color:var(--gold)}
+.options {margin-inline-start:auto;gap:9px}
+.options .select {min-height:42px;border-color:var(--edge)}
+#primary {min-height:0;padding:0;gap:clamp(20px,3vw,43px);align-self:stretch;justify-content:start}
+#primary [data-route],.guide-nav {display:flex;align-items:center;gap:9px;height:100%;font-weight:600;position:relative}
+#primary .guide-nav {gap:0}
+#primary [aria-current],#primary [data-route]:hover,.guide-nav:has(details[open]) [data-route] {color:var(--gold)}
+#primary [aria-current]::after {
+  content:"";height:3px;background:var(--gold);border-radius:4px 4px 0 0;position:absolute;inset:auto 0 0
+}
+#primary svg {width:20px;height:20px}
+.library summary {border:none;min-width:32px;padding:0 9px;border-radius:10px}
+.library summary::after {width:6px;height:6px}
+.menu-panel {inset-inline:-180px auto;inset-block-start:calc(100% + 12px);width:min(385px,94vw)}
+#primary .menu-panel a[aria-current] {color:var(--green)}
+#primary .menu-panel a[aria-current]::after {display:none}
+.mast-art {
+  position:relative;isolation:isolate;overflow:hidden;--direction:90deg;--base:#073c40;
+  border-top:1px solid var(--edge);border-bottom:3px solid var(--gold);background:var(--base)
+}
+.mast-art img {width:75%;height:100%;object-fit:cover;object-position:center 4%;position:absolute;inset:0;inset-inline-start:auto;transform:scaleX(-1);z-index:-1}
+.mast-art::after {
+  content:"";position:absolute;inset:0;z-index:-1;
+  background:linear-gradient(var(--direction),var(--base) 25%,color-mix(in srgb,var(--base) 76%,transparent) 44%,transparent 70%),linear-gradient(0deg,#091a2b46,transparent)
+}
+.mast-art:dir(rtl) {--direction:270deg}
+.mast-art:dir(rtl) img {transform:none}
+[data-theme=dark] .mast-art {--base:#082b50}
+[data-theme=dark] .mast-art img {filter:brightness(.82) saturate(.9)}
+.mast-art .wrap {padding-block:24px 27px}
+#season {display:flex;align-items:center;gap:11px;color:var(--gold);font-size:14px;line-height:1.3;font-weight:600;letter-spacing:.2em;text-transform:uppercase}
+#season:lang(ar) {letter-spacing:0}
+#season::before {content:"✦";font-size:17px}
+#season::after {content:"";width:62px;height:1px;background:linear-gradient(90deg,currentColor,transparent)}
+#season:dir(rtl)::after {transform:rotate(180deg)}
+.mast-art h1 {max-width:67%;margin-top:5px;font-size:clamp(30px,3.1vw,46px);line-height:1.17;letter-spacing:-.03em;text-shadow:0 2px 5px #032222b3;text-wrap:balance;overflow-wrap:anywhere}
+.mast-art h1:lang(ar) {letter-spacing:0;line-height:1.35}
+main.wrap {margin-block:23px 0;min-height:570px;height:max(630px,calc(100dvh - 280px));border-radius:18px;box-shadow:0 7px 25px #41301a0d}
+main .intro {padding-top:19px}
+main .bar {min-height:75px}
+footer.wrap {font-size:14px;color:var(--mute);padding:19px 4px}
+.destination {padding-block:30px;min-height:480px;overflow-wrap:anywhere}
+.section-head,.topic-title {display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:20px;flex-wrap:wrap}
+.section-head h2 {font-size:clamp(24px,2.7vw,35px)}
+.destination a,.destination h3 {color:var(--green);font-weight:600}
+.destination a:hover {text-decoration:underline;text-underline-offset:4px}
+.destination .search {background:var(--panel);margin:0;width:min(100%,340px)}
+.feature,.reference,.guide-links {background:var(--panel);border:1px solid var(--line);border-radius:18px;overflow:hidden;box-shadow:0 6px 20px #2e22080a}
+.feature {display:grid;grid-template-columns:43% 1fr}
+.guide-art img {width:100%;height:100%;object-fit:cover;display:block}
+.feature-text {padding:clamp(20px,2.4vw,35px)}
+.feature-text h3 {font:400 clamp(20px,2.2vw,27px)/1.3 var(--display)}
+.feature-text h3 a {font-weight:inherit}
+.feature-text p {margin:9px 0 18px}
+.code-links,.report-links,.topics {display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.code-links a,.topics a {font-weight:600;padding:10px 16px;border:1px solid var(--line);background:var(--panel);border-radius:10px;color:var(--green)}
+.code-links a {border-color:var(--green)}
+.code-links a:hover,.topics a:hover {background:var(--tint);text-decoration:none}
+.topics a[aria-current] {background:var(--action);color:var(--on-action);border-color:var(--action)}
+.report-links {border-top:1px solid var(--line);margin-top:18px;padding-top:12px;gap:5px 17px;font-size:15px;color:var(--mute)}
+.report-links a {padding-block:6px}
+.guide-links {display:grid;margin-top:20px}
+.guide-links a,.tip-row {display:flex;align-items:center;gap:17px;padding:16px 23px}
+.guide-links a+a,.tip-row+.tip-row {border-top:1px solid var(--line)}
+.guide-links a:hover {background:var(--wash);text-decoration:none}
+.guide-links img,.guide-links .art-icon {border-radius:8px;object-fit:cover;width:100px;height:55px}
+.guide-links a::after,.more::after,.read::after {content:"→";margin-inline-start:auto;padding-inline-start:8px}
+.guide-links a:dir(rtl)::after,.more:dir(rtl)::after,.read:dir(rtl)::after {content:"←"}
+.topics {margin-bottom:18px}
+.topic-title {padding:18px 23px;background:var(--wash);border-bottom:1px solid var(--line);margin:0}
+.topic-title h3 {font-size:22px}
+.tip-row img {width:66px;max-height:78px;object-fit:contain;flex:none}
+.tip-row a {display:inline-block;font-size:19px}
+.tip-row p {margin-top:4px;white-space:pre-line}
+#no-tip {padding:22px;color:var(--mute)}
+@media(min-width:781px) and (max-height:820px) {
+  .top {min-height:60px}
+  .mast-art .wrap {padding-block:15px 18px}
+  .mast-art h1 {font-size:clamp(27px,2.8vw,38px)}
+  main.wrap {margin-block-start:16px;min-height:500px;height:max(540px,calc(100dvh - 235px))}
+  main .intro {padding-top:12px}
+  main .bar {min-height:64px;padding-block:9px}
+}
+@media(max-width:940px) {
+  .menu-panel {inset-inline:50% auto;transform:translateX(-50%)}
+  .menu-panel:dir(rtl) {transform:translateX(50%)}
+  .top {gap:24px}
+  .top .brand {font-size:19px}
+  #primary {gap:18px}
+  #primary [data-route] {font-size:16px}
+  .feature {grid-template-columns:37% 1fr}
+}
+@media(max-width:780px) {
+  .top {gap:12px;flex-wrap:wrap;padding:9px 15px 0;row-gap:4px}
+  .top .brand {font-size:19px}
+  .brand svg {display:block;width:31px;height:31px}
+  #primary {order:3;width:100%;min-height:45px;gap:0;justify-content:space-between}
+  #primary [data-route],.guide-nav {height:45px;gap:5px}
+  .library summary {min-width:29px;padding-inline:6px}
+  .mast-art img {width:100%;object-position:20% 10%}
+  .mast-art::after {background:linear-gradient(var(--direction),var(--base) 1%,color-mix(in srgb,var(--base) 70%,transparent) 42%,transparent 80%)}
+  .mast-art .wrap {padding:14px 17px 17px}
+  .mast-art h1 {max-width:70%;font-size:clamp(23px,5vw,33px);margin-top:2px}
+  #season {font-size:12px}
+  #season::before {font-size:14px}
+  #season::after {width:38px}
+  main.wrap {width:calc(100% - 24px);margin-top:13px;min-height:0;height:auto;border:1px solid var(--line);border-radius:15px}
+  #inbox {overflow:visible;flex:auto}
+  .intro {padding-inline:14px}
+  main .intro {padding-top:12px}
+  .search {margin-top:9px}
+  .thread {padding-inline:7px;gap:10px}
+  main .bar {min-height:55px}
+  .reader #view {flex:auto;overflow:visible}
+  .reading main.wrap {overflow:visible}
+  .reading .reader {border-radius:inherit}
+  .reading .bar {border-radius:15px 15px 0 0;position:sticky;top:0}
+  .go {border-radius:0 0 15px 15px}
+  .reading .mast-art {display:none}
+  footer.wrap {display:block;font-size:12px}
+  .destination {padding:21px 14px}
+  .feature {grid-template-columns:1fr}
+  .guide-art img {height:auto}
+  .feature-text {padding:17px}
+  .guide-links a,.tip-row,.topic-title {padding:13px 14px;gap:11px}
+  .guide-links img,.guide-links .art-icon {width:73px;height:50px}
+  .tip-row {align-items:start}
+  .tip-row img {width:50px}
+  .tip-row p {font-size:16px}
+  .topics a,.code-links a {font-size:15px;padding:10px}
+}
+@media(max-width:480px) {
+  .top {padding-inline:14px}
+  .top .brand {font-size:17px}
+  #primary [data-route] {font-size:15px}
+  #primary [data-route] svg {width:18px}
+  .options {gap:5px}
+  #theme {width:38px}
+  .bar .tools .icon {min-width:32px}
+  main.wrap {width:calc(100% - 14px)}
+  .section-head {margin-bottom:14px}
+  .destination .search {width:100%}
+  .topics {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}
+  .topics a {display:flex;align-items:center;min-height:44px;line-height:1.2}
+}
+@media(max-width:380px) {
+  #primary [data-route] svg {display:none}
+  .top {gap:3px;padding-inline:10px}
+  .brand svg {width:25px}
+  .thread .avatar {width:43px;height:43px}
+  .thread .who time {font-size:12px}
+  .bar .tools .icon {min-width:29px}
+}
+@media print {
+  .masthead,.destination {display:none!important}
+  main.wrap {min-height:0;margin:0;width:100%}
+}
+/* Keep the chevron visually joined to the guide link. */
+.guide-nav .library summary:hover,.guide-nav .library[open] summary {background:transparent;color:var(--gold)}
+.destination h2:focus {outline:none}
+.menu-panel {font-weight:400}
+.menu-panel .boss {font-weight:600}
+#primary .menu-panel a[aria-current] {color:var(--green)}
+@media(max-width:780px) {
+  #primary {position:relative}
+  #primary .guide-nav,#primary .library {position:static}
+  #primary .menu-panel {position:absolute;inset:calc(100% + 5px) auto auto 50%;transform:translateX(-50%);max-height:calc(100dvh - 115px)}
+  #primary .menu-panel {z-index:11}
+}
 </style>
-<link rel="stylesheet" href="/S5/guide-menu.css"><script defer src="/S5/lineup-copy.js"></script><script defer src="/S5/boss-tools.js"></script><script defer src="/S5/guide-menu.js"></script>
 </head>
 <body>
 <svg style="display:none" aria-hidden="true"><symbol id="chev" viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></symbol></svg>
-<nav class="wrap"><div class="lead flex"><a class="brand" href="../">1616</a><span class="star">✦</span><h1>Wild West Academy</h1></div>
-<div class="flex"><details class="jg">
-  <summary><span id="guides" data-jg="0">Guides</span></summary>
-  <div class="jg-panel">
-    <div class="jg-path"><span data-jg="1">Bosses</span><i aria-hidden="true"></i><span data-jg="2">Code Boss</span></div>
-    <a class="jg-cover" href="/S5/code-boss-lineups.html"><img src="/S5/boss-banner-light.webp" alt="" width="660" height="219"><b data-jg="3">Lineups</b></a>
-    <a href="/S5/code-boss-lineups.pdf"><span data-jg="4">Squad guide</span><small dir="ltr">PDF · EN</small></a>
-    <a href="/guides/" data-jg="5">All guides</a>
+<header class="masthead">
+  <div class="wrap top">
+    <a href="../" class="brand" dir="ltr">
+      <svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="18"/><path fill="currentColor" fill-rule="evenodd" stroke="none" d="M24 1 30 15 46 17 34 28 38 44 24 35 10 44 14 28 2 17 18 15Z M24 12 27.7 20 36 21 30 26.5 31.4 35 24 30.8 16.6 35 18 26.5 12 21 20.3 20Z"/><path fill="currentColor" stroke="none" d="m24 16 2.5 5.4 6 .8-4.4 4 1 5.8-5.1-3-5.1 3 1-5.8-4.4-4 6-.8Z"/></svg>JOIN 1616
+    </a>
+    <nav id="primary">
+      <a href="#inbox" data-route="mail"><svg aria-hidden="true" viewBox="0 0 24 24"><rect x="2" y="4.5" width="20" height="15" rx="2.5"/><path d="m3 6 9 7 9-7"/></svg><span>Mail</span></a>
+      <div class="guide-nav">
+        <a href="#/guides" data-route="guides"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 6Q8 3 2 5v14q6-2 10 1 4-3 10-1V5q-6-2-10 1v14"/></svg><span>Guides</span></a>
+        <details class="library">
+    <summary></summary>
+    <div class="menu-panel">
+      <h3 id="guides">Guides</h3>
+      <a class="boss" href="./code-boss-lineups.html">
+        <span class="art-icon"><svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="3"/><path d="M12 1v5m0 12v5M1 12h5m12 0h5"/></svg></span>
+        <span>Code Boss lineups</span>
+      </a>
+      <div class="codes"></div>
+      <div class="files"><span>English files</span><a href="./code-boss-lineups.pdf" download>PDF</a><a href="./code-boss-lineups.xlsx" download>XLSX</a></div>
+      <a class="event" href="/guides/season-5/total-mobilization/">
+        <span class="art-icon"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M2 9l5-6h10l5 6-10 12zM2 9h20M12 3 8 9l4 12 4-12z"/></svg></span>
+        <span>Total Mobilization</span><small>EN</small>
+      </a>
+      <h3 id="tips"></h3>
+      <div id="tip-links"></div>
+      <a class="all-guides" href="/guides/"><span>All guides</span><svg class="arrow" aria-hidden="true" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a>
+    </div>
+  </details>
+      </div>
+      <a href="#/tips" data-route="tips"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M9 17c0-3-4-3.6-4-8a7 7 0 1 1 14 0c0 4.4-4 5-4 8H9ZM10 21h4M9 9a3 3 0 0 1 3-3"/></svg><span>Tips</span></a>
+    </nav>
+    <div class="options flex">
+      <button id="theme">
+    <svg class="moon" aria-hidden="true" viewBox="0 0 24 24"><path d="M20.8 14A9 9 0 0 1 10 3.2 9 9 0 1 0 20.8 14Z"/><path d="M17 3v5m-2.5-2.5h5"/></svg>
+    <svg class="sun" aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5M17.5 17.5 19 19M5 19l1.5-1.5M17.5 6.5 19 5"/></svg>
+  </button>
+<label class="select flex"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><ellipse cx="12" cy="12" rx="4" ry="9"/><path d="M3 12h18"/></svg><select id="lang" aria-label="Language"></select></label>
+    </div>
   </div>
-</details><label class="select flex"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><ellipse cx="12" cy="12" rx="4" ry="9"/><path d="M3 12h18"/></svg><select id="lang" aria-label="Language"></select></label></div></nav>
-<main class="wrap"><aside><img class="cover" alt="" src="./welcome.webp" width="1440" height="480"><div class="intro"><div class="sectionTitle flex"><h2 id="title">Inbox</h2><span class="count">0</span></div>
+  <div class="mast-art">
+    <img src="./welcome.webp" width="1440" height="480" alt="">
+    <div class="wrap">
+      <div id="season"></div>
+      <h1>Wild West Academy</h1>
+    </div>
+  </div>
+</header>
+<main class="wrap"><aside><div class="intro"><div class="sectionTitle flex"><h2 id="title">Inbox</h2><span class="count" role="status">0</span><div class="mail-controls">
+  <button id="sort" class="icon" aria-pressed="false"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M7 4v16l-4-4m4 4 4-4m1-11h9m-9 5h6m-6 5h3"/></svg></button>
+  <button id="compact" class="icon" aria-pressed="false"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M8 5h13M8 12h13M8 19h13M3 5h.5M3 12h.5M3 19h.5" stroke-width="2.4"/></svg></button>
+</div>
+</div>
 <label class="search flex"><svg viewBox="0 0 24 24"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg><input id="search" type="search" autocomplete="off"></label></div>
 <div id="inbox"></div><p id="empty" hidden></p></aside>
 <section class="reader"><div class="bar"><div class="flex"><a id="back" class="icon" href="#inbox"><svg class="arrow" viewBox="0 0 24 24"><use href="#chev"/></svg></a><span class="avatar" id="portrait"></span><div><b id="author" dir="auto"></b><small id="by"></small></div></div>
-<div class="tools flex"><button id="original" hidden></button><button class="icon" id="share"><svg viewBox="0 0 24 24"><path d="m10 14 4-4m-6 2-3 3a4 4 0 0 0 6 6l4-4m1-5 3-3a4 4 0 0 0-6-6L9 7"/></svg></button></div></div>
+<div class="tools flex"><button id="original" hidden></button><button class="icon" id="print"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M6 8V3h12v5M6 18H3V8h18v10h-3M6 14h12v7H6zM17 11h1"/></svg></button><button class="icon" id="share"><svg viewBox="0 0 24 24"><path d="m10 14 4-4m-6 2-3 3a4 4 0 0 0 6 6l4-4m1-5 3-3a4 4 0 0 0-6-6L9 7"/></svg></button></div></div>
 <div id="view" tabindex="0"></div>
 <div class="go"><a id="prev"><svg class="arrow" viewBox="0 0 24 24"><use href="#chev"/></svg><b></b></a><span id="counter"></span><a id="next"><b></b><svg class="arrow" viewBox="0 0 24 24"><use href="#chev" transform="rotate(180 12 12)"/></svg></a></div><div id="notice" role="status" hidden></div></section>
 </main>
+<section id="guide-page" class="wrap destination" hidden aria-labelledby="guide-title">
+  <div class="section-head"><h2 id="guide-title" tabindex="-1"></h2><a class="more" href="/guides/"></a></div>
+  <div class="feature">
+    <a class="guide-art" href="./code-boss-lineups.html"><img alt="" width="660" height="219" src="./boss-banner-light.webp"></a>
+    <div class="feature-text">
+      <h3><a class="lineups" href="./code-boss-lineups.html"></a></h3>
+      <p id="intro"></p>
+      <div class="code-links"></div>
+      <div class="report-links"></div>
+    </div>
+  </div>
+  <div class="guide-links"></div>
+</section>
+<section id="tips-page" class="wrap destination" hidden aria-labelledby="tips-title">
+  <div class="section-head">
+    <h2 id="tips-title" tabindex="-1"></h2>
+    <label class="search flex">
+      <svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg>
+      <input type="search" id="tip-search" autocomplete="off">
+    </label>
+  </div>
+  <div class="topics"></div>
+  <section class="reference">
+    <div class="topic-title">
+      <h3 id="topic"></h3>
+      <a class="read" href="#coffee-menu"></a>
+    </div>
+    <div id="tips-list"></div>
+    <p id="no-tip" role="status" hidden></p>
+  </section>
+</section>
+
 <footer class="wrap"></footer>
 <noscript>Please enable JavaScript to read the archive.</noscript>
 <script>
@@ -115,6 +523,249 @@ if(/^zh[-_](tw|hk|mo|hant)/i.test(lang))return 'zh-TW';if(/^zh/i.test(lang))retu
 const base=lang.split('-')[0].toLowerCase();return Object.hasOwn(packs,base)?base:''}
 let language=match(new URLSearchParams(location.search).get('lang'))||match(saved)||match(navigator.language)||'en',active=0,original=false,timeout;
 for(const [code,pack] of Object.entries(packs))select.add(new Option(pack.language,code));
+
+// Keep navigation metadata separate from the original mail and its translations.
+const menuText = {
+  "en": {"menu": "Menu", "tips": "Tips", "boss": "Code Boss lineups", "tank": "Tank", "aircraft": "Aircraft", "missile": "Missile", "all": "All guides", "light": "Light", "dark": "Dark", "print": "Print", "files": "English files", "recent": "Newest first", "oldest": "Oldest first", "compact": "Compact inbox", "mobilization": "Total Mobilization", "coffee-recipes": "Coffee recipes & hunting tips", "coffee-menu": "Coffee types & bonuses", "season-resources": "The four season resources", "saving-resources": "What to save for Season 5", "post": "Mail", "season": "Season 5", "read": "Read letter", "searchTips": "Search tips", "intro": "Compare the two front slots and three back slots for Codes 87, 39 and 64. Check gear and hero swaps before you attack.", "noTips": "No tips found", "title": "Guides & tips"},
+  "es": {"menu": "Menú", "tips": "Consejos", "boss": "Jefe Más Buscado · Alineaciones", "tank": "Tanque", "aircraft": "Aeronave", "missile": "Misil", "all": "Todas las guías", "light": "Claro", "dark": "Oscuro", "print": "Imprimir", "files": "Archivos en inglés", "recent": "Más recientes", "oldest": "Más antiguos", "compact": "Bandeja compacta", "mobilization": "Movilización Total", "coffee-recipes": "Recetas de café y consejos de caza", "coffee-menu": "Tipos de café y bonificaciones", "season-resources": "Los cuatro recursos de temporada", "saving-resources": "Qué guardar para la temporada 5", "post": "Correo", "season": "Temporada 5", "read": "Leer correo", "searchTips": "Buscar consejos", "intro": "Compara los dos puestos delanteros y los tres traseros de los códigos 87, 39 y 64. Revisa el equipo y los cambios de héroes antes de atacar.", "noTips": "No se encontraron consejos", "title": "Guías y consejos"},
+  "pt": {"menu": "Menu", "tips": "Dicas", "boss": "Chefe Procurado · Formações", "tank": "Tanque", "aircraft": "Aeronave", "missile": "Míssil", "all": "Todos os guias", "light": "Claro", "dark": "Escuro", "print": "Imprimir", "files": "Arquivos em inglês", "recent": "Mais recentes", "oldest": "Mais antigos", "compact": "Caixa de entrada compacta", "mobilization": "Mobilização Total", "coffee-recipes": "Receitas de café e dicas de caça", "coffee-menu": "Tipos de café e bônus", "season-resources": "Os quatro recursos da temporada", "saving-resources": "O que guardar para a 5ª temporada", "post": "Correio", "season": "Temporada 5", "read": "Ler mensagem", "searchTips": "Buscar dicas", "intro": "Compare as duas posições da frente e as três de trás nos códigos 87, 39 e 64. Confira os equipamentos e as trocas de heróis antes de atacar.", "noTips": "Nenhuma dica encontrada", "title": "Guias e dicas"},
+  "fr": {"menu": "Menu", "tips": "Astuces", "boss": "Boss Recherché · Formations", "tank": "Tank", "aircraft": "Avion", "missile": "Missile", "all": "Tous les guides", "light": "Clair", "dark": "Sombre", "print": "Imprimer", "files": "Fichiers en anglais", "recent": "Plus récents", "oldest": "Plus anciens", "compact": "Boîte de réception compacte", "mobilization": "Mobilisation Totale", "coffee-recipes": "Recettes de café et astuces de chasse", "coffee-menu": "Types de café et bonus", "season-resources": "Les quatre ressources de la saison", "saving-resources": "Que garder pour la saison 5 ?", "post": "Courrier", "season": "Saison 5", "read": "Lire le message", "searchTips": "Chercher une astuce", "intro": "Comparez les deux places à l’avant et les trois à l’arrière pour les codes 87, 39 et 64. Vérifiez l’équipement et les remplacements avant d’attaquer.", "noTips": "Aucune astuce trouvée", "title": "Guides et astuces"},
+  "de": {"menu": "Menü", "tips": "Tipps", "boss": "Gesuchter Boss · Aufstellungen", "tank": "Panzer", "aircraft": "Flugzeug", "missile": "Rakete", "all": "Alle Guides", "light": "Hell", "dark": "Dunkel", "print": "Drucken", "files": "Dateien auf Englisch", "recent": "Neueste zuerst", "oldest": "Älteste zuerst", "compact": "Kompakter Posteingang", "mobilization": "Totale Mobilisierung", "coffee-recipes": "Kaffeerezepte und Jagdtipps", "coffee-menu": "Kaffeesorten und Boni", "season-resources": "Die vier Saisonressourcen", "saving-resources": "Was ihr für Saison 5 aufheben solltet", "post": "Post", "season": "Saison 5", "read": "Nachricht lesen", "searchTips": "Tipps durchsuchen", "intro": "Vergleiche die zwei vorderen und drei hinteren Plätze für Code 87, 39 und 64. Prüfe vor dem Angriff Ausrüstung und Ersatzhelden.", "noTips": "Keine Tipps gefunden", "title": "Leitfäden & Tipps"},
+  "vi": {"menu": "Menu", "tips": "Mẹo", "boss": "Truy Nã Thủ Lĩnh · Đội hình", "tank": "Xe Tăng", "aircraft": "Máy Bay", "missile": "Tên Lửa", "all": "Tất cả hướng dẫn", "light": "Sáng", "dark": "Tối", "print": "In", "files": "Tệp tiếng Anh", "recent": "Mới nhất", "oldest": "Cũ nhất", "compact": "Hộp thư thu gọn", "mobilization": "Chuẩn Bị Toàn Diện", "coffee-recipes": "Công thức cà phê và mẹo săn quái", "coffee-menu": "Các loại cà phê và hiệu ứng", "season-resources": "Bốn tài nguyên của mùa giải", "saving-resources": "Nên tích trữ gì cho mùa 5?", "post": "Thư", "season": "Mùa Giải 5", "read": "Đọc thư", "searchTips": "Tìm mẹo", "intro": "So sánh hai vị trí hàng trước và ba vị trí hàng sau cho mã 87, 39 và 64. Kiểm tra trang bị và phương án đổi tướng trước khi tấn công.", "noTips": "Không tìm thấy mẹo nào", "title": "Hướng dẫn và mẹo"},
+  "ko": {"menu": "메뉴", "tips": "팁", "boss": "지명수배 · 진영", "tank": "탱크", "aircraft": "전투기", "missile": "미사일", "all": "모든 가이드", "light": "라이트", "dark": "다크", "print": "인쇄", "files": "영어 파일", "recent": "최신순", "oldest": "오래된순", "compact": "받은편지함 간략히 보기", "mobilization": "전면 준비", "coffee-recipes": "커피 레시피와 사냥 팁", "coffee-menu": "커피 종류와 버프", "season-resources": "시즌 자원 네 가지", "saving-resources": "시즌 5를 위해 모아 둘 자원", "post": "메일", "season": "시즌5", "read": "메일 읽기", "searchTips": "팁 검색", "intro": "코드 87, 39, 64의 앞열 두 자리와 뒷열 세 자리를 비교하세요. 공격 전에 장비와 교체할 영웅을 확인하세요.", "noTips": "일치하는 팁이 없습니다", "title": "가이드 및 팁"},
+  "ar": {"menu": "القائمة", "tips": "نصائح", "boss": "الزعيم المطلوب · التشكيلات", "tank": "الدبابة", "aircraft": "الطائرة", "missile": "الصاروخ", "all": "كل الأدلة", "light": "فاتح", "dark": "داكن", "print": "طباعة", "files": "ملفات بالإنجليزية", "recent": "الأحدث أولًا", "oldest": "الأقدم أولًا", "compact": "عرض البريد الوارد بشكل مضغوط", "mobilization": "الاستعداد الشامل للحرب", "coffee-recipes": "وصفات القهوة ونصائح الصيد", "coffee-menu": "أنواع القهوة ومزاياها", "season-resources": "موارد الموسم الأربعة", "saving-resources": "ماذا ندّخر للموسم الخامس؟", "post": "البريد", "season": "الموسم S5", "read": "قراءة الرسالة", "searchTips": "ابحث في النصائح", "intro": "قارن بين موقعين في الصف الأمامي وثلاثة في الصف الخلفي للرموز 87 و39 و64. راجع العتاد وبدائل الأبطال قبل الهجوم.", "noTips": "لم يتم العثور على نصائح", "title": "الأدلة والنصائح"},
+  "zh-CN": {"menu": "菜单", "tips": "技巧", "boss": "通缉首领 · 阵容", "tank": "坦克", "aircraft": "飞机", "missile": "导弹", "all": "全部攻略", "light": "浅色", "dark": "深色", "print": "打印", "files": "英文文件", "recent": "最新优先", "oldest": "最早优先", "compact": "紧凑收件箱", "mobilization": "全面备战", "coffee-recipes": "咖啡配方与打怪技巧", "coffee-menu": "咖啡种类与加成", "season-resources": "四种赛季资源", "saving-resources": "第5赛季要囤哪些资源？", "post": "邮件", "season": "赛季5", "read": "阅读邮件", "searchTips": "搜索技巧", "intro": "对比代号87、39、64的前排两个位置和后排三个位置，进攻前先确认装备和替补英雄。", "noTips": "没有找到相关技巧", "title": "攻略与技巧"},
+  "zh-TW": {"menu": "選單", "tips": "技巧", "boss": "通緝首領 · 陣容", "tank": "坦克", "aircraft": "飛機", "missile": "導彈", "all": "全部攻略", "light": "淺色", "dark": "深色", "print": "列印", "files": "英文檔案", "recent": "最新優先", "oldest": "最早優先", "compact": "精簡收件匣", "mobilization": "全面備戰", "coffee-recipes": "咖啡配方與打怪技巧", "coffee-menu": "咖啡種類與加成", "season-resources": "四種賽季資源", "saving-resources": "第5賽季要囤哪些資源？", "post": "郵件", "season": "賽季5", "read": "閱讀郵件", "searchTips": "搜尋技巧", "intro": "比較代號87、39、64的前排兩個位置和後排三個位置，進攻前先確認裝備和替補英雄。", "noTips": "找不到相關技巧", "title": "攻略與技巧"}
+};
+const root = document.documentElement;
+const menu = $('.library'), trigger = menu.querySelector('summary');
+const tipSlugs = ['coffee-menu','coffee-recipes','season-resources','saving-resources'];
+const units = [['87','tank'],['39','aircraft'],['64','missile']];
+function label(button, text) {
+  button.title = text;
+  button.setAttribute('aria-label', text);
+}
+function remember(key, value) {
+  try { localStorage.setItem('nvsp-s5-'+key, value) } catch {}
+}
+function updateMenu() {
+  const t = menuText[language], theme = root.dataset.theme;
+  const lineup = code => './code-boss-lineups.html?lang='+language+'&view='+code+'&theme='+theme;
+  label(trigger,t.title);
+  $('#primary').setAttribute('aria-label',t.menu);
+  $('.boss').href = lineup('formations');
+  $('.boss > span:last-child').textContent = t.boss;
+  $('.codes').replaceChildren(...units.map(([code,unit]) => {
+    const a = make('a','',code+' · '+t[unit]);
+    a.href = lineup(code);
+    return a;
+  }));
+  $('.files span').textContent = t.files;
+  for (const a of document.querySelectorAll('.files a')) label(a,t.boss+' · '+t.files+' · '+a.textContent);
+  $('.event > span:last-of-type').textContent = t.mobilization;
+  $('.all-guides span').textContent = t.all;
+  $('.all-guides').href = '/guides/?lang='+language;
+  $('#tips').textContent = t.tips;
+  const links = $('#tip-links');
+  links.replaceChildren();
+  for (const slug of tipSlugs) {
+    const index = letters.findIndex(m => m.slug === slug);
+    if (index < 0) continue;
+    const a = make('a'), pic = make('img');
+    a.href = '#'+slug;
+    pic.alt = '';
+    pic.src='./'+slug+'.webp';
+    a.append(pic,make('span','',t[slug] || packs[language].subjects[index]));
+    links.append(a);
+  }
+  $('#tips').hidden = !links.childElementCount;
+  label($('#theme'),theme === 'light' ? t.dark : t.light);
+  $('meta[name="theme-color"]').content = theme === 'dark' ? '#0b1423' : '#063f43';
+  label($('#print'),t.print);
+  label($('#compact'),t.compact);
+  label($('#sort'),oldest ? t.recent : t.oldest);
+  markTip();
+}
+function markTip() {
+  for (const link of document.querySelectorAll('#tip-links a')) {
+    if (link.hash === '#'+letters[active]?.slug) link.setAttribute('aria-current','page');
+    else link.removeAttribute('aria-current');
+  }
+}
+document.addEventListener('keydown',event=>{
+  if (menu.open && event.key==='Escape') {
+    menu.open=false;
+    trigger.focus();
+  }
+});
+document.addEventListener('focusin',event=>{if (!menu.contains(event.target)) menu.open=false});
+document.addEventListener('click',event=>{
+  const link=event.target.closest('.menu-panel a');
+  if (link || !menu.contains(event.target)) menu.open=false;
+  if (link?.hash && link.hash === location.hash) {
+    window.scrollTo(0,0);
+    view.scrollTop=0;
+    view.focus({preventScroll:true});
+  }
+});
+$('#theme').onclick=()=>{
+  root.dataset.theme = root.dataset.theme === 'dark' ? 'light' : 'dark';
+  remember('theme',root.dataset.theme);
+  if (location.protocol !== 'file:') {
+    const url=new URL(location.href);
+    url.searchParams.set('theme',root.dataset.theme);
+    history.replaceState(null,'',url);
+  }
+  updateMenu();
+  renderSection();
+};
+$('#print').onclick=()=>window.print();
+let oldest=false;
+function orderedIndices() {
+  const order=letters.map((m,i)=>i);
+  return oldest ? order.reverse() : order;
+}
+$('#sort').onclick=()=>{
+  oldest=!oldest;
+  $('#sort').setAttribute('aria-pressed',oldest);
+  const offset=view.scrollTop;
+  list();
+  draw();
+  view.scrollTop=offset;
+};
+function compact(on) {
+  document.body.classList.toggle('compact',on);
+  $('#compact').setAttribute('aria-pressed',on);
+}
+try { compact(localStorage.getItem('nvsp-s5-compact') === 'true') } catch {}
+$('#compact').onclick=()=>{
+  const on=!document.body.classList.contains('compact');
+  compact(on);
+  remember('compact',on);
+};
+
+
+// Site sections share the original letters. The key after #/tips/ can be
+// copied directly. The original #letter links always open the mail reader.
+function siteRoute() {
+  const [, section, slug] = location.hash.split('/');
+  if (section === 'guides') return {page:'guides'};
+  if (section === 'tips') return {page:'tips', slug};
+  return {page:'mail'};
+}
+function makeLink(path, title, style) {
+  const a = make('a',style,title);
+  a.href = path;
+  return a;
+}
+function showGuides(t) {
+  $('#guide-title').textContent=packs[language].ui[9];
+  $('.more').textContent=t.all;
+  $('.more').href=$('.all-guides').href;
+  $('.lineups').textContent=t.boss;
+  $('.lineups').href=$('.guide-art').href=$('.boss').href;
+  $('.guide-art').setAttribute('aria-label',t.boss);
+  $('#intro').textContent=t.intro;
+  const copyLinks=selector=>Array.from(document.querySelectorAll(selector),link=>link.cloneNode(true));
+  $('.code-links').replaceChildren(...copyLinks('.codes a'));
+  const downloads=make('span','',t.files);
+  const reports=$('.report-links');
+  reports.replaceChildren(downloads,...copyLinks('.files a'));
+  for(const format of ['PNG','JPG']) {
+    const file=makeLink('./boss-formations-'+root.dataset.theme+'.'+format.toLowerCase(),format);
+    file.download='';
+    label(file,t.boss+' · '+t.files+' · '+format);
+    reports.append(file);
+  }
+  const links=$('.guide-links');
+  const event=$('.event').cloneNode(true);
+  event.className='';
+  links.replaceChildren(event);
+  for(const a of copyLinks('#tip-links a')) {
+    a.removeAttribute('aria-current');
+    a.href='#/tips/'+a.hash.slice(1);
+    links.append(a);
+  }
+}
+// Only quote the relevant section of each public letter. The inventory
+// illustration numbers already identify those sections in the mail archive.
+const excerpts={
+  'coffee-menu':[111,112,113,114,115,116,117,118],
+  'coffee-recipes':[119,101,112],
+  'season-resources':[102,103,101,104],
+  'saving-resources':[150,103,128,139,107,144]
+};
+function showTips(t,slug) {
+  const available=tipSlugs.filter(key=>letters.some(m=>m.slug===key));
+  const selected=available.includes(slug)?slug:available[0];
+  $('#tips-title').textContent=t.tips;
+  const field=$('#tip-search');
+  field.placeholder=t.searchTips;
+  field.setAttribute('aria-label',t.searchTips);
+  $('.topics').replaceChildren(...available.map(key=>{
+    const a=makeLink('#/tips/'+key,t[key]);
+    if(key===selected)a.setAttribute('aria-current','page');
+    return a;
+  }));
+  $('.topic-title').hidden=!selected;
+  $('#tips-list').replaceChildren();
+  if(selected) {
+    $('#topic').textContent=t[selected];
+    $('.read').textContent=t.read;
+    $('.read').href='#'+selected;
+    // All nine coffee bonuses are together even though they span two letters.
+    const parts=[[selected,excerpts[selected]]];
+    if(selected==='coffee-menu') parts.push(['coffee-recipes',[119]]);
+    for(const [key,pictures] of parts) {
+      const index=letters.findIndex(m=>m.slug===key);
+      if(index<0)continue;
+      for(const id of pictures) {
+        const i=letters[index].groups.findIndex(([,art])=>[art].flat().includes(id));
+        if(i<0)continue;
+        const text=packs[language].mails[index][i];
+        const [name,detail]=text.split('\n\n');
+        const row=make('div','tip-row'),copy=make('div');
+        const title=name.replace(/^[^\p{L}\p{N}]+/u,'');
+        copy.append(makeLink('#'+key,title),make('p','',detail));
+        row.append(image(id),copy);
+        row.searchText=folded(text+' '+packs.en.mails[index][i]);
+        $('#tips-list').append(row);
+      }
+    }
+  }
+  $('#no-tip').textContent=t.noTips;
+  filterTips();
+}
+function filterTips() {
+  const words=folded($('#tip-search').value.trim()).split(/\s+/);
+  let count=0;
+  for(const row of $('#tips-list').children) {
+    row.hidden=!words.every(word=>row.searchText.includes(word));
+    if(!row.hidden)count++;
+  }
+  $('#no-tip').hidden=count>0;
+}
+$('#tip-search').oninput=filterTips;
+function renderSection() {
+  const t=menuText[language], {page,slug}=siteRoute();
+  $('#season').textContent=t.season;
+  $('#primary').setAttribute('aria-label',t.menu);
+  const labels={mail:t.post,guides:packs[language].ui[9],tips:t.tips};
+  for (const a of document.querySelectorAll('[data-route]')) {
+    a.querySelector('span').textContent=labels[a.dataset.route];
+    if(page===a.dataset.route)a.setAttribute('aria-current','page');
+    else a.removeAttribute('aria-current');
+  }
+  document.body.classList.toggle('reading',page==='mail' && letters.some(m=>location.hash==='#'+m.slug));
+  $('main').hidden=page!=='mail';
+  $('#guide-page').hidden=page!=='guides';
+  $('#tips-page').hidden=page!=='tips';
+  if(page==='guides')showGuides(t);
+  if(page==='tips')showTips(t,slug);
+  if(page!=='mail')document.title=labels[page]+' · '+packs[language].ui[0]+' | Join 1616';
+  else if(!document.body.classList.contains('reading'))document.title=packs[language].ui[0]+' · '+t.season+' | Join 1616';
+}
+
 function image(n){const im=make('img');im.src='../S5bg/assets/'+n+'.webp';im.alt='';im.decoding='async';return im}
 function date(i,long){const el=make('time'),day=letters[i].date;el.dateTime=day;el.textContent=new Intl.DateTimeFormat(language,{dateStyle:long?'full':'medium',timeZone:'UTC'}).format(new Date(day+'T12:00:00Z'));return el}
 function author(m){return m.sender==='Lottikarott'?'Lotti':m.sender}
@@ -124,9 +775,15 @@ function portrait(av,m){
   const photo=make('img');photo.src='./'+(m.portrait||'lotti')+'.webp';photo.alt='';av.append(photo)
  }else av.textContent=Array.from(author(m))[0].toUpperCase()
 }
+function folded(text) {
+  return text.toLowerCase().normalize('NFD').replace(/\p{M}/gu,'').replace(/đ/g,'d');
+}
 function filter(){
- const query=search.value.trim().toLocaleLowerCase(),pack=packs[language];let n=0;
- Array.from(box.children).forEach((a,i)=>{a.hidden=![a.textContent,letters[i].sender,pack.mails[i].join(' '),packs.en.subjects[i],packs.en.mails[i].join(' '),letters[i].date].join(' ').toLocaleLowerCase().includes(query);if(!a.hidden)n++});
+ const words=folded(search.value.trim()).split(/\s+/);let n=0;
+ for (const a of box.children) {
+   a.hidden=!words.every(word=>a.searchText.includes(word));
+   if (!a.hidden) n++;
+ }
  $('.count').textContent=n;$('#empty').hidden=n!==0
 }
 function list(){
@@ -134,17 +791,23 @@ function list(){
  document.documentElement.lang=language;document.documentElement.dir=language==='ar'?'rtl':'ltr';
  $('h1').textContent=u[0];$('#title').textContent=u[1];search.placeholder=u[2];search.setAttribute('aria-label',u[2]);$('#empty').textContent=u[3];$('#back').setAttribute('aria-label',u[4]);$('#prev b').textContent=u[5];$('#next b').textContent=u[6];$('#share').title=u[7];$('#share').setAttribute('aria-label',u[7]);$('#guides').textContent=u[9];$('footer').textContent=u[11];select.setAttribute('aria-label',pack.lang);$('#by').textContent='NvSP · '+pack.label;
  box.replaceChildren();
- letters.forEach((m,i)=>{
+ updateMenu();
+ for (const i of orderedIndices()) {
+  const m=letters[i];
   const a=make('a','thread'),av=make('span','avatar'),col=make('span','teaser'),who=make('span','who');
-  a.href='#'+m.slug;portrait(av,m);who.append(make('strong','',author(m)),date(i,false));
-  col.append(who,make('b','',pack.subjects[i]),make('span','snippet',pack.mails[i][0].replace(/\s+/g,' ')));a.append(av,col);box.append(a)
- });filter()
+  a.dataset.index=i;a.href='#'+m.slug;portrait(av,m);who.append(make('strong','',author(m)),date(i,false));
+  col.append(who,make('b','',pack.subjects[i]),make('span','snippet',pack.mails[i][0].replace(/\s+/g,' ')));a.append(av,col);
+  a.searchText=folded([a.textContent,m.sender,m.date,...pack.mails[i],packs.en.subjects[i],...packs.en.mails[i]].join(' '));
+  box.append(a)
+ }
+ filter()
 }
 function draw(){
- if(!letters.length){$('.reader').hidden=true;$('.cover').hidden=true;return}
+ if(!letters.length){$('.reader').hidden=true;renderSection();return}
  const index=letters.findIndex(m=>m.slug===location.hash.slice(1));active=index<0?0:index;
  document.body.classList.toggle('reading',index>=0);
- Array.from(box.children).forEach((a,i)=>{a.classList.toggle('selected',i===active);if(i===active)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});
+ markTip();
+ Array.from(box.children).forEach(a=>{const i=Number(a.dataset.index);a.classList.toggle('selected',i===active);if(i===active)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});
  const pack=packs[original?'en':language],m=letters[active],u=packs[language].ui;
  portrait($('#portrait'),m);$('#author').textContent=author(m)+(m.sender==='Lottikarott'?' 🥕':'');
  $('#by').textContent=m.category==='Alliance'?'NvSP · '+packs[language].label:'1616 · '+m.category;
@@ -156,15 +819,40 @@ function draw(){
    pack.mails[active][i].split('\n\n').forEach((p,k)=>copy.append(make(heading&&!k?'h3':'p','',p)));b.append(copy);article.append(b)
  });
  view.replaceChildren(article);view.scrollTop=0;view.setAttribute('aria-label',pack.subjects[active]);document.title=pack.subjects[active]+' · S5 | Join 1616';
- $('#counter').textContent=(active+1)+' / '+letters.length;
- for(const [s,d] of [['#prev',-1],['#next',1]]){const a=$(s),item=letters[active+d];a.setAttribute('aria-disabled',String(!item));if(item){a.href='#'+item.slug;a.title=pack.subjects[active+d]}else{a.removeAttribute('href');a.removeAttribute('title')}}
- $('#original').hidden=language==='en';$('#original').textContent=original?packs[language].language:u[10];$('#notice').hidden=true
+ const order=orderedIndices(),position=order.indexOf(active);
+ $('#counter').textContent=(position+1)+' / '+letters.length;
+ for(const [s,d] of [['#prev',-1],['#next',1]]){const a=$(s),item=letters[order[position+d]];a.setAttribute('aria-disabled',String(!item));if(item){a.href='#'+item.slug;a.title=pack.subjects[order[position+d]]}else{a.removeAttribute('href');a.removeAttribute('title')}}
+ $('#original').hidden=language==='en';$('#original').textContent=original?packs[language].language:u[10];$('#notice').hidden=true;
+ renderSection();
 }
 select.onchange=()=>{language=select.value;original=false;try{localStorage.setItem('nvsp-s5-lang',language)}catch{}
- const url=new URL(location.href);url.searchParams.set('lang',language);history.replaceState(null,'',url);list();draw()};
+ const url=new URL(location.href);url.searchParams.set('lang',language);if(location.protocol!=='file:')history.replaceState(null,'',url);list();draw()};
 search.oninput=filter;$('#original').onclick=()=>{original=!original;draw()};
-$('#share').onclick=async()=>{const url=new URL(location.href);url.hash=letters[active].slug;url.search='';url.searchParams.set('lang',original?'en':language);
+$('#share').onclick=async()=>{const url=new URL(location.protocol==='file:'?'https://join1616.com/S5/':location.href);url.hash=letters[active].slug;url.search='';url.searchParams.set('lang',original?'en':language);
  try{await navigator.clipboard.writeText(url.href);const n=$('#notice');n.textContent=packs[language].ui[8];n.hidden=false;clearTimeout(timeout);timeout=setTimeout(()=>n.hidden=true,2000)}catch{window.prompt(packs[language].ui[7],url.href)}};
-window.addEventListener('hashchange',()=>{original=false;draw();if(document.body.classList.contains('reading'))view.focus({preventScroll:true})});
+window.addEventListener('hashchange',event=>{
+ const previous=active;
+ const lastHash=new URL(event.oldURL).hash;
+ $('#tip-search').value='';
+ window.scrollTo(0,0);
+ original=false;
+ draw();
+ const section=siteRoute().page;
+ if(section!=='mail'){
+   $(section==='tips'?'#tips-title':'#guide-title').focus({preventScroll:true});
+ }else if(document.body.classList.contains('reading')){
+   view.focus({preventScroll:true});
+   if(!matchMedia('(max-width:780px)').matches){
+     const selected=$('.thread.selected');
+     if(selected && !selected.hidden){
+       const delta=selected.getBoundingClientRect().top-box.getBoundingClientRect().top;
+       if(delta<0 || delta+selected.offsetHeight>box.clientHeight)box.scrollTop+=delta;
+     }
+   }
+ }else if(lastHash && !lastHash.startsWith('#/')){
+   const row=box.querySelector('[data-index="'+previous+'"]');
+   (row && !row.hidden ? row : search).focus({preventScroll:true});
+ }
+});
 list();draw()
 </script></body></html>
