@@ -1,7 +1,7 @@
 export function normalize(value='') {
   return String(value).normalize('NFKD').replace(/[\u0300-\u036f]/g,'').toLowerCase()
     .replace(/mobilisation/g,'mobilization').replace(/\bs5\b/g,'season 5')
-    .replace(/(\d),(?=\d{3}\b)/g,'$1').replace(/[^a-z0-9]+/g,' ').trim();
+    .replace(/(\d),(?=\d{3}\b)/g,'$1').replace(/[^\p{L}\p{N}]+/gu,' ').trim();
 }
 export function searchGuides(guides,{q='',season='',topic=''}={}) {
   const terms=normalize(q).split(/\s+/).filter(Boolean);
