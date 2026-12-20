@@ -527,3 +527,90 @@ dialog .icons img {padding:36px}
   nav:lang(en) a {font-size:11px}
 }
 @media(forced-colors:active){.hero h1 {color:CanvasText}}
+
+/* Lead with the Last War illustrations and icons. Keep the masthead small when browsing. */
+.hero-copy {padding:21px 0 24px; gap:8px}
+.hero h1 {font-size:clamp(36px,3.7vw,54px)}
+.compact .hero {background:var(--surface)}
+.compact .hero-copy {padding:13px 0}
+.compact :is(.sky,.slider,.hero h1,.hero .eyebrow) {display:none}
+.compact .search {margin:0; width:min(100%,740px)}
+.compact .search input {min-height:45px; padding-block:10px}
+.nova-categories {grid-template-columns:repeat(12,minmax(0,1fr))}
+.nova-categories a {grid-column:span 3; gap:10px; padding:10px}
+.nova-categories i {width:clamp(39px,4vw,60px)}
+.nova-categories .featured {grid-column:span 4; padding:0; display:grid; grid-template-columns:minmax(0,1fr) auto; grid-template-rows:auto 1fr; gap:0; overflow:hidden}
+.featured span {padding:13px 18px 16px; flex-direction:row; align-items:baseline; gap:10px}
+.featured strong {font-size:19px}
+.featured svg {margin-right:18px}
+.samples {grid-column:1/-1; display:flex; align-items:center; overflow:hidden; background:radial-gradient(ellipse at 50% 90%,#143f63,#0b1423)}
+.samples.objects {background:radial-gradient(ellipse at 50% 90%,var(--tint),var(--base))}
+.samples img {width:calc(100% / 3); aspect-ratio:1; object-fit:contain; transition:transform .2s}
+.samples.objects img {padding:2%}
+.samples.icons img {padding:5%}
+@media(prefers-reduced-motion:no-preference){.featured:hover img {transform:scale(1.04)}}
+.tiles.sketches {grid-template-columns:repeat(3,minmax(0,1fr))}
+.sketches .tile .canvas {aspect-ratio:1}
+.sketches .tile img {padding:0}
+.icon-controls {display:flex; flex-wrap:wrap; align-items:center; gap:8px 22px}
+.icon-controls .options {padding:0; margin:0; border:0; gap:5px}
+.icon-controls .options>span {display:none}
+.icon-controls .switch {padding:3px; background:var(--surface); border-radius:10px}
+.icon-controls .switch button {min-height:38px; padding-inline:9px}
+.icons .tile img {padding:13%}
+.icon-sample {border-radius:7px; padding:3px}
+.result-links .icon-sample img {width:38px; height:38px}
+.switch .electric {background:var(--electric)}
+.switch .mint {background:var(--mint)}
+.switch .lime {background:var(--lime)}
+.switch .midnight {background:var(--sapphire)}
+.switch .nova-colour {background:var(--flare)}
+.switch button:hover {color:var(--focus)}
+#rendition {position:absolute; width:100%; height:100%; padding:12px; object-fit:contain}
+#options .switch {gap:2px}
+#options .options {margin-top:10px; padding-top:9px}
+#options button {padding-inline:7px}
+#options .options>span {font-size:13px}
+#canvas:is(.icons,.objects) {height:min(40dvh,440px)}
+@media(max-width:1120px){
+  .featured span {padding:11px; flex-wrap:wrap; gap:4px 8px}
+  .featured strong {font-size:16px}
+  .featured svg {margin-right:11px}
+}
+@media(max-width:800px){
+  .nova-categories {grid-template-columns:repeat(2,minmax(0,1fr))}
+  .nova-categories a {grid-column:span 1}
+  .nova-categories .featured {grid-column:span 2}
+  .samples img {height:clamp(85px,26vw,144px)}
+  .samples.sketches img {object-fit:cover; object-position:50% 37%}
+  .tiles.sketches {grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(max-width:640px){
+  .hero h1 {font-size:clamp(29px,7.9vw,44px)}
+  .hero-copy {padding:16px 0; gap:5px}
+  .compact .hero-copy {padding:10px 0}
+  .featured strong {font-size:17px}
+  .featured span {padding:10px 13px}
+  .featured svg {display:block}
+  .nova-categories a {gap:7px; padding:8px}
+  .nova-categories i {width:38px}
+  .icon-controls {width:100%}
+  .icon-controls .options,.icon-controls .switch {width:100%}
+  .icon-controls .switch {display:grid; grid-template-columns:repeat(3,1fr)}
+  .icon-controls .switch:has([data-treatment]) {grid-template-columns:repeat(2,1fr)}
+  .icon-controls .switch button {padding-inline:3px; justify-content:center}
+  .icons .tile img {padding:17%}
+  #canvas:is(.icons,.objects) {height:min(30dvh,320px)}
+  #canvas.icons {height:min(24dvh,240px)}
+  #canvas.icons img {padding:16px}
+  #original-dialog .info {margin-top:12px; gap:8px}
+  #options .options {margin-top:8px; padding-top:6px}
+  #options button {min-height:38px}
+  .compact #tools #group {flex-basis:40%}
+  .compact #tools #sort {flex-basis:33%}
+  .compact #tools #reset {padding:4px 0}
+  .compact #tools {margin-bottom:10px}
+  .compact .group-head {margin:10px 0}
+  .compact .browser {padding-top:12px}
+  .icon-controls .switch button {min-height:36px}
+}

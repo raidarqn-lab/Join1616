@@ -1,25 +1,49 @@
 'use strict';
 const $ = selector => document.querySelector(selector);
 const all = selector => [...document.querySelectorAll(selector)];
+const portraitHeroes=['kimberly','dva','violet','scarlett','monica','murphy'];
+const sketchHeroes=['kimberly','dva','violet','monica','murphy','overlord'];
+const portraitPairs=new Map();
+for(const hero of sketchHeroes){
+  const painted=hero==='overlord'?'overlord-suit':hero+'-portrait',sketch='sketch-'+hero;
+  messages[sketch]=messages[painted];
+  portraitPairs.set(painted,sketch);
+  portraitPairs.set(sketch,painted);
+}
 const groups = {
+  sketches: sketchHeroes.map(hero=>'sketch-'+hero),
   templates: ['desert-storm','overlord-training','zombie-rally','crystal-market'],
-  objects: ['glittering-market','overlord-training-pass','energy-loot-quest','zombie-siege','meteorite', 'radar-station', 'officer-shield', 'reward-cache','tank-commander','mutant-boss','field-crew','wanted-crew','season-legends','arcade-crew'],
+  objects: ['kimberly-portrait','gold-express','overlord-suit','shielded-hq',
+    'cowboy-zombie','crystal-drill','coffee-recipe','victory-cup',
+    ...portraitHeroes.slice(1).map(hero=>hero+'-portrait'),
+    'glittering-market','overlord-training-pass','energy-loot-quest','zombie-siege','meteorite', 'radar-station', 'officer-shield', 'reward-cache','tank-commander','mutant-boss','field-crew','wanted-crew','season-legends','arcade-crew'],
   scenes:['frontline','outbreak','jackpot'],
   banners: ['nova-horizon','alliance-train', 'command-crew'],
   logos: ['nova-colour', 'nova-transparent', 'nova-blue'],
-  icons: ['alliance','transfer','members','shield','train','calendar','notice','rewards','rank','capture','bounty','crystal']
+  icons: fieldIcons.ids
 };
 const dimensions = {
-  'tank-commander':[1254,1254], 'mutant-boss':[1254,1254], 'field-crew':[1254,1254], 'wanted-crew':[1254,1254],
-  'season-legends':[1254,1254], 'arcade-crew':[1254,1254],
+  ...Object.fromEntries([...groups.objects,...groups.sketches].map(id=>[id,[1254,1254]])),
   frontline:[1672,941],outbreak:[1672,941],jackpot:[1672,941],
-  'glittering-market':[1254,1254], 'overlord-training-pass':[1254,1254],
-  'energy-loot-quest':[1254,1254], 'zombie-siege':[1254,1254],
   'zombie-rally':[1254,1254], 'overlord-training':[1254,1254], 'desert-storm':[1024,1536],
-  'crystal-market':[1024,1536], meteorite:[1254,1254], 'radar-station':[1254,1254], 'officer-shield':[1254,1254], 'reward-cache':[1254,1254],
+  'crystal-market':[1024,1536],
   'nova-colour':[2048,2048], 'nova-transparent':[1254,1254], 'nova-blue':[500,500]
 };
 const keywords = {
+  'kimberly-portrait':'kim tank hero ur portrait','gold-express':'train alliance whiskey cargo season 5 s5',
+  'overlord-suit':'gorilla training armor armour battle','shielded-hq':'shield up base headquarters bubble protection enemy buster',
+  'cowboy-zombie':'season 5 s5 wild west invasion sheriff','coffee-recipe':'season 5 s5 coffee factory beans menu',
+  'crystal-drill':'dig digging mining ore excavator treasure','victory-cup':'apex arena storm champion duel rank rewards',
+  'duel-vs':'versus alliance duel vs warzone','radar-mission':'task radar training vs day 1',
+  excavation:'dig digging pickaxe treasure alliance','hq-bubble':'8h 12h 24h shield reminder headquarters base protection',
+  'trade-truck':'intercity trade plunder ur trucks','hero-shard':'ur fragments legendary puzzle',
+  's5-coffee':'season 5 wild west recipes beans cup factory','zombie-horde':'zombie siege zs gold zombies skull',
+  stamina:'energy bottle 50','secret-task':'secret mobile squad mission envelope mail dispatch',
+  teleporter:'advanced alliance random teleport transfer move base','radar-drone':'drone parts upgrade combat boost',
+  'recruit-ticket':'hero recruitment voucher tavern','build-speed':'speedups timer construction research training',
+  'valor-badge':'vs alliance duel medal tech research','bank-vault':'season 5 s5 bank heist plunder deposit garrison',
+  'high-noon':'season 5 s5 wild west cowboy hat sheriff duel','oil-field':'ds oil refinery desert storm',
+  'tank-squad':'tank unit armored armoured formation arms race','alliance-rally':'rally flag attack marshall guard mg',
   'nova-horizon':'space swish stars sapphire swoosh planet aurora',
   'field-crew':'fishing zombie trophy pilot spy ghost ops thumbs up','season-legends':'samurai jaguar sandworm mammoth',
   'arcade-crew':'operation falcon helicopter special ops frontline breakthrough count master airship sky predator',
@@ -32,7 +56,7 @@ const keywords = {
   'reward-cache':'rewards chest bounty crystals gems', rank:'standouts trophy', notice:'news',
   calendar:'schedule', members:'players', capture:'territory', shield:'leadership access officer'
 };
-const editions = {cyan:'Cyan', midnight:'Midnight', ice:'Ice'};
+
 const colours = {
   midnight:'Midnight', sapphire:'Deep sapphire', electric:'Electric blue',
   cyan:'Cyan', mint:'Mint', lime:'Lime', ice:'Ice white'
@@ -54,11 +78,19 @@ const icon = name => `<svg width="20" height="20" viewBox="0 0 24 24" fill="none
 // Resolve original media paths in the web release.
 const asset = path => webMedia[path] || path.split('/').pop();
 const paired = group => group==='scenes' || group==='banners' || group==='templates';
-const preview = (group,id,edition,mode=theme) => group === 'icons' ? `icons/${edition}/${id}-${edition}.svg` : `art/${id}${paired(group)&&mode==="light"?"-light":""}.webp`;
+function iconFile(id,edition,style){
+  const name=id+(style==='outline'?'':'-'+style)+'-'+edition+'.svg';
+  const path='icons/'+(style==='outline'?'':style+'/')+edition+'/'+name;
+  webMedia[path]??='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(fieldIcons.svg(id,edition,style));
+  return path;
+}
+const preview = (group,id,edition,mode=theme) => group === 'icons' ? iconFile(id,edition,iconStyle) : `art/${id}${paired(group)&&mode==="light"?"-light":""}.webp`;
+const thumbnail = (group,id) => group==='objects'||group==='sketches' ? 'small-'+id+'.webp' : asset(preview(group,id,colour));
 const source = (group,id,edition,mode=theme) => group === 'logos' ? `logos/${id}.png` : preview(group,id,edition,mode);
 const size = id => (dimensions[id] || (groups.banners.includes(id) ? [2172,724] : [512,512])).join(' × ');
 let locale = 'en', current = 0, colour = 'cyan', surface = 'dark';
-let chosen, timer;
+const pngExport=sapphire.pngExport();
+let chosen, timer, iconStyle='enamel', rendering=0;
 const t = key => messages[key][Object.keys(languages).indexOf(locale)];
 const normalize = value => value.toLowerCase().normalize('NFKD').replace(/\p{M}/gu,'').replace(/[^\p{L}\p{N}]/gu,'');
 function link(path, label, className='action') {
@@ -76,44 +108,83 @@ function card(group,id) {
   const path = source(group,id,colour);
   return `<div class="tile">
     <button class="inspect" data-id="${id}">
-      <span class="canvas ${group==='icons' && colour==='midnight' ? 'light' : ''}">
-        <img src="${asset(preview(group,id,colour))}" alt="" loading="lazy">
+      <span class="canvas ${group==='icons' ? iconSurface(colour) : ''}">
+        <img src="${thumbnail(group,id)}" alt="" loading="lazy">
       </span>
       <span class="tile-text"><strong>${t(id)}</strong><small>${group==='icons'?'SVG · PNG':size(id)+' · '+path.split('.').pop().toUpperCase()}</small></span>
     </button>
     ${link(path,t('download')+' · '+t(id)+' · '+path.split('.').pop().toUpperCase(),'save')}
   </div>`;
 }
+const iconSurface=edition=>edition==='midnight'?'light':'dark';
+function iconControls(style,edition){
+  return options('treatment',['enamel','outline'],style)+options('edition',fieldIcons.editions,edition);
+}
 function options(kind,values,active) {
-  return `<div class="options" role="group" aria-label="${t(kind)}"><span>${t(kind)}</span><div class="switch">
-    ${values.map(v=>`<button data-${kind}="${v}" aria-pressed="${active===v}"><i class="${v}"></i>${editions[v]||t(v)}</button>`).join('')}
+  const label=t(['treatment','version'].includes(kind)?'finish':kind==='shade'?'colours':kind);
+  const swatch=value=>['treatment','version'].includes(kind)?'':'<i class="'+value+'"></i>';
+  return `<div class="options" role="group" aria-label="${label}"><span>${label}</span><div class="switch">
+    ${values.map(v=>`<button data-${kind}="${v}" aria-pressed="${active===v}">${swatch(v)}${colours[v]||t(v)}</button>`).join('')}
   </div></div>`;
 }
-function showDetails(id) {
+function showDetails(id,shade='nova-colour') {
   const group = Object.keys(groups).find(g=>groups[g].includes(id));
   const edition = colour;
-  chosen = {id,group,edition};
-  surface = group==='icons' && edition==='midnight' ? 'light' : group==='icons'?'dark':theme;
+  chosen = {id,group,edition,style:iconStyle,shade};
+  surface = group==='icons'?iconSurface(edition):theme;
   $('#art-name').textContent = t(id);
   $('#art-group').textContent = t(group);
   $('#tip').textContent = t(id==='command-crew' ? 'crewHelp' : group==='templates' ? 'templateHelp' : group+'Help');
   $('#size').textContent = (group==='icons' ? 'SVG · PNG  ' : '')+size(id)+' px';
   paintDetails();
-  $('dialog').showModal();
+  if($('#original-dialog').open)return;
+  $('#original-dialog').showModal();
   document.body.classList.add('modal');
   $('dialog').scrollTop = 0;
 }
-function paintDetails() {
-  const {id,group,edition} = chosen, vector = group==='icons';
-  const path = source(group,id,edition,surface);
-  $('#canvas').className = 'canvas '+group+' '+surface;
-  $('#full').src = asset(path);
-  $('#files').innerHTML = link(path,t('download')+' '+path.split('.').pop().toUpperCase()) +
-    (vector ? link(path.replace('.svg','.png'),t('download')+' PNG','secondary') : '');
-  if(group==='templates') $('#files').insertAdjacentHTML('afterbegin','<button id="edit-art" class="secondary">'+t('edit')+'</button>');
-  const transparent = !['banners','templates','scenes'].includes(group) && id!=='nova-colour';
-  $('#options').innerHTML = paired(group) ? options('surface',['dark','light'],surface) : (vector ? options('edition',Object.keys(editions),edition) : '')+
-    (transparent ? options('surface',['dark','light','clear'],surface) : '');
+async function paintDetails() {
+  const {id,group,edition,style,shade}=chosen;
+  const vector=group==='icons', painting=group==='objects'||group==='sketches', tinted=painting&&shade!=='nova-colour';
+  const path=vector?iconFile(id,edition,style):source(group,id,edition,surface);
+  const version=++rendering;
+  pngExport.clear();
+  const full=$('#full'),canvas=$('#rendition'),files=$('#files');
+  $('#canvas').className='canvas '+group+' '+surface;
+  full.hidden=tinted;
+  canvas.hidden=true;
+  if(full.getAttribute('src')!==asset(path))full.src=asset(path);
+  files.innerHTML=tinted?'':link(path,t('download')+' '+path.split('.').pop().toUpperCase());
+  if(group==='templates')files.insertAdjacentHTML('afterbegin','<button id="edit-art" class="secondary">'+t('edit')+'</button>');
+  const controls=vector?iconControls(style,edition):painting?options('shade',['nova-colour',...sapphire.tones],shade):'';
+  const versions=portraitPairs.has(id)?options('version',['painted','sketch'],group==='sketches'?'sketch':'painted'):'';
+  const backgrounds=paired(group)?['dark','light']:['dark','light','clear'];
+  $('#options').innerHTML=versions+controls+(id==='nova-colour'||group==='sketches'?'':options('surface',backgrounds,surface));
+  if(!vector&&!painting)return;
+
+  // Rasterize the selected artwork alone. The preview surface is never exported.
+  const png=document.createElement('button');
+  png.className=tinted?'action':'secondary';
+  png.disabled=true;
+  png.textContent=t('pending');
+  files.append(png);
+  try {
+    await full.decode();
+    if(version!==rendering)return;
+    const [w,h]=dimensions[id]||[512,512];
+    sapphire.renderImage(canvas,full,shade,w,h);
+    canvas.hidden=!tinted;
+    const name=vector?path.split('/').pop().slice(0,-4):id+(tinted?'-'+shade:'');
+    const ready=await pngExport.prepare(canvas,name+'.png',()=>version===rendering);
+    if(!ready)return;
+    ready.className=png.className;
+    ready.innerHTML=icon('download')+t('download')+' PNG';
+    png.replaceWith(ready);
+  } catch {
+    if(version!==rendering)return;
+    png.textContent=t('retry');
+    png.onclick=()=>{full.removeAttribute('src');paintDetails()};
+    png.disabled=false;
+  }
 }
 function drawGuide() {
 
@@ -130,11 +201,11 @@ function drawDownloads() {
     <img alt="" src="${asset(thumb)}" loading="lazy"><div><h2>${title}</h2><p>${meta}</p></div>
     ${link(path, t('download')+' '+path.split('.').pop().toUpperCase(),'secondary')}</div>`;
   const files = [
-    ['art/meteorite.webp', t('original'), '34 WebP · 11 MB','downloads/nova-art.zip'],
+    ['art/sketch-kimberly.webp', t('original'), '53 WebP · 17.9 MB','downloads/nova-art.zip'],
+    [iconFile('duel-vs','cyan','enamel'), t('icons'), '32 × 2 × 6 · SVG + PNG · 8.5 MB','downloads/nova-icons.zip'],
     ['logos/nova-transparent.webp',t('logos'),'PNG · WebP · 7.9 MB','downloads/nova-logos.zip'],
     ['motifs/glint-grit-blue.svg', t('marks'), '16 × 7 × 2 · SVG · PNG + 3 WebP','downloads/nova-motifs.zip'],
     ['icons/cyan/crystal-cyan.svg', t('colours'),'ASE · GPL · CSS · JSON','downloads/nova-colours.zip'],
-    ['icons/cyan/crystal-cyan.svg', t('icons'), '12 × 3 · SVG + PNG · 279 KB','downloads/nova-icons.zip'],
     ['icons/cyan/notice-cyan.svg',t('desktop'),'Anton · Tomorrow · Barlow Condensed · Noto Sans · Noto Sans KR · 6.4 MB','downloads/nova-desktop.zip'],
     ['icons/cyan/notice-cyan.svg', t('webfonts'), 'Anton · Tomorrow · Barlow Condensed · Noto Sans · 325 KB','downloads/nova-type.zip'],
     ['icons/cyan/members-cyan.svg','Noto Sans KR','한국어 · WOFF2 + CSS · 3.4 MB','downloads/noto-sans-kr.zip']
@@ -216,18 +287,25 @@ async function copyHex(hex) {
     window.prompt(t('copy'),hex);
   }
 }
-function changeChoice(el) {
-  if ($('dialog').open) {
-    if (el.dataset.edition) {
-      chosen.edition = el.dataset.edition;
-      surface = chosen.edition==='midnight' ? 'light':'dark';
-    } else surface = el.dataset.surface;
-    paintDetails();
-  } else {
-    colour = el.dataset.edition;
+function changeChoice(el,kind) {
+  const value=el.dataset[kind];
+  const modal=$('#original-dialog').open;
+  if(modal){
+    if(kind==='version'){
+      if((value==='sketch')!==(chosen.group==='sketches'))showDetails(portraitPairs.get(chosen.id),chosen.shade);
+    }else if(kind==='edition'){
+      chosen.edition=value;
+      surface=iconSurface(value);
+    }else if(kind==='treatment')chosen.style=value;
+    else if(kind==='shade')chosen.shade=value;
+    else surface=value;
+    if(kind!=='version')paintDetails();
+  }else{
+    if(kind==='edition')colour=value;
+    else iconStyle=value;
     directory.render();
   }
-  $(($('dialog').open ? 'dialog ' : '#results ') + (el.dataset.edition ? '[data-edition]' : '[data-surface]')+'[aria-pressed="true"]').focus({preventScroll:true});
+  $((modal?'#options ':'#results ')+'[data-'+kind+'][aria-pressed="true"]').focus({preventScroll:true});
 }
 
 all('[data-icon]').forEach(node=>node.innerHTML=icon(node.dataset.icon));
@@ -241,7 +319,7 @@ $('#feature').onclick = ()=>showDetails(groups.banners[current]);
 $('#prev').onclick = ()=>setFeature(current-1);
 $('#next').onclick = ()=>setFeature(current+1);
 $('#close').onclick = ()=>$('dialog').close();
-$('dialog').onclose = ()=>document.body.classList.remove('modal');
+$('dialog').onclose = ()=>{rendering++;pngExport.clear();document.body.classList.remove('modal')};
 document.addEventListener('click',e=>{
   if(e.target === $('dialog')) return $('dialog').close();
   const target=e.target.closest('button');
@@ -249,7 +327,8 @@ document.addEventListener('click',e=>{
   const data=target.dataset;
   if (target.id==='edit-art') { $('dialog').close(); window.posterStudio.show(chosen.id,surface); location.hash='studio'; }
   if (data.id) showDetails(data.id);
-  if (data.edition || data.surface) changeChoice(target);
+  const kind=['edition','surface','treatment','shade','version'].find(k=>data[k]);
+  if(kind)changeChoice(target,kind);
   if (data.colour) copyHex(data.colour);
 });
 window.addEventListener('hashchange',route);

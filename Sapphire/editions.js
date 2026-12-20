@@ -1,6 +1,57 @@
 'use strict';
 // Theme the existing S5 illustration layers without altering the shared source files.
 const sapphire = (() => {
+  // Gradient maps use the same brand colours for the paintings and the game
+  // engravings. Apply them to the source, never to a previous colour edition.
+  const pigments={
+    electric:['#030E22','#082B50','#094EA7','#168CF0','#60DAFF','#F4F8FC'],
+    mint:    ['#031526','#082B50','#076777','#0FB7AF','#86F0D0','#F4F8FC'],
+    lime:    ['#071824','#103946','#287060','#78AE37','#B5DD4A','#FBFFE9'],
+    ice:     ['#0B1423','#223B5C','#536E94','#97B9D9','#D5ECFD','#F4F8FC']
+  };
+  function tint(data,tone){
+    const stops=pigments[tone].map(hex=>hex.slice(1).match(/../g).map(s=>parseInt(s,16)));
+    const table=new Uint8ClampedArray(256*3);
+    for(let i=0;i<256;i++){
+      const pos=i/51, a=Math.min(4,Math.floor(pos)), f=pos-a;
+      for(let k=0;k<3;k++)table[i*3+k]=stops[a][k]*(1-f)+stops[a+1][k]*f;
+    }
+    for(let i=0;i<data.length;i+=4){
+      if(!data[i+3])continue;
+      const j=3*Math.round(data[i]*.29+data[i+1]*.56+data[i+2]*.15);
+      data[i]=table[j];data[i+1]=table[j+1];data[i+2]=table[j+2];
+    }
+  }
+  function renderImage(canvas,img,tone,width=img.naturalWidth,height=img.naturalHeight){
+    canvas.width=width; canvas.height=height;
+    const ctx=canvas.getContext('2d',{willReadFrequently:true});
+    ctx.drawImage(img,0,0,width,height);
+    if(Object.hasOwn(pigments,tone)){
+      const pixels=ctx.getImageData(0,0,width,height);
+      tint(pixels.data,tone);
+      ctx.putImageData(pixels,0,0);
+    }
+  }
+  // Prepare a normal download link before the click so browsers can save it
+  // directly from the user gesture. Each viewer holds at most one PNG URL.
+  function pngExport(){
+    let url;
+    function clear(){
+      if(url)URL.revokeObjectURL(url);
+      url=null;
+    }
+    async function prepare(canvas,filename,active){
+      const blob=await new Promise(resolve=>canvas.toBlob(resolve,'image/png'));
+      if(!blob)throw Error('PNG export failed');
+      if(!active())return null;
+      clear();
+      const a=document.createElement('a');
+      a.href=url=URL.createObjectURL(blob);
+      a.download=filename;
+      return a;
+    }
+    return {prepare,clear};
+  }
   const colors = {
     dark: [
       [[2,12,38],[6,33,76],[7,77,157],[17,137,255],[47,223,255],[211,255,255]],
@@ -38,6 +89,11 @@ const sapphire = (() => {
     ctx.imageSmoothingQuality='high';
     ctx.drawImage(image,column*w,row*h,w,h,0,0,W,H);
     const pixels=ctx.getImageData(0,0,W,H), p=pixels.data;
+    if(Object.hasOwn(pigments,mode)){
+      tint(p,mode);
+      ctx.putImageData(pixels,0,0);
+      return canvas;
+    }
     // Copper, engraved ink and neutral paper each need a different tonal ramp.
     // Keep the ink on duration labels and tiny progression text dark against ice.
     const ramps=colors[mode], dark=mode==='dark';
@@ -82,5 +138,5 @@ const sapphire = (() => {
     }
     return canvas;
   }
-  return {draw,file};
+  return {draw,file,tones:Object.keys(pigments),renderImage,pngExport};
 })();
