@@ -11,6 +11,7 @@ for(const hero of sketchHeroes){
   portraitPairs.set(sketch,painted);
 }
 const groups = {
+  west:frontier.ids,
   muses:prints.muses,
   places:prints.places,
   sketches: sketchHeroes.map(hero=>'sketch-'+hero),
@@ -88,7 +89,7 @@ function iconFile(id,edition,style){
   return path;
 }
 const preview = (group,id,edition,mode=theme) => group === 'icons' ? iconFile(id,edition,iconStyle) : `art/${id}${paired(group)&&mode==="light"?"-light":""}.webp`;
-const illustrated = group => ['objects','sketches','muses','places'].includes(group);
+const illustrated = group => ['west','objects','sketches','muses','places'].includes(group);
 const thumbnail = (group,id) => illustrated(group) ? 'small-'+id+'.webp' : asset(preview(group,id,colour));
 const source = (group,id,edition,mode=theme) => group === 'logos' ? `logos/${id}.png` : preview(group,id,edition,mode);
 const size = id => (dimensions[id] || (groups.banners.includes(id) ? [2172,724] : [512,512])).join(' × ');
@@ -126,14 +127,15 @@ function setFeature(index) {
 function card(group,id) {
   const path = source(group,id,colour);
   const ink=group==='places'&&sceneInk==='novaInk';
-  const action=ink?'<button class="save" data-ink-save="'+id+'" aria-label="'+t('download')+' · '+t(id)+' · Sapphire PNG">'+icon('download')+'</button>':
+  const cutout=frontier.cutouts.has(id);
+  const action=ink||cutout?'<button class="save" data-png-save="'+id+'" aria-label="'+t('download')+' · '+t(id)+' · '+(ink?'Sapphire ':'')+'PNG">'+icon('download')+'</button>':
     link(path,t('download')+' · '+t(id)+' · '+path.split('.').pop().toUpperCase(),'save');
   return `<div class="tile">
     <button class="inspect" data-id="${id}">
       <span class="canvas ${group==='icons' ? iconSurface(colour) : ''}">
         ${artThumb(group,id)}
       </span>
-      <span class="tile-text"><strong>${t(id)}</strong><small>${group==='icons'?'SVG · PNG':size(id)+' · '+(ink?'PNG':path.split('.').pop().toUpperCase())}</small></span>
+      <span class="tile-text"><strong>${t(id)}</strong><small>${group==='icons'?'SVG · PNG':size(id)+' · '+(ink||cutout?'PNG':path.split('.').pop().toUpperCase())}</small></span>
     </button>
     ${action}
   </div>`;
@@ -171,7 +173,8 @@ async function paintDetails() {
   const version=++rendering;
   pngExport.clear();
   const full=$('#full'),canvas=$('#rendition'),files=$('#files');
-  $('#canvas').className='canvas '+group+' '+surface;
+  const layout=group==='west'?(frontier.cutouts.has(id)?'objects':'muses'):group;
+  $('#canvas').className='canvas '+layout+' '+surface;
   full.hidden=tinted;
   canvas.hidden=true;
   if(full.getAttribute('src')!==asset(path))full.src=asset(path);
@@ -234,7 +237,8 @@ function drawDownloads() {
   ];
   const collections=(label,keys)=>'<h2 class="painted-heading">'+t(label)+'</h2><div class="painted-packs">'+keys.map(theme=>{
     const {cover,count,size}=paintedLibrary.packs.get(theme);
-    return row(thumbnail('objects',cover),t(theme),count+' WebP · '+size+' MB',null,theme);
+    const meta=frontier.cutouts.has(cover)?count+' PNG · '+t('nova-transparent'):count+' WebP · '+size+' MB';
+    return row(thumbnail('objects',cover),t(theme),meta,null,theme);
   }).join('')+'</div>';
   $('#packs').innerHTML = files.slice(0,5).map(args=>row(...args)).join('')+
     collections('artPrints',prints.themes)+collections('art-sets',[...paintedLibrary.packs.keys()].filter(k=>!prints.themes.includes(k)));
@@ -352,7 +356,7 @@ document.addEventListener('click',e=>{
   const target=e.target.closest('button');
   if(!target) return;
   const data=target.dataset;
-  if(data.collection||data.inkSave)paintedLibrary.download(target);
+  if(data.collection||data.pngSave)paintedLibrary.download(target);
   if(data.palette){
     sceneInk=data.palette;
     directory.render();

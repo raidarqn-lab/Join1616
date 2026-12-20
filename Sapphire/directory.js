@@ -4,7 +4,7 @@ const directory=(()=>{
   const search=$('#search'), host=$('#results');
   const sections={nova:'original',game:'game',events:'designs',marks:'marks',resources:'resources'};
   const shortcuts={logos:'#guide/logos',colours:'#guide/colours',fontFiles:'#guide/type',templates:'#directory/nova/templates',downloads:'#downloads'};
-  const nova=['muses','places','objects','icons','sketches','logos','templates','scenes','banners'];
+  const nova=['west','muses','places','objects','icons','sketches','logos','templates','scenes','banners'];
   const sheetSlots={logos:15,icons:16,banners:17,templates:18,objects:19,scenes:20};
   const number=n=>n.toLocaleString(locale);
   const narrow=matchMedia('(max-width: 500px)');
@@ -81,7 +81,7 @@ const directory=(()=>{
         item.group==='events'?'alliance events':'',item.group==='season5'?'s5':'',item.group==='trees'?'technology tech tree research':'','PNG'
       ]})),
       nova:nova.flatMap(group=>groups[group].map(id=>({id,group,name:t(id),
-        sub:group==='objects'?(paintedLibrary.byId.get(id)?.theme||'art-classic'):prints.byId.get(id)?.theme||'',
+        sub:paintedLibrary.byId.get(id)?.theme||prints.byId.get(id)?.theme||(group==='objects'?'art-classic':''),
         tags:[messages[id][0],messages[group][0],keywords[id],paintedLibrary.byId.get(id)?.tags,prints.byId.get(id)?.tags,
           group==='objects'?'painted illustration '+t('painted'):'',group==='icons'?'Last War SVG PNG outline enamel '+t('outline')+' '+t('enamel')+' '+fieldIcons.editions.join(' '):
           illustrated(group)?'Last War WebP PNG '+sapphire.tones.join(' ')+(portraitPairs.has(id)?' hero portrait '+(group==='sketches'?'sketch fashion flat illustration colour block':'painting painted'):''):group==='logos'?'NOVA PNG':'WebP',group==='templates'?'poster':''].join(' ')}))),
@@ -182,6 +182,7 @@ const directory=(()=>{
   }
   // Small samples link directly to the full collections, including on phones.
   function samples(group){
+    if(group==='west')return '<div class="samples west">'+frontier.covers.map(id=>artThumb(group,id,false)).join('')+'</div>';
     const images=group==='icons'?['duel-vs','radar-mission','excavation'].map((id,i)=>
       '<img alt="" src="'+asset(iconFile(id,['cyan','mint','lime'][i],i%2?'outline':'enamel'))+'">'):
       groups[group].slice(0,3).map(id=>artThumb(group,id,false));
@@ -195,7 +196,7 @@ const directory=(()=>{
         const count=records[scope].filter(row=>row.group===key).length;
         // The thumbnail sheet contains five rows of game artwork and two of originals.
         const slot=scope==='nova'?sheetSlots[key]:gameLibrary.families.indexOf(key);
-        const featured=scope==='nova'&&['muses','places','objects','icons'].includes(key);
+        const featured=scope==='nova'&&['west','muses','places','objects','icons'].includes(key);
         const art=featured?samples(key):scope==='events'?'':key==='sketches'?'<i class="sketch-cover" aria-hidden="true"></i>':`<i style="background-position:${slot%3*50}% ${Math.floor(slot/3)*100/6}%" aria-hidden="true"></i>`;
         html+=`<a class="${featured?'featured':''}" href="${url({scope,group:key})}">${art}<span><strong>${name}</strong><small>${number(count)} ${t(scope==='events'?'events':'items')}</small></span>${icon('next')}</a>`;
       }
@@ -248,6 +249,19 @@ const directory=(()=>{
       for(const group of nova){
         const rows=items.filter(row=>row.group===group);
         if(!rows.length)continue;
+        if(group==='west'){
+          for(const key of frontier.themes){
+            const selected=rows.filter(row=>row.sub===key);
+            if(!selected.length)continue;
+            const pack=paintedLibrary.packs.get(key);
+            const transparent=frontier.cutouts.has(pack.cover);
+            const label=t('download')+' · '+pack.count+(transparent?' PNG':' WebP')+' · ZIP';
+            const head='<div class="group-head"><h3>'+t(key)+'</h3>'+paintedLibrary.packButton(key,label)+'</div>';
+            const layout=transparent?'objects':'muses';
+            section.insertAdjacentHTML('beforeend',head+'<div class="tiles west '+layout+'">'+selected.map(row=>card(group,row.id)).join('')+'</div>');
+          }
+          continue;
+        }
         const pack=paintedLibrary.packs.get(state.sub);
         const ink=group==='places'&&sceneInk==='novaInk';
         let controls=pack?paintedLibrary.packButton(state.sub,t('download')+' · '+t(state.sub)+' · '+pack.count+(ink?' PNG':' WebP')):

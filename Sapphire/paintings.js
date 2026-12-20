@@ -138,36 +138,37 @@ const paintedLibrary=(()=>{
   for(let i=0;i<Math.max(...sets.map(set=>set[3].length));i++){
     for(const [,,,items] of sets)if(items[i])ids.push(items[i][0]);
   }
-  // Share the existing WebPs between the gallery and the downloads. Only load
-  // the ten full-resolution files in a set when a visitor asks for its ZIP.
+  // Share WebPs between the gallery and downloads. Load full sets on demand.
   function packButton(theme,label){
     return '<button class="secondary" data-collection="'+theme+'" aria-label="'+label+' · '+t(theme)+'">'+icon('download')+
       '<span aria-live="polite">'+label+'</span></button>';
   }
   async function download(button){
     const theme=button.dataset.collection;
-    const single=button.dataset.inkSave;
-    if(button.disabled||!(single?groups.places.includes(single):packs.has(theme)))return;
+    const single=button.dataset.pngSave;
+    if(button.disabled||!(single?groups.places.includes(single)||frontier.cutouts.has(single):packs.has(theme)))return;
     const status=button.querySelector('span'),label=status?.textContent;
     const files=single?[single+'.webp']:packs.get(theme).files;
-    const ink=single||button.closest('#results')&&sceneInk==='novaInk'&&files[0].startsWith('scene-');
+    const ink=files[0].startsWith('scene-')&&(single||button.closest('#results')&&sceneInk==='novaInk');
+    const png=ink||frontier.cutouts.has(single||packs.get(theme).cover);
+    const suffix=ink?'-sapphire.png':'.png';
     let completed=0;
     button.disabled=true;
     if(status)status.textContent='0 / '+files.length;
     try{
       const zip=new JSZip();
       let blob;
-      if(ink){
+      if(png){
         // Render one at a time to bound memory on mobile devices.
         const canvas=document.createElement('canvas');
         for(const file of files){
           const img=new Image();
           img.src=file;
           await img.decode();
-          sapphire.renderImage(canvas,img,'novaInk');
+          sapphire.renderImage(canvas,img,ink?'novaInk':'nova-colour');
           blob=await new Promise(resolve=>canvas.toBlob(resolve,'image/png'));
           if(!blob)throw Error('PNG');
-          if(!single)zip.file(file.replace('.webp','-sapphire.png'),await blob.arrayBuffer());
+          if(!single)zip.file(file.replace('.webp',suffix),await blob.arrayBuffer());
           if(status)status.textContent=(++completed)+' / '+files.length;
         }
         canvas.width=canvas.height=1;
@@ -183,7 +184,7 @@ const paintedLibrary=(()=>{
       }
       if(!single)blob=await zip.generateAsync({type:'blob',compression:'STORE'});
       const a=document.createElement('a');
-      a.download=single?single+'-sapphire.png':'nova-'+theme+(ink?'-sapphire':'')+'.zip';
+      a.download=single?single+suffix:'nova-'+theme+(ink?'-sapphire':'')+'.zip';
       a.href=URL.createObjectURL(blob);
       document.body.append(a);
       a.click();
@@ -192,7 +193,7 @@ const paintedLibrary=(()=>{
       if(status)status.textContent=label;
     }catch{
       if(status)status.textContent=t('retry');
-      else showDetails(single,'novaInk');
+      else showDetails(single,ink?'novaInk':'nova-colour');
     }finally{
       button.disabled=false;
     }
