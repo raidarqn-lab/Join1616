@@ -2,7 +2,7 @@
 <html lang="en"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#063f43">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self'; font-src 'self'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self'; font-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; base-uri 'none'; form-action 'none'">
 <title>Wild West Academy · Season 5 mail | Join 1616</title>
 <meta name="description" content="Read illustrated Season 5 letters from 1616. Plan your savings, learn the four Wild West resources and choose a coffee for your next hunt.">
 <link rel="canonical" href="https://join1616.com/S5/"><link rel="icon" href="./lotti.webp">
@@ -24,7 +24,7 @@ nav{color:var(--paper);min-height:80px;justify-content:space-between;padding:12p
 nav .lead{min-width:0;gap:17px}h1{font:400 clamp(18px,2vw,26px)/1.2 var(--display);letter-spacing:-.45px}
 nav .star{font-size:15px;color:var(--gold)}.select{border:1px solid #f1d99e75;padding-inline-start:12px;gap:2px;border-radius:30px;max-width:168px}
 select{background:transparent;border:none;color:inherit;min-width:0;padding:9px 7px;font-size:16px;font-weight:600}option{color:var(--ink);background:white}
-#guides{font-weight:600;margin-inline-end:10px}#guides:hover{text-decoration:underline}
+
 main{display:grid;grid-template-columns:minmax(325px,32%) minmax(0,1fr);background:#fffdf7;overflow:hidden;border-radius:22px;flex:1 1 auto;min-height:0;box-shadow:0 20px 70px #001d1f60;border:1px solid #ded4b5}
 aside,.reader{display:flex;flex-direction:column;min-width:0;min-height:0}aside{border-inline-end:1px solid #d9cbb1}
 .intro{padding:16px 20px 10px}.sectionTitle{justify-content:space-between;color:var(--green)}
@@ -65,7 +65,7 @@ article:has(.ticket) .banner{border-radius:16px 16px 0 0}
 footer{font-size:12px;color:#f8eacece;text-align:center;padding:12px 8px;line-height:1.2}
 #notice{position:absolute;inset-block-start:76px;inset-inline-end:15px;background:var(--sea);color:white;border-radius:10px;padding:9px 15px;box-shadow:0 5px 24px #2223}
 @media(max-width:780px){
-.wrap{width:100%}nav{min-height:62px;padding:11px 15px;gap:9px}nav .lead{gap:8px}.brand{font-size:19px}h1{font-size:16px}nav .star,#guides{display:none}.select{padding-inline-start:8px;max-width:120px;flex:none}.select svg{width:16px}select{font-size:14px;padding:8px 1px}main{border:0;border-radius:17px 17px 0 0;display:flex}aside,.reader{width:100%;border:0}.reading aside,body:not(.reading) .reader{display:none}
+.wrap{width:100%}nav{min-height:62px;padding:11px 15px;gap:9px}nav .lead{gap:8px}.brand{font-size:19px}h1{font-size:16px}nav .star{display:none}.select{padding-inline-start:8px;max-width:120px;flex:none}.select svg{width:16px}select{font-size:14px;padding:8px 1px}main{border:0;border-radius:17px 17px 0 0;display:flex}aside,.reader{width:100%;border:0}.reading aside,body:not(.reading) .reader{display:none}
 #back{display:grid}.bar{padding:10px 12px 10px 3px;gap:4px}.bar .flex{gap:7px}.bar b{font-size:19px}.bar small{font-size:13px}.bar .avatar{width:40px;height:40px}.bar .tools{gap:1px}
 article{padding:18px 14px 26px}.cover{max-height:120px}.banner{border-radius:12px}.ticket h3{font-size:clamp(18px,5.3vw,25px)}
 .bubble:not(.ticket){font-size:16px;padding:13px 15px}.illustrated{gap:11px}.illustrated .art{width:70px;align-self:flex-start}.illustrated .art img{max-width:100%}.illustrated .copy h3{font-size:17px}
@@ -80,11 +80,20 @@ article{padding:18px 14px 26px}.cover{max-height:120px}.banner{border-radius:12p
 .who strong,#author{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .bar>.flex:first-child,.bar>.flex:first-child>div{min-width:0}.tools{flex:none}
 </style>
+<link rel="stylesheet" href="/S5/guide-menu.css"><script defer src="/S5/lineup-copy.js"></script><script defer src="/S5/boss-tools.js"></script><script defer src="/S5/guide-menu.js"></script>
 </head>
 <body>
 <svg style="display:none" aria-hidden="true"><symbol id="chev" viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></symbol></svg>
 <nav class="wrap"><div class="lead flex"><a class="brand" href="../">1616</a><span class="star">✦</span><h1>Wild West Academy</h1></div>
-<div class="flex"><a id="guides" href="../guides/">Guides</a><label class="select flex"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><ellipse cx="12" cy="12" rx="4" ry="9"/><path d="M3 12h18"/></svg><select id="lang" aria-label="Language"></select></label></div></nav>
+<div class="flex"><details class="jg">
+  <summary><span id="guides" data-jg="0">Guides</span></summary>
+  <div class="jg-panel">
+    <div class="jg-path"><span data-jg="1">Bosses</span><i aria-hidden="true"></i><span data-jg="2">Code Boss</span></div>
+    <a class="jg-cover" href="/S5/code-boss-lineups.html"><img src="/S5/boss-banner-light.webp" alt="" width="660" height="219"><b data-jg="3">Lineups</b></a>
+    <a href="/S5/code-boss-lineups.pdf"><span data-jg="4">Squad guide</span><small dir="ltr">PDF · EN</small></a>
+    <a href="/guides/" data-jg="5">All guides</a>
+  </div>
+</details><label class="select flex"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><ellipse cx="12" cy="12" rx="4" ry="9"/><path d="M3 12h18"/></svg><select id="lang" aria-label="Language"></select></label></div></nav>
 <main class="wrap"><aside><img class="cover" alt="" src="./welcome.webp" width="1440" height="480"><div class="intro"><div class="sectionTitle flex"><h2 id="title">Inbox</h2><span class="count">0</span></div>
 <label class="search flex"><svg viewBox="0 0 24 24"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg><input id="search" type="search" autocomplete="off"></label></div>
 <div id="inbox"></div><p id="empty" hidden></p></aside>

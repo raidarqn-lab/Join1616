@@ -1,0 +1,61 @@
+/* Shared by the S5 inbox and the Join 1616 landing page. */
+.jg {position:relative;z-index:12;flex:none;letter-spacing:normal;line-height:1.25}
+.jg summary {list-style:none;display:flex;align-items:center;gap:10px;min-height:42px;border:1px solid #f1d99e88;border-radius:24px;color:#fff8e8;padding:7px 16px;cursor:pointer;font-size:17px;font-weight:600}
+.jg summary::-webkit-details-marker {display:none}
+.jg summary:after {content:"";width:7px;height:7px;border:solid currentColor;border-width:0 2px 2px 0;transform:translateY(-2px) rotate(45deg)}
+.jg[open] summary:after {transform:translateY(2px) rotate(225deg)}
+.jg summary:hover,.jg[open] summary {background:#fff5df;color:#07565b}
+.jg-panel {box-sizing:border-box;position:absolute;inset-block-start:calc(100% + 10px);inset-inline-end:0;width:min(340px,94vw);padding:12px;background:#fff8e8;color:#07565b;border:1px solid #d6ae65;border-radius:16px;box-shadow:0 14px 38px #031d2450;text-align:start;max-height:calc(100dvh - 108px);overflow:auto}
+.jg-panel a {display:flex;align-items:center;justify-content:space-between;gap:9px;color:#07565b;text-decoration:none;font-weight:600;font-size:17px;padding:12px;border-radius:9px;min-height:44px;box-sizing:border-box}
+.jg-panel a:hover,.jg-panel a:focus-visible {background:#f6e6c4}
+.jg-path {font-size:15px;font-weight:600;color:#665336;padding:3px 8px 11px;display:flex;align-items:center;gap:8px}
+.jg-path i {width:6px;height:6px;transform:rotate(-45deg);border:solid #a0752c;border-width:0 2px 2px 0;flex:none}
+.jg-panel .jg-cover {padding:0;overflow:hidden;display:block;border:1px solid #dfc38a;margin-bottom:6px}
+.jg-cover img {display:block;width:100%;height:85px;object-fit:cover}
+.jg-cover b {display:flex;align-items:center;justify-content:space-between;padding:10px 12px;font-size:21px}
+.jg-cover b:after {content:"→"}
+.jg-panel[dir=rtl] .jg-cover b:after {content:"←"}
+.jg-panel[dir=rtl] .jg-path i {transform:rotate(135deg)}
+.jg-panel a:last-child {border-top:1px solid #e0cda4;border-radius:0 0 8px 8px}
+.jg-panel small {color:#67543b;font-size:14px}
+.jg-panel a:focus-visible,.jg summary:focus-visible {outline:3px solid #e9a62b;outline-offset:-3px}
+#frontier-cinema .fc-header {display:flex;flex-wrap:wrap;z-index:25}
+#frontier-cinema .fc-header .jg {margin-left:auto}
+#frontier-cinema .fc-header .jg summary {background:#07565b;font:600 16px/1.1 'Source Sans 3',Arial,sans-serif}
+#frontier-cinema .fc-header .jg[open] summary,#frontier-cinema .fc-header .jg summary:hover {background:#063f43;color:#ffdc8e}
+#frontier-cinema .fc-header .fc-skip {margin-left:0;cursor:pointer}
+.jg-feature {display:grid;align-items:center;grid-template-columns:42% auto;max-width:1100px;margin:30px auto;padding:0 22px;gap:clamp(20px,4vw,52px);font:18px/1.4 'Source Sans 3',Arial,sans-serif;color:#392c23}
+.jg-feature img {width:100%;height:auto;display:block;border:1px solid #d6ae65;border-radius:13px;box-shadow:0 6px 20px #65441914;box-sizing:border-box}
+.jg-feature h2 {font:400 clamp(23px,3.2vw,39px)/1.12 Bungee,Georgia,serif;margin:8px 0 12px;letter-spacing:-.4px;color:#07565b}
+.jg-feature p {margin:0 0 14px}
+.jg-feature small {text-transform:uppercase;letter-spacing:2px;font-weight:700;color:#745328;font-size:14px}
+.jg-feature a {color:#07565b;text-underline-offset:4px;font-weight:600}
+.jg-feature .jg-open {display:inline-block;background:#07565b;color:#fff8e8;border-radius:24px;text-decoration:none;padding:10px 20px}
+.jg-choices {display:flex;align-items:center;gap:10px 20px;flex-wrap:wrap}
+@media(max-width:780px){
+ .jg summary {font-size:15px;padding:6px 12px;min-height:39px;gap:8px}
+ .jg .jg-panel {position:fixed;inset:var(--jg-top,67px) 3vw auto auto;max-height:calc(100dvh - var(--jg-top,67px) - 12px)}
+ html[dir=rtl] .jg .jg-panel {right:auto;left:3vw}
+ nav.wrap .lead {flex:1}
+ nav.wrap > .flex:last-child {gap:7px}
+ .jg-feature {grid-template-columns:1fr;margin:22px auto;max-width:480px;font-size:17px}
+}
+@media(max-width:570px){
+ #frontier-cinema .fc-header > span {display:none}
+ #frontier-cinema .fc-header {gap:7px;padding:10px}
+ #frontier-cinema .fc-header .fc-skip {max-width:32%;font-size:12px}
+ #frontier-cinema .fc-header .jg summary{font-size:14px}
+ nav.wrap .lead .brand {display:none}
+ nav.wrap {padding-inline:10px;gap:6px}
+ nav.wrap h1 {font-size:clamp(13px,3.7vw,16px);overflow-wrap:anywhere}
+ nav.wrap .select {max-width:clamp(98px,27vw,126px);padding-inline-start:5px}
+ nav.wrap .select svg {display:none}
+}
+@media(min-width:781px){.jg-panel[dir=rtl]{right:0;left:auto}html[dir=rtl] .jg-panel[dir=rtl]{left:0;right:auto}}
+
+.jg-feature .jg-files{margin-top:12px;text-align:start;border-top:1px solid #c89c56;padding-block:10px}
+.jg-files summary{cursor:pointer;font-weight:600;color:#07565b}
+.jg-picker select{max-width:100%;background:#fffaf0;border:1px solid #c89c56;color:#07565b;font:inherit;border-radius:14px;padding:7px 11px;margin:10px 0;margin-inline-end:8px}
+.jg-feature[dir=rtl] h2,.jg-feature[dir=rtl] small{letter-spacing:normal;font-family:inherit;font-weight:700}
+.jg-panel[dir=rtl] .jg-path i{transform:rotate(135deg)}
+.jg-feature>div{min-width:0;overflow-wrap:anywhere}
