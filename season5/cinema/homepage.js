@@ -2,18 +2,37 @@
 (()=>{const root=document.getElementById('frontier-cinema');const assets=["season5/cinema/panoramas/scene-01.jpg", "season5/cinema/panoramas/scene-02.jpg", "season5/cinema/panoramas/cowboy-ready-scruff.jpg", "season5/cinema/panoramas/roman-shadow.jpg", "season5/cinema/panoramas/scene-03.jpg", "season5/cinema/panoramas/scene-06.jpg", "season5/cinema/panoramas/scene-07.jpg", "season5/cinema/panoramas/final-trio-cheers-viewer.jpg"];
 const labels=['Outside the saloon','Inside the saloon','A cowboy’s welcome','The figure in the shadows','The poker table','Play your cards right','Frontier 1616','A toast at the bar'];
 const durations=[4200,3500,5200,4800,3800,5200,7000,4200];const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;let current=0,playing=false,elapsed=0,last=0,frame,ended=false,started=false,welcoming=false;const imgs=root.querySelector('.fc-images');
-assets.forEach((src,i)=>{const shot=document.createElement('div');shot.className='fc-shot'+(i===0?' active':'');const img=document.createElement('img');img.decoding='async';img.src=src;img.alt=labels[i];shot.append(img);imgs.append(shot)});
+assets.forEach((src,i)=>{const shot=document.createElement('div');shot.className='fc-shot'+(i===0?' active':'');const img=document.createElement('img');img.decoding='async';img.dataset.src=src;img.alt=labels[i];shot.append(img);imgs.append(shot)});
 const shots=[...imgs.children];
 [2,3,4,5,7].forEach(i=>shots[i].classList.add('fc-people-shot'));
 shots[7].classList.add('fc-toast-shot');
 shots[6].classList.add('fc-card-shot');
-const hatFrame=document.createElement('img');hatFrame.className='fc-hat-frame';hatFrame.src="season5/cinema/panoramas/cowboy-hat-tip-scruff.jpg";hatFrame.alt='The cowboy tips his hat';shots[2].append(hatFrame);shots[2].classList.add('fc-cowboy-shot');shots[3].classList.add('fc-shadow-shot');shots[5].classList.add('fc-raid-shot');
+const hatFrame=document.createElement('img');hatFrame.className='fc-hat-frame';hatFrame.dataset.src="season5/cinema/panoramas/cowboy-hat-tip-scruff.jpg";hatFrame.alt='The cowboy tips his hat';shots[2].append(hatFrame);shots[2].classList.add('fc-cowboy-shot');shots[3].classList.add('fc-shadow-shot');shots[5].classList.add('fc-raid-shot');
 for(let i=0;i<28;i++){const mote=document.createElement('i');mote.style.cssText='left:'+((i*37)%100)+'%;top:'+((i*19)%100)+'%;--drift:'+(9+i%9)+'s;--delay:-'+(i%13)+'s';root.querySelector('.fc-dust').append(mote)}
 function dialogue(){const bubble=root.querySelector('.fc-bubble');bubble.hidden=![2,3,5].includes(current);bubble.classList.toggle('fc-greeting',current===2);bubble.textContent=current===2?greetings[language][0]:current===3?greetings[language][1]:languages[language][1];}
-function paint(){const t=ui[language];root.classList.toggle('paused',!playing);root.classList.toggle('awaiting-language',!started);root.classList.toggle('is-welcome',welcoming);root.classList.toggle('is-card-scene',current===6);root.querySelector('.fc-play').textContent=welcoming?t[0]:playing?t[1]:ended?t[3]:t[2];root.querySelector('.fc-replay').hidden=!started||welcoming;root.querySelector('.fc-skip').hidden=!started||welcoming;root.querySelector('.fc-prev').hidden=root.querySelector('.fc-next').hidden=!started;root.querySelector('.fc-application-actions').hidden=!started;root.querySelector('.fc-prev').disabled=current===0;root.querySelector('.fc-next').disabled=current===7;shots.forEach((s,i)=>{s.classList.toggle('active',i===current);s.setAttribute('aria-hidden',String(i!==current))});root.querySelector('.fc-count').textContent=String(current+1).padStart(2,'0')+' / 08';root.querySelector('.fc-scene-label').textContent=sceneNames[language][current];root.querySelector('.fc-opening').hidden=current!==0;root.querySelector('.fc-opening').style.opacity=current===0?1:0;root.querySelector('.fc-ending').hidden=current!==7;dialogue();}
+// Hold later scenes until playback starts. Keep one scene ahead for the crossfade.
+function prepareScene(index,priority){
+ for(const img of shots[index].querySelectorAll('img')){
+  img.fetchPriority=priority;
+  if(!img.hasAttribute('src'))img.src=img.dataset.src;
+ }
+}
+function schedule(){
+ if(playing&&!document.hidden){
+  if(frame==null)frame=requestAnimationFrame(tick);
+ }else{
+  if(frame!=null)cancelAnimationFrame(frame);
+  frame=null;last=0;
+ }
+}
+function paint(){
+ prepareScene(current,'high');
+ if(playing&&current+1<shots.length&&!navigator.connection?.saveData)prepareScene(current+1,'low');
+ schedule();
+ const t=ui[language];root.classList.toggle('paused',!playing);root.classList.toggle('awaiting-language',!started);root.classList.toggle('is-welcome',welcoming);root.classList.toggle('is-card-scene',current===6);root.querySelector('.fc-play').textContent=welcoming?t[0]:playing?t[1]:ended?t[3]:t[2];root.querySelector('.fc-replay').hidden=!started||welcoming;root.querySelector('.fc-skip').hidden=!started||welcoming;root.querySelector('.fc-prev').hidden=root.querySelector('.fc-next').hidden=!started;root.querySelector('.fc-application-actions').hidden=!started;root.querySelector('.fc-prev').disabled=current===0;root.querySelector('.fc-next').disabled=current===7;shots.forEach((s,i)=>{s.classList.toggle('active',i===current);s.setAttribute('aria-hidden',String(i!==current))});root.querySelector('.fc-count').textContent=String(current+1).padStart(2,'0')+' / 08';root.querySelector('.fc-scene-label').textContent=sceneNames[language][current];root.querySelector('.fc-opening').hidden=current!==0;root.querySelector('.fc-opening').style.opacity=current===0?1:0;root.querySelector('.fc-ending').hidden=current!==7;dialogue();}
 function setScene(i){current=i;elapsed=0;last=0;shots[i].querySelector('img').style.animation='none';void shots[i].offsetWidth;shots[i].querySelector('img').style.animation='';paint();color()}
 function color(){root.style.setProperty('--mono',String(Math.max(0,1-(current+elapsed/durations[current])/6.5)));const e=elapsed;hatFrame.style.opacity=current===2?(reduce?1:Math.max(0,Math.min(1,(e-900)/550,(4300-e)/600))):0;}
-function tick(t){if(last&&playing){elapsed+=Math.min(t-last,100);if(elapsed>=durations[current]){if(current<7){setScene(current+1)}else{playing=false;ended=true;paint()}}color()}last=t;frame=requestAnimationFrame(tick)}
+function tick(t){frame=null;if(last&&playing){elapsed+=Math.min(t-last,100);if(elapsed>=durations[current]){if(current<7){setScene(current+1)}else{playing=false;ended=true;paint()}}color()}last=t;schedule()}
 function watchStory(){if(!started)return;welcoming=false;ended=false;playing=true;setScene(0);localize();save()}
 function showWelcome(){playing=false;ended=false;welcoming=true;setScene(7);localize()}
 root.querySelector('.fc-play').onclick=()=>{if(!started)return;if(welcoming){watchStory();return}if(ended){ended=false;setScene(0)}playing=!playing;last=0;paint();save()};root.querySelector('.fc-replay').onclick=watchStory;root.querySelector('.fc-skip').onclick=()=>{showWelcome();root.querySelector('.fc-apply').focus({preventScroll:true});save()};
@@ -128,5 +147,5 @@ Object.entries(languages).sort(([a],[b])=>a==='ar'?1:b==='ar'?-1:0).forEach(([ke
 root.querySelectorAll('.fc-application-actions a').forEach(a=>a.addEventListener('click',()=>{playing=false;paint()}));
 function save(){try{localStorage.setItem('raid-preferred-language',language);sessionStorage.setItem('raid-preferred-language',language)}catch{}}
 try{const saved=new URLSearchParams(location.search).get('lang')||sessionStorage.getItem('raid-preferred-language')||localStorage.getItem('raid-preferred-language');if(languages[saved])language=saved}catch{}
-paint();localize();frame=requestAnimationFrame(tick);document.addEventListener('visibilitychange',()=>{last=0});
+paint();localize();document.addEventListener('visibilitychange',schedule);
 })();

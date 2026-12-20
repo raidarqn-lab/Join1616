@@ -766,7 +766,7 @@ function renderSection() {
   else if(!document.body.classList.contains('reading'))document.title=packs[language].ui[0]+' · '+t.season+' | Join 1616';
 }
 
-function image(n){const im=make('img');im.src='../S5bg/assets/'+n+'.webp';im.alt='';im.decoding='async';return im}
+function image(n){const im=make('img');im.loading='lazy';im.src='../S5bg/assets/'+n+'.webp';im.alt='';im.decoding='async';return im}
 function date(i,long){const el=make('time'),day=letters[i].date;el.dateTime=day;el.textContent=new Intl.DateTimeFormat(language,{dateStyle:long?'full':'medium',timeZone:'UTC'}).format(new Date(day+'T12:00:00Z'));return el}
 function author(m){return m.sender==='Lottikarott'?'Lotti':m.sender}
 function portrait(av,m){
@@ -803,6 +803,7 @@ function list(){
  filter()
 }
 function draw(){
+ if(siteRoute().page!=='mail'){renderSection();return}
  if(!letters.length){$('.reader').hidden=true;renderSection();return}
  const index=letters.findIndex(m=>m.slug===location.hash.slice(1));active=index<0?0:index;
  document.body.classList.toggle('reading',index>=0);

@@ -59,6 +59,8 @@
     const lang=preference(), t=copy[lang], english=lang==='en';
     const key=views.includes(params.get('view'))?params.get('view'):(narrow?'87':'formations');
     const mode=themes.find(a=>a.dataset.mode===params.get('theme'))?.dataset.mode||(dark?'dark':'light');
+    if(state?.lang===lang&&state.key===key&&state.mode===mode)return;
+    const sameLineup=state?.lang===lang&&state.key===key;
     state={lang,key,mode};
     const html=document.documentElement;
     html.lang=language.value=lang;
@@ -93,16 +95,18 @@
       find('#'+id).href=file(key,mode,type);
     for(const sel of ['.preview','.caption','.reader'])find(sel).hidden=!english;
     native.hidden=english;
-    native.replaceChildren();
+    if(!sameLineup)native.replaceChildren();
     if(english){
       write('#resolution',w.toLocaleString('en-US')+' × '+h.toLocaleString('en-US')+' px');
       find('.preview').href=file(key,mode,'PNG');
       find('.preview').dataset.type=phone?'card':key;
       poster.width=w; poster.height=h;
       poster.alt=label(t,key)+' in '+mode+' mode. Open the full-size PNG or read the text lineups below.';
-      poster.src='boss-'+key+'-'+mode+'.webp';
+      const src='boss-'+key+'-'+mode+'.webp';
+      if(poster.getAttribute('src')!==src)poster.src=src;
+      poster.hidden=false;
       all('[data-code]').forEach(s=>s.hidden=phone&&s.dataset.code!==key);
-    } else {
+    } else if(!sameLineup){
       const grid=make('div',null,phone?'teams single':'teams');
       for(const team of teams)if(!phone||team.code===key)grid.append(lineup(t,team,key==='formations'));
       native.append(make('p','EW · '+t.EW,'legend'),grid);
