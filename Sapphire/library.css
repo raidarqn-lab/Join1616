@@ -536,19 +536,50 @@ dialog .icons img {padding:36px}
 .compact :is(.sky,.slider,.hero h1,.hero .eyebrow) {display:none}
 .compact .search {margin:0; width:min(100%,740px)}
 .compact .search input {min-height:45px; padding-block:10px}
-.nova-categories {grid-template-columns:repeat(12,minmax(0,1fr))}
-.nova-categories a {grid-column:span 3; gap:10px; padding:10px}
+.nova-categories {grid-template-columns:repeat(20,minmax(0,1fr))}
+.nova-categories a {grid-column:span 4; gap:9px; padding:9px}
+.nova-categories i.sketch-cover {background:center/cover url("small-sketch-violet.webp"); border-radius:8px}
 .nova-categories i {width:clamp(39px,4vw,60px)}
-.nova-categories .featured {grid-column:span 4; padding:0; display:grid; grid-template-columns:minmax(0,1fr) auto; grid-template-rows:auto 1fr; gap:0; overflow:hidden}
-.featured span {padding:13px 18px 16px; flex-direction:row; align-items:baseline; gap:10px}
+.nova-categories .featured {grid-column:span 5; padding:0; display:grid; grid-template-columns:minmax(0,1fr) auto; grid-template-rows:auto 1fr; gap:0; overflow:hidden}
+.nova-categories .featured span {padding:11px 13px; align-items:flex-start; gap:3px}
+.nova-categories a:not(.featured) svg {display:none}
+.nova-categories a:not(.featured) i {width:clamp(36px,3.1vw,50px)}
 .featured strong {font-size:19px}
 .featured svg {margin-right:18px}
 .samples {grid-column:1/-1; display:flex; align-items:center; overflow:hidden; background:radial-gradient(ellipse at 50% 90%,#143f63,#0b1423)}
 .samples.objects {background:radial-gradient(ellipse at 50% 90%,var(--tint),var(--base))}
-.samples img {width:calc(100% / 3); aspect-ratio:1; object-fit:contain; transition:transform .2s}
+.samples :is(img,.ink-preview) {width:calc(100% / 3); aspect-ratio:1; object-fit:contain; transition:transform .2s}
 .samples.objects img {padding:2%}
+.samples:is(.muses,.places,.objects,.icons) :is(img,.ink-preview) {aspect-ratio:4/5}
+.samples:is(.muses,.places) :is(img,.ink-preview) {object-fit:cover; object-position:center 38%}
+.tiles:is(.muses,.places) .tile .canvas {aspect-ratio:2/3}
+.tiles:is(.muses,.places) .tile img {padding:0}
+.tiles:is(.muses,.places) .tile-text {font-size:14px}
+.tiles:is(.muses,.places) .tile-text small {font-size:11px}
+#canvas:is(.muses,.places) {height:min(55dvh,610px)}
+.objects .tile .canvas {aspect-ratio:1.09}
+.objects .tile img {padding:5%}
+.painted-heading {margin-top:32px}
+.painted-packs {display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:0 30px}
+.painted-packs .pack {gap:12px}
+.painted-packs .pack img {width:74px; height:74px; padding:6px}
+.painted-packs .pack button {margin-left:auto; flex-shrink:0}
+#downloads .painted-packs h2 {font-size:18px; overflow-wrap:anywhere}
+@media(max-width:1080px){
+  .painted-packs {grid-template-columns:1fr}
+}
+@media(max-width:640px){
+  :is(.objects,.muses,.places) .tile .save {top:auto; right:7px; bottom:7px}
+  :is(.objects,.muses,.places) .tile-text {flex:1; gap:5px; padding:9px}
+  :is(.objects,.muses,.places) .tile-text small {margin-top:auto; padding-right:35px; font-size:10px; letter-spacing:0; min-height:29px; display:flex; align-items:center}
+  .painted-packs .pack {grid-template-columns:74px minmax(0,1fr)}
+  .painted-packs .pack img {grid-row:span 2}
+  .painted-packs .pack button {grid-column:2; margin:0}
+  .compact #tools:has(#subset:not([hidden])) :is(#group,#subset) {flex:1 1 45%; min-width:0}
+  .group-head .secondary {width:100%; justify-content:center; font-size:13px; padding:9px}
+}
 .samples.icons img {padding:5%}
-@media(prefers-reduced-motion:no-preference){.featured:hover img {transform:scale(1.04)}}
+@media(prefers-reduced-motion:no-preference){.featured:hover :is(img,.ink-preview) {transform:scale(1.04)}}
 .tiles.sketches {grid-template-columns:repeat(3,minmax(0,1fr))}
 .sketches .tile .canvas {aspect-ratio:1}
 .sketches .tile img {padding:0}
@@ -560,6 +591,10 @@ dialog .icons img {padding:36px}
 .icons .tile img {padding:13%}
 .icon-sample {border-radius:7px; padding:3px}
 .result-links .icon-sample img {width:38px; height:38px}
+.switch .novaInk {background:linear-gradient(135deg,var(--sapphire),var(--electric) 45%,var(--cyan) 62%,var(--lime))}
+.tiles .ink-preview {display:block; position:absolute; inset:0; width:100%; height:100%; object-fit:contain}
+img[data-ink] {visibility:hidden}
+.group-head:has([data-palette]) {gap:10px}
 .switch .electric {background:var(--electric)}
 .switch .mint {background:var(--mint)}
 .switch .lime {background:var(--lime)}
@@ -573,6 +608,10 @@ dialog .icons img {padding:36px}
 #options .options>span {font-size:13px}
 #canvas:is(.icons,.objects) {height:min(40dvh,440px)}
 @media(max-width:1120px){
+  .nova-categories .featured {grid-column:span 10}
+  .nova-categories i {width:36px}
+  .nova-categories a:not(.featured) svg {display:none}
+  .samples:is(.muses,.places,.objects,.icons) :is(img,.ink-preview) {height:clamp(94px,12vw,140px)}
   .featured span {padding:11px; flex-wrap:wrap; gap:4px 8px}
   .featured strong {font-size:16px}
   .featured svg {margin-right:11px}
@@ -580,7 +619,12 @@ dialog .icons img {padding:36px}
 @media(max-width:800px){
   .nova-categories {grid-template-columns:repeat(2,minmax(0,1fr))}
   .nova-categories a {grid-column:span 1}
-  .nova-categories .featured {grid-column:span 2}
+  .nova-categories .featured {grid-column:span 1}
+  .nova-categories a:last-child {grid-column:span 2}
+  .nova-categories .featured svg {display:none}
+  .samples:is(.muses,.places,.objects,.icons) :is(img,.ink-preview) {height:clamp(85px,23vw,130px)}
+  .samples:is(.muses,.places,.objects,.icons) {align-self:start}
+  #canvas:is(.muses,.places) {height:min(42dvh,440px)}
   .samples img {height:clamp(85px,26vw,144px)}
   .samples.sketches img {object-fit:cover; object-position:50% 37%}
   .tiles.sketches {grid-template-columns:repeat(2,minmax(0,1fr))}
@@ -597,7 +641,7 @@ dialog .icons img {padding:36px}
   .icon-controls {width:100%}
   .icon-controls .options,.icon-controls .switch {width:100%}
   .icon-controls .switch {display:grid; grid-template-columns:repeat(3,1fr)}
-  .icon-controls .switch:has([data-treatment]) {grid-template-columns:repeat(2,1fr)}
+  .icon-controls .switch:has([data-treatment],[data-palette]) {grid-template-columns:repeat(2,1fr)}
   .icon-controls .switch button {padding-inline:3px; justify-content:center}
   .icons .tile img {padding:17%}
   #canvas:is(.icons,.objects) {height:min(30dvh,320px)}

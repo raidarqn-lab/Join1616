@@ -4,6 +4,7 @@ const sapphire = (() => {
   // Gradient maps use the same brand colours for the paintings and the game
   // engravings. Apply them to the source, never to a previous colour edition.
   const pigments={
+    novaInk:['#0B1423','#082B50','#168CF0','#27DDE8','#86F0D0','#F4F8FC'],
     electric:['#030E22','#082B50','#094EA7','#168CF0','#60DAFF','#F4F8FC'],
     mint:    ['#031526','#082B50','#076777','#0FB7AF','#86F0D0','#F4F8FC'],
     lime:    ['#071824','#103946','#287060','#78AE37','#B5DD4A','#FBFFE9'],
@@ -13,13 +14,28 @@ const sapphire = (() => {
     const stops=pigments[tone].map(hex=>hex.slice(1).match(/../g).map(s=>parseInt(s,16)));
     const table=new Uint8ClampedArray(256*3);
     for(let i=0;i<256;i++){
-      const pos=i/51, a=Math.min(4,Math.floor(pos)), f=pos-a;
+      const pos=tone==='novaInk'?(i<65?i/65:i<139?1+(i-65)/74:i<187?2+(i-139)/48:i<210?3+(i-187)/23:4+Math.min(1,(i-210)/36)):i/51;
+      const a=Math.min(4,Math.floor(pos)), f=pos-a;
       for(let k=0;k<3;k++)table[i*3+k]=stops[a][k]*(1-f)+stops[a+1][k]*f;
     }
     for(let i=0;i<data.length;i+=4){
       if(!data[i+3])continue;
-      const j=3*Math.round(data[i]*.29+data[i+1]*.56+data[i+2]*.15);
-      data[i]=table[j];data[i+1]=table[j+1];data[i+2]=table[j+2];
+      const r=data[i],g=data[i+1],b=data[i+2],light=r*.29+g*.56+b*.15;
+      if(tone==='novaInk'){
+        // Keep paper pale, turn coral into sapphire, and reserve lime for
+        // saturated gold details. Preserve contrast within each brushstroke.
+        const coral=Math.max(0,r-g-0.55*Math.max(0,g-b));
+        const paper=Math.max(0,Math.min(1,(light-195)/30));
+        const j=3*Math.max(0,Math.min(255,Math.round(light-.47*coral+15*paper)));
+        const gold=Math.max(0,Math.min(1,(g-b-78)/75,(r-b-96)/80));
+        const amount=gold*Math.max(0,1-Math.abs(light-182)/58);
+        data[i]=table[j]+(181-table[j])*amount;
+        data[i+1]=table[j+1]+(221-table[j+1])*amount;
+        data[i+2]=table[j+2]+(74-table[j+2])*amount;
+      }else{
+        const j=3*Math.round(light);
+        data[i]=table[j];data[i+1]=table[j+1];data[i+2]=table[j+2];
+      }
     }
   }
   function renderImage(canvas,img,tone,width=img.naturalWidth,height=img.naturalHeight){
@@ -138,5 +154,5 @@ const sapphire = (() => {
     }
     return canvas;
   }
-  return {draw,file,tones:Object.keys(pigments),renderImage,pngExport};
+  return {draw,file,tones:Object.keys(pigments).filter(k=>k!=='novaInk'),renderImage,pngExport};
 })();

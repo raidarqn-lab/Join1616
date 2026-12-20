@@ -1,6 +1,14 @@
 // English, French, Spanish, Portuguese, Vietnamese, Korean and German.
 const languages = { en:'English', fr:'Français', es:'Español', pt:'Português', vi:'Tiếng Việt', ko:'한국어', de:'Deutsch' };
 const messages = {
+  novaInk:'Sapphire|Sapphire|Sapphire|Sapphire|Sapphire|사파이어|Sapphire',
+  muses:'Heroes in action|Héros en action|Héroes en acción|Heróis em ação|Anh hùng xuất trận|전투 중인 영웅|Helden in Aktion',
+  places:'Game scenes|Scènes du jeu|Escenas del juego|Cenas do jogo|Cảnh trong game|게임 일러스트|Spielszenen',
+  printHelp:'The portrait format includes the background. Choose a palette to download a new colour version.|Le format vertical inclut le fond. Choisissez une palette pour changer les couleurs.|El formato vertical incluye el fondo. Elige una paleta para cambiar los colores.|O formato vertical inclui o fundo. Escolha uma paleta para mudar as cores.|Tranh dọc bao gồm nền. Chọn bảng màu để đổi màu.|세로 그림에는 배경이 포함됩니다. 팔레트에서 색상을 선택하세요.|Das Hochformat enthält den Hintergrund. Wähle eine Farbpalette für eine neue Variante.',
+  artPrints:'Last War art prints|Illustrations Last War|Láminas de Last War|Ilustrações de Last War|Tranh Last War|라스트 워 아트 프린트|Last War Kunstdrucke',
+  'art-classic':'Original collection|Collection originale|Colección original|Coleção original|Bộ sưu tập gốc|기존 컬렉션|Ursprüngliche Sammlung',
+  'art-sets':'Painted collections|Collections peintes|Colecciones pintadas|Coleções pintadas|Bộ minh họa màu|채색 일러스트 모음|Gemalte Sammlungen',
+  'art-variant':'Playful|Ludique|Divertida|Divertida|Vui nhộn|유쾌한 버전|Verspielt',
   'duel-vs':'Alliance Duel · VS|Duel d’alliance · VS|Duelo de alianzas · VS|Duelo de alianças · VS|Đấu liên minh · VS|연맹 대결 · VS|Allianzduell · VS',
   'radar-mission':'Radar missions|Missions radar|Misiones de radar|Missões de radar|Nhiệm vụ radar|레이더 임무|Radarmissionen',
   excavation:'Excavation|Fouilles|Excavación|Escavação|Khai quật|발굴|Ausgrabung',

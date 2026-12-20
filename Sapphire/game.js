@@ -14,8 +14,10 @@ const gameLibrary=(()=>{
     return item.group==='heroes'&&portraitHeroes.includes(hero)?hero+'-portrait':paintings[item.id];
   }
   function paintingId(item,mode){
+    if(mode==='art-variant')return paintedLibrary.byGame.get(item.id);
     return mode==='sketch'?portraitPairs.get(original(item)):original(item);
   }
+  const isIllustration=m=>['painting','sketch','art-variant'].includes(m);
   const png=sapphire.pngExport();
   let serial=0, current, pose, mode, detail=0, timer;
   // Offline releases include the complete PNG packs. On Join 1616 render from S5bg.
@@ -28,7 +30,7 @@ const gameLibrary=(()=>{
     return el;
   }
   async function picture(container,item,p,m,large=false) {
-    if(m==='painting'||m==='sketch'){
+    if(isIllustration(m)){
       const img=new Image();
       const id=paintingId(item,m);
       img.src=large?asset('art/'+id+'.webp'):thumbnail('objects',id); img.alt='';
@@ -56,6 +58,7 @@ const gameLibrary=(()=>{
     $('#poses').innerHTML=selected.images.length>1 ? ['portrait','body'].map((id,i)=>choice('pose',i,t(id),i===index)).join(''):'';
     $('#poses').hidden=selected.images.length===1;
     const variants=['dark','light'];
+    if(index===0&&paintedLibrary.byGame.has(selected.id))variants.unshift('art-variant');
     if(index===0&&portraitPairs.has(original(selected)))variants.unshift('sketch');
     if(original(selected)&&index===0)variants.unshift('painting');
     if(!isPack)variants.push(...sapphire.tones);
@@ -70,7 +73,7 @@ const gameLibrary=(()=>{
       await picture(work,selected,index,side,true);
       if(version!==detail)return;
       art.replaceChildren(work);
-      if(side==='painting'||side==='sketch'){
+      if(isIllustration(side)){
         $('#get-game').innerHTML=link('art/'+paintingId(selected,side)+'.webp',t('download')+' WebP');
         return;
       }
@@ -133,7 +136,7 @@ const gameLibrary=(()=>{
       if(!el)return;
       if(el.dataset.tone)mode=el.dataset.tone;
       if(el.dataset.pose)pose=Number(el.dataset.pose);
-      if(pose>0&&['painting','sketch'].includes(mode))mode=theme;
+      if(pose>0&&isIllustration(mode))mode=theme;
       inspector();
       $(el.dataset.tone?'#variants [aria-pressed=true]':'#poses [aria-pressed=true]').focus();
     };

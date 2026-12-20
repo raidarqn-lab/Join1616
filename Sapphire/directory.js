@@ -4,7 +4,7 @@ const directory=(()=>{
   const search=$('#search'), host=$('#results');
   const sections={nova:'original',game:'game',events:'designs',marks:'marks',resources:'resources'};
   const shortcuts={logos:'#guide/logos',colours:'#guide/colours',fontFiles:'#guide/type',templates:'#directory/nova/templates',downloads:'#downloads'};
-  const nova=['sketches','objects','icons','logos','templates','scenes','banners'];
+  const nova=['muses','places','objects','icons','sketches','logos','templates','scenes','banners'];
   const sheetSlots={logos:15,icons:16,banners:17,templates:18,objects:19,scenes:20};
   const number=n=>n.toLocaleString(locale);
   const narrow=matchMedia('(max-width: 500px)');
@@ -81,8 +81,10 @@ const directory=(()=>{
         item.group==='events'?'alliance events':'',item.group==='season5'?'s5':'',item.group==='trees'?'technology tech tree research':'','PNG'
       ]})),
       nova:nova.flatMap(group=>groups[group].map(id=>({id,group,name:t(id),
-        tags:[messages[id][0],messages[group][0],keywords[id],group==='icons'?'Last War SVG PNG outline enamel '+t('outline')+' '+t('enamel')+' '+fieldIcons.editions.join(' '):
-          ['objects','sketches'].includes(group)?'Last War WebP PNG '+sapphire.tones.join(' ')+(portraitPairs.has(id)?' hero portrait '+(group==='sketches'?'sketch fashion flat illustration colour block':'painting painted'):''):group==='logos'?'NOVA PNG':'WebP',group==='templates'?'poster':''].join(' ')}))),
+        sub:group==='objects'?(paintedLibrary.byId.get(id)?.theme||'art-classic'):prints.byId.get(id)?.theme||'',
+        tags:[messages[id][0],messages[group][0],keywords[id],paintedLibrary.byId.get(id)?.tags,prints.byId.get(id)?.tags,
+          group==='objects'?'painted illustration '+t('painted'):'',group==='icons'?'Last War SVG PNG outline enamel '+t('outline')+' '+t('enamel')+' '+fieldIcons.editions.join(' '):
+          illustrated(group)?'Last War WebP PNG '+sapphire.tones.join(' ')+(portraitPairs.has(id)?' hero portrait '+(group==='sketches'?'sketch fashion flat illustration colour block':'painting painted'):''):group==='logos'?'NOVA PNG':'WebP',group==='templates'?'poster':''].join(' ')}))),
       events:eventItems.map(item=>({...item,href:'#events/'+item.id,extra:[
         /^S\d$/.test(item.group)?'season '+item.group.slice(1):'','banner post badge PNG'
       ]})),
@@ -181,9 +183,9 @@ const directory=(()=>{
   // Small samples link directly to the full collections, including on phones.
   function samples(group){
     const images=group==='icons'?['duel-vs','radar-mission','excavation'].map((id,i)=>
-      asset(iconFile(id,['cyan','mint','lime'][i],i%2?'outline':'enamel'))):
-      groups[group].slice(0,3).map(id=>thumbnail(group,id));
-    return '<div class="samples '+group+'">'+images.map(src=>'<img alt="" src="'+src+'">').join('')+'</div>';
+      '<img alt="" src="'+asset(iconFile(id,['cyan','mint','lime'][i],i%2?'outline':'enamel'))+'">'):
+      groups[group].slice(0,3).map(id=>artThumb(group,id,false));
+    return '<div class="samples '+group+'">'+images.join('')+'</div>';
   }
   function overview(){
     let html='';
@@ -193,8 +195,8 @@ const directory=(()=>{
         const count=records[scope].filter(row=>row.group===key).length;
         // The thumbnail sheet contains five rows of game artwork and two of originals.
         const slot=scope==='nova'?sheetSlots[key]:gameLibrary.families.indexOf(key);
-        const featured=scope==='nova'&&['objects','icons','sketches'].includes(key);
-        const art=featured?samples(key):scope==='events'?'':`<i style="background-position:${slot%3*50}% ${Math.floor(slot/3)*100/6}%" aria-hidden="true"></i>`;
+        const featured=scope==='nova'&&['muses','places','objects','icons'].includes(key);
+        const art=featured?samples(key):scope==='events'?'':key==='sketches'?'<i class="sketch-cover" aria-hidden="true"></i>':`<i style="background-position:${slot%3*50}% ${Math.floor(slot/3)*100/6}%" aria-hidden="true"></i>`;
         html+=`<a class="${featured?'featured':''}" href="${url({scope,group:key})}">${art}<span><strong>${name}</strong><small>${number(count)} ${t(scope==='events'?'events':'items')}</small></span>${icon('next')}</a>`;
       }
       html+='</div></section>';
@@ -217,11 +219,8 @@ const directory=(()=>{
       target.innerHTML=icon(scope)+'<span><strong>'+name+'</strong><small>'+detail+'</small></span>'+icon(row.href?'next':'expand');
       const thumb=document.createElement('i');
       if(scope==='nova'){
-        const img=new Image();
-        img.alt='';
         if(group==='icons')thumb.className='icon-sample '+iconSurface(colour);
-        img.src=thumbnail(group,id);
-        thumb.append(img);
+        thumb.innerHTML=artThumb(group,id,false);
         target.dataset.id=id;
       }else if(scope==='game'){
         tiles.push({item:row.item,thumb});
@@ -249,7 +248,11 @@ const directory=(()=>{
       for(const group of nova){
         const rows=items.filter(row=>row.group===group);
         if(!rows.length)continue;
-        const controls=group==='icons'?'<div class="icon-controls">'+iconControls(iconStyle,colour)+'</div>':'';
+        const pack=paintedLibrary.packs.get(state.sub);
+        const ink=group==='places'&&sceneInk==='novaInk';
+        let controls=pack?paintedLibrary.packButton(state.sub,t('download')+' · '+t(state.sub)+' · '+pack.count+(ink?' PNG':' WebP')):
+          group==='icons'?'<div class="icon-controls">'+iconControls(iconStyle,colour)+'</div>':'';
+        if(group==='places')controls='<div class="icon-controls">'+options('palette',['novaInk','nova-colour'],sceneInk)+'</div>'+controls;
         const title=state.group===group?'':'<h3>'+t(group)+'</h3>';
         const head=title||controls?`<div class="group-head">${title}${controls}</div>`:'';
         section.insertAdjacentHTML('beforeend',head+`<div class="tiles ${group}">${rows.map(row=>card(group,row.id)).join('')}</div>`);
