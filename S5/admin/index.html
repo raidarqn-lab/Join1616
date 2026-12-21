@@ -31,11 +31,11 @@ section+section i{--y:100%}
 @media(max-width:540px){.gallery{grid-template-columns:repeat(2,minmax(0,1fr))}}
 .scenes{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,355px),1fr));gap:12px;margin-block-end:22px}
 .scenes button{padding:5px;align-items:start;gap:7px}
-.scenes i{width:100%;aspect-ratio:800/184;border-radius:9px;background:url(admin-landscapes.svg?v=1) var(--y,0%) var(--x) / 200% 700% no-repeat}
+.scenes i{width:100%;aspect-ratio:800/184;border-radius:9px;background:url(admin-landscapes.svg?v=26187ff2) var(--y,0%) var(--x) / 200% 700% no-repeat}
 </style>
 </head>
 <body><main>
-<nav><a href="../../S5bg/">← Season 5 artwork</a><a href="admin-insignia.svg?v=1" download="1616-Alliance-Hub-insignia.svg">Insignia SVG</a><a href="admin-landscapes.svg?v=1" download="1616-Admin-landscapes.svg">Landscapes SVG</a></nav>
+<nav><a href="../../S5bg/">← Season 5 artwork</a><a href="admin-insignia.svg?v=1" download="1616-Alliance-Hub-insignia.svg">Insignia SVG</a><a href="admin-landscapes.svg?v=26187ff2" download="1616-Admin-landscapes.svg">Landscapes SVG</a></nav>
 <header><div><h1>Alliance Hub artwork</h1><p>Select a landscape or insignia to download a PNG.</p></div></header>
 <section><h2>Frontier</h2><div class="scenes"></div><div class="gallery"></div></section>
 <section><h2>Nova Sapphire</h2><div class="scenes"></div><div class="gallery"></div></section>
@@ -47,7 +47,7 @@ const sheet=new Image();
 sheet.src='admin-insignia.svg?v=1';
 const statusLine=document.querySelector('[role=status]');
 const sceneSheet=new Image();
-sceneSheet.src='admin-landscapes.svg?v=1';
+sceneSheet.src='admin-landscapes.svg?v=26187ff2';
 for (const scene of [false,true])document.querySelectorAll(scene?'.scenes':'.gallery').forEach((row,y)=>{
  labels.forEach((label,x)=>{
   const button=document.createElement('button'),icon=document.createElement('i');
