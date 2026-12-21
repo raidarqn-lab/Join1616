@@ -11,7 +11,6 @@ const pages = [
   'application.html',
   'guides/index.html',
   'guides/season-5/total-mobilization/index.html',
-  'index.html',
   'story.html',
   'turnstile-check.html',
 ];

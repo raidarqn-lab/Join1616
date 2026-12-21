@@ -19,6 +19,10 @@ const fs=require('node:fs'),path=require('node:path'),assert=require('node:asser
     return route.fulfill({path:file});
    });
    await page.goto(origin+'/index.html');
+   const landingLinks = () => page.locator('a[href]').evaluateAll(links => links.map(a => a.getAttribute('href')));
+   assert.deepEqual(await landingLinks(), ['application.html?lang=en', 'application.html?mode=lookup&lang=en']);
+   assert.equal(await page.locator('footer, .project-credit, .jg, .jg-feature').count(), 0);
+   assert.deepEqual(requests.filter(p => /^\/(S5|S5bg|guides|feedback)\//i.test(p)), []);
    const scenes=()=>requests.filter(p=>p.includes('/panoramas/'));
    assert.equal(scenes().length,1);
    await page.locator('button[data-lang=en]').click();
@@ -30,7 +34,9 @@ const fs=require('node:fs'),path=require('node:path'),assert=require('node:asser
    await page.locator('.fc-skip').click();
    await page.waitForFunction(()=>document.querySelector('.fc-shot.active img').naturalWidth>0);
    assert.equal(scenes().length,5);
-   assert.equal(await page.locator('.fc-apply').getAttribute('href'),'application.html?lang=en');
+   await page.locator('button[data-lang=fr]').press('Enter');
+   assert.deepEqual(await landingLinks(), ['application.html?lang=fr', 'application.html?mode=lookup&lang=fr']);
+   await page.locator('button[data-lang=en]').click();
    await page.locator('.fc-play').click();
    assert.equal(await page.locator('.fc-count').innerText(),'01 / 08');
    await page.locator('.fc-apply').click();
