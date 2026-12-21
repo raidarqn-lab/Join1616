@@ -1,9 +1,10 @@
 import {ACKNOWLEDGEMENT_VERSION,acknowledgementCopy} from './acknowledgement.mjs?v=zh-1';
 import {alliancePreferences,preferenceCopy,preferenceLabel} from './alliance-preference.mjs?v=zh-1';
 import {renderReceipt,receiptCopy} from './receipt.mjs?v=zh-1';
-import {LANGUAGES,DRAFT_KEY,CODE,blankValues,validate,payloadFor,valuesFrom,restoreDraft,saveDraft} from './application-core.mjs?v=zh-1';
+import {playerCopy,nameField,installNameSearch} from './player-search.mjs?v=players-1';
+import {LANGUAGES,DRAFT_KEY,CODE,blankValues,validate,payloadFor,valuesFrom,restoreDraft,saveDraft} from './application-core.mjs?v=players-1';
 import {uiCopy} from './ui-copy.mjs?v=zh-1';
-import {sendPublicIntake} from './transport.mjs';
+import {sendPublicIntake} from './transport.mjs?v=players-1';
 import {config} from './config.mjs';
 import {icon} from './icons.mjs';
 import {showApplicationStatus} from '../application-status.js';
@@ -233,7 +234,7 @@ root.querySelectorAll('.ww-product').forEach((product,index)=>{
 
 
   models.push(model);
-  const t=k=>preferenceCopy[model.lang]?.[k]??uiCopy[model.lang]?.[k]??custom[model.lang]?.[k]??copy[model.lang]?.[k]??custom.en[k]??copy.en[k]??k;
+  const t=k=>playerCopy[model.lang]?.[k]??preferenceCopy[model.lang]?.[k]??uiCopy[model.lang]?.[k]??custom[model.lang]?.[k]??copy[model.lang]?.[k]??custom.en[k]??copy.en[k]??k;
   const id=k=>`ww-${index}-${k}`;
   function progressNav(){
     if(model.preScreen||model.mode!=='form')return '';
@@ -269,16 +270,43 @@ root.querySelectorAll('.ww-product').forEach((product,index)=>{
   }
   function introScreen(){return `<main class="ww-main ww-welcome"><p class="ww-kicker">${esc(t('season'))}</p><h1 class="ww-title" tabindex="-1">${esc(t('beforeTitle'))}</h1><p class="ww-welcome-lead">${esc(t('beforeLead'))}</p>${acknowledgementScreen()}<section class="ww-benchmarks" aria-label="${esc(t('anticipated'))}"><h2>${esc(t('anticipated'))}</h2><div class="ww-benchmark-grid"><div><bdi>2,500,000</bdi><span>${esc((acknowledgementCopy[model.lang]||acknowledgementCopy.en).kills)}</span></div><div><bdi>100</bdi><span>${esc(t('professionBenchmark'))}</span></div></div></section><section class="ww-welcome-copy"><h2>${esc(t('belowTitle'))}</h2><p>${esc(t('belowBody'))}</p></section><div class="ww-demand-note">${icon('users')}<p>${esc(t('demandBody'))}</p></div><div class="ww-welcome-actions"><button class="ww-button" type="button" data-action="start">${esc(t('beginApplication'))}</button></div></main>`;}
   function input(key,label,placeholder='',required=true,type='text',full=false){
+    if(key==='username')return nameField({t,esc,id,value:model.values.username});
     const hasHelp=key==='profession'||key==='kills';
     const helpOpen=key==='profession'?model.professionHelp:model.killsHelp;
-    const labelHtml=`<label for="${id(key)}">${esc(t(label))}${required?' <span class="ww-required">*</span>':['referrer','referrerAlliance'].includes(key)?' <span>'+esc(t('optional'))+'</span>':''}</label>`;
+    const labelHtml=`<label for="${id(key)}">${esc(t(label))}${required?' <span class="ww-required">*</span>':['referrer','referrerAlliance','groupName','expected','discordHandle'].includes(key)?' <span>'+esc(t('optional'))+'</span>':''}</label>`;
     const heading=hasHelp?`<div class="ww-power-label">${labelHtml}<button type="button" class="ww-help-button" data-action="help-${key}" aria-expanded="${helpOpen}" aria-controls="${id(key+'-help')}">${icon('circle-help')}${esc(t('howToFind'))}</button></div>`:labelHtml;
     const guidance=hasHelp?`<div class="ww-help ww-stat-help" id="${id(key+'-help')}" ${helpOpen?'':'hidden'}><ol>${[1,2,3].map(n=>`<li>${esc(t(key+'Help'+n))}</li>`).join('')}</ol><p class="ww-help-note">${esc(t(key+'HelpTip'))}</p></div>`:'';
-    return `<div class="ww-field ${full?'ww-full':''}">${heading}<input id="${id(key)}" name="${key}" data-value="${key}" ${['username','alliance'].includes(key)&&model.step===0?`aria-describedby="${id('identity-notice')}"`:''} type="${type}" ${['profession','hero','expected'].includes(key)?'inputmode="numeric"':key==='kills'?'inputmode="text" dir="ltr" spellcheck="false" autocomplete="off"':''} value="${esc(model.values[key])}" placeholder="${esc(placeholder)}" ${required?'aria-required="true"':''} ${key==='kills'||hasHelp&&helpOpen?`aria-describedby="${[key==='kills'?id('kills-format'):'',hasHelp&&helpOpen?id(key+'-help'):''].filter(Boolean).join(' ')}"`:''}>${key==='kills'?`<small id="${id('kills-format')}">${esc(t('killsDisplayHint'))}</small>`:''}${guidance}</div>`;
+    return `<div class="ww-field ${full?'ww-full':''}">${heading}<input id="${id(key)}" name="${key}" data-value="${key}" ${key==='discordHandle'?'maxlength="64" autocomplete="off" autocapitalize="none" spellcheck="false" dir="ltr"':''} ${['username','alliance'].includes(key)&&model.step===0?`aria-describedby="${id('identity-notice')}"`:''} type="${type}" ${['profession','hero','expected'].includes(key)?'inputmode="numeric"':key==='kills'?'inputmode="text" dir="ltr" spellcheck="false" autocomplete="off"':''} value="${esc(model.values[key])}" placeholder="${esc(placeholder)}" ${required?'aria-required="true"':''} ${key==='kills'||hasHelp&&helpOpen?`aria-describedby="${[key==='kills'?id('kills-format'):'',hasHelp&&helpOpen?id(key+'-help'):''].filter(Boolean).join(' ')}"`:''}>${key==='kills'?`<small id="${id('kills-format')}">${esc(t('killsDisplayHint'))}</small>`:''}${guidance}</div>`;
   }
   function choice(key,options){return options.map(([value,label])=>`<label class="ww-seat-choice"><input type="radio" name="${id(key)}" data-value="${key}" value="${value}" ${model.values[key]===value?'checked':''}>${esc(t(label))}</label>`).join('');}
   function guide(){return `<div class="ww-help" ${model.help?'':'hidden'} id="${id('help')}"><ol>${[1,2,3,4].map(n=>`<li>${esc(t('heroHelp'+n))}</li>`).join('')}</ol><div class="ww-help-number"><span>${esc(t('heroGuideRow'))}<br><small>${esc(t('heroGuideUse'))}</small></span><bdi>110,203,377</bdi></div><p class="ww-help-note">${esc(t('heroGuideExample'))}</p><p class="ww-help-note">${esc(t('heroGuideTip'))}</p></div>`;}
-  function membersFields(){return `<section class="ww-full ww-group-members"><h2>${esc(t('groupMembers'))}</h2><p>${esc(t('groupMembersSectionIntro'))}</p>${model.values.members.map((m,i)=>`<fieldset class="ww-member"><legend>${i+1}</legend>${[['name','username'],['alliance','allianceTag'],['server','currentServer']].map(([key,label])=>`<label>${esc(t(label))}<input data-member="${i}" data-member-field="${key}" value="${esc(m[key])}" ${key==='server'?'inputmode="numeric" dir="ltr"':''} maxlength="200"></label>`).join('')}<button type="button" class="ww-revisit" data-remove-member="${i}">${esc(t('removePlayer'))}</button></fieldset>`).join('')}<button class="ww-button ww-secondary" type="button" data-action="add-member" ${model.values.members.length>=40?'disabled':''}>${esc(t('addPlayer'))}</button></section>`;}
+  const clearSearch=installNameSearch(product,{t,model,send,onSelect(index,{name,server,alliance}){
+    const own=index===undefined;
+    const record=own?model.values:model.values.members[index];
+    const changes={[own?'username':'name']:name,server,alliance};
+    for(const [key,value] of Object.entries(changes)){
+      record[key]=value;
+      product.querySelector(own?`[data-value="${key}"]`:`[data-member="${index}"][data-member-field="${key}"]`).value=value;
+    }
+    model.editRequestId='';
+    model.issues=validate(model.values).filter(i=>model.issues.some(old=>old.field===i.field));
+    if(!model.issues.length){model.error='';product.querySelector('.ww-live-error')?.remove();}
+    for(const field of product.querySelectorAll('[aria-invalid=true]'))field.removeAttribute('aria-invalid');
+    for(const error of product.querySelectorAll('.ww-field-error:not([id])'))error.remove();
+    showFieldIssues();showServerIssue();refreshReviewValues();persist();
+  }});
+  function membersFields(){
+    const rows=model.values.members.map((m,i)=>`<fieldset class="ww-member">
+      <legend>${i+1}</legend>
+      ${nameField({t,esc,id,value:m.name,index:i})}
+      ${[['server','memberServer'],['alliance','memberAlliance']].map(([key,label])=>`<div class="ww-field">
+        <label for="${id(key+i)}">${esc(t(label))} <span>${esc(t('optional'))}</span></label>
+        <input id="${id(key+i)}" type="text" data-member="${i}" data-member-field="${key}" value="${esc(m[key])}" ${key==='server'?'inputmode="numeric" dir="ltr" maxlength="6"':'maxlength="200" dir="auto"'}>
+      </div>`).join('')}
+      <button type="button" class="ww-revisit" data-remove-member="${i}">${esc(t('removePlayer'))}</button>
+    </fieldset>`).join('');
+    return `<section class="ww-full ww-group-members"><h2>${esc(t('groupMembers'))}</h2><p>${esc(t('groupMembersSectionIntro'))}</p>${rows}<button class="ww-button ww-secondary" type="button" data-action="add-member" ${model.values.members.length>=40?'disabled':''}>${esc(t('addPlayer'))}</button></section>`;
+  }
   function allianceField(key='preferredAlliance',label='alliancePreferenceQuestion'){
     const preferred=key==='preferredAlliance';
     const current=model.values[key]||'';
@@ -295,7 +323,7 @@ root.querySelectorAll('.ww-product').forEach((product,index)=>{
     if(key==='withGroup')return `<fieldset class="ww-seat"><legend>${esc(t('transferWithGroup'))}</legend><div class="ww-seat-options">${choice('withGroup',[['yes','yes'],['no','no'],['unsure','unsure']])}</div></fieldset>`;
     if(key==='members')return membersFields();
     if(key==='comments')return `<div class="ww-field"><label for="${id(key)}">${esc(t(label))} <span>${esc(t('optional'))}</span></label><textarea id="${id(key)}" data-value="${key}">${esc(model.values[key])}</textarea></div>`;
-    return input(key,label,key==='profession'?t('professionExample'):key==='kills'?t('killsExample'):'',!['expected','referrer'].includes(key),'text',true);
+    return input(key,label,key==='profession'?t('professionExample'):key==='kills'?t('killsExample'):'',!['expected','referrer','discordHandle','groupName'].includes(key),'text',true);
   }
   function reviewValue(key){
     if(key==='withGroup')return t(model.values.withGroup);
@@ -304,21 +332,22 @@ root.querySelectorAll('.ww-product').forEach((product,index)=>{
   }
   function questionsField(){return `<section class="ww-questions ww-field ww-full"><label for="${id('comments')}">${esc(t('questionsTitle'))} <span>${esc(t('optional'))}</span></label><small id="${id('questions-hint')}">${esc(t('questionsHint'))}</small><textarea id="${id('comments')}" data-value="comments" rows="5" maxlength="10000" aria-describedby="${id('questions-hint')}" placeholder="${esc(t('questionsPlaceholder'))}">${esc(model.values.comments)}</textarea></section>`;}
   function reviewFields(){
-    const rows=[['hero','totalHeroPower'],['username','username'],['alliance','allianceTag'],['server','currentServer'],['profession','professionLevel'],['kills','killCount'],['withGroup','transferWithGroup'],...(model.values.withGroup==='yes'?[['groupName','transferGroupNameShort'],['expected','expectedAdditionalPlayers'],['members','groupMembers']]:[]),['preferredAlliance','alliancePreferenceReview'],['referrer','referrerUsername'],['referrerAlliance','referrerAlliance']];
+    const rows=[['hero','totalHeroPower'],['username','username'],['alliance','allianceTag'],['server','currentServer'],['discordHandle','discordHandle'],['profession','professionLevel'],['kills','killCount'],['withGroup','transferWithGroup'],...(model.values.withGroup==='yes'?[['groupName','transferGroupNameShort'],['expected','expectedAdditionalPlayers'],['members','groupMembers']]:[]),['preferredAlliance','alliancePreferenceReview'],['referrer','referrerUsername'],['referrerAlliance','referrerAlliance']];
     return `<div class="ww-review-editable">${rows.map(([key,label])=>`<details class="ww-review-answer" data-review-key="${key}"><summary><span class="ww-review-question">${esc(t(label))}</span><strong data-review-value="${key}">${esc(reviewValue(key))}</strong><span class="ww-review-edit-label">${esc(t('edit'))}</span></summary><div class="ww-review-editor">${reviewControl(key,label)}</div></details>`).join('')}</div>${questionsField()}`;
   }
   function refreshReviewValues(){
     for(const value of product.querySelectorAll('[data-review-value]'))value.textContent=reviewValue(value.dataset.reviewValue);
   }
   function fields(){
-    if(model.step===0)return `<div class="ww-fields">${serverField()}${input('username','username','',true,'text',true)}${input('alliance','allianceTag','',true,'text',true)}<div class="ww-accuracy-warning ww-identity-notice ww-full" id="${id('identity-notice')}" role="note">${icon('triangle-alert')}<div><strong>${esc(t('identityNoticeTitle'))}</strong><p>${esc(t('identityNoticeBody'))}</p><p class="ww-editing-code">${esc(t('editingCodeNote'))}</p><p class="ww-identity-risk">${esc(t('identityNoticeRisk'))}</p></div></div></div>`;
+    if(model.step===0)return `<div class="ww-fields">${serverField()}${input('username','username','',true,'text',true)}${input('alliance','allianceTag','',true,'text',true)}${input('discordHandle','discordHandle','',false,'text',true)}<div class="ww-accuracy-warning ww-identity-notice ww-full" id="${id('identity-notice')}" role="note">${icon('triangle-alert')}<div><strong>${esc(t('identityNoticeTitle'))}</strong><p>${esc(t('identityNoticeBody'))}</p><p class="ww-editing-code">${esc(t('editingCodeNote'))}</p><p class="ww-identity-risk">${esc(t('identityNoticeRisk'))}</p></div></div></div>`;
     if(model.step===1)return `<div class="ww-fields">${heroField()}${input('profession','professionLevel',t('professionExample'))}${input('kills','killCount',t('killsExample'))}</div>`;
-    if(model.step===2)return `<div class="ww-fields"><fieldset class="ww-seat ww-full"><legend>${esc(t('transferWithGroup'))}</legend><div class="ww-seat-options">${choice('withGroup',[['yes','yes'],['no','no'],['unsure','unsure']])}</div></fieldset>${model.values.withGroup==='yes'?input('groupName','transferGroupNameShort','',true,'text',true)+input('expected','expectedAdditionalPlayers','',false,'text',true)+`<p class="ww-full ww-intro">${esc(t('transferGroupNameHelp'))}</p>${membersFields()}`:''}</div>`;
+    if(model.step===2)return `<div class="ww-fields"><fieldset class="ww-seat ww-full"><legend>${esc(t('transferWithGroup'))}</legend><div class="ww-seat-options">${choice('withGroup',[['yes','yes'],['no','no'],['unsure','unsure']])}</div></fieldset>${model.values.withGroup==='yes'?input('groupName','transferGroupNameShort','',false,'text',true)+input('expected','expectedAdditionalPlayers','',false,'text',true)+`<p class="ww-full ww-intro">${esc(t('transferGroupNameHelp'))}</p>${membersFields()}`:''}</div>`;
     if(model.step===3)return `<div class="ww-fields">${allianceField()}${input('referrer','friendReferralQuestion','',false,'text',true)}${allianceField('referrerAlliance','referrerAlliance')}${questionsField()}</div>`;
     return reviewFields();
   }
   function formScreen(){return `<main class="ww-main"><p class="ww-kicker">${esc(t('stepOfFive').replace('{step}',model.step+1))}</p><h1 class="ww-title" tabindex="-1">${esc(t(stepKeys[model.step]))}</h1><p class="ww-intro">${esc(t(['infoIntro','statsIntro','transferGroupIntro','additionalIntro','reviewIntro'][model.step]))}</p>${model.step===4?`<p class="ww-editing-code ww-editing-reminder">${esc(t('editingCodeNote'))}</p>`:''}${fields()}${notice()}<div class="ww-actions"><button class="ww-button ww-secondary" type="button" data-action="back" ${model.step===0?'disabled':''}>${esc(t('back'))}</button><button class="ww-button" type="button" data-action="next" ${model.busy?'disabled':''}>${esc(t(model.busy?'working':model.step===4?(model.editing?'saveChanges':'submitApplication'):'continue'))}</button></div><button class="ww-revisit" type="button" data-action="intro">${esc(t('revisitIntro'))}</button></main>`;}
   function render(){
+    clearSearch();
     const openAnswers=[...product.querySelectorAll('.ww-review-answer[open]')].map(el=>el.dataset.reviewKey);
     document.documentElement.lang=model.lang;document.documentElement.dir=model.lang==='ar'?'rtl':'ltr';product.lang=model.lang;product.dir=model.lang==='ar'?'rtl':'ltr';product.dataset.screen=model.mode==='receipt'?'receipt':model.preScreen?'intro':'form';product.dataset.step=String(model.step);
     product.style.setProperty('--ww-gap',model.gap+'px');product.style.setProperty('--ww-radius',model.radius+'px');
@@ -371,14 +400,16 @@ root.querySelectorAll('.ww-product').forEach((product,index)=>{
   }
   function showIssues(issues){
     model.issues=issues;if(model.step!==4)model.step=issues[0].step;model.error=t('checkFields');render();
-    const field=product.querySelector(`[data-value="${issues[0].field}"]`)||(issues[0].field==='members'?product.querySelector('[data-member]'):null);
+    const field=product.querySelector(`[data-value="${issues[0].field}"]`)||(issues[0].field==='members'?product.querySelector(`[data-member="${issues[0].index??0}"][data-member-field="${issues[0].memberField||'name'}"]`):null);
     const answer=field?.closest('details');if(answer)answer.open=true;
     field?.focus();
   }
   function showFieldIssues(){
     for(const issue of model.issues||[]){
       if(issue.field==='server')continue;
-      if(issue.field==='members'){const group=product.querySelector('.ww-group-members');if(group){const answer=group.closest('details');if(answer)answer.open=true;const note=document.createElement('small');note.className='ww-field-error';note.textContent=t(issue.key);group.prepend(note);}continue;}
+      if(issue.field==='members'){const group=product.querySelector('.ww-group-members');if(group){const answer=group.closest('details');if(answer)answer.open=true;const note=document.createElement('small');note.className='ww-field-error';note.textContent=t(issue.key);
+        const input=group.querySelector(`[data-member="${issue.index??0}"][data-member-field="${issue.memberField||'name'}"]`);
+        if(input){input.setAttribute('aria-invalid','true');input.closest('.ww-field').append(note);}else group.prepend(note);}continue;}
       const field=product.querySelector(`[data-value="${issue.field}"]`);
       if(field){const answer=field.closest('details');if(answer)answer.open=true;field.setAttribute('aria-invalid','true');const note=document.createElement('small');note.className='ww-field-error';note.textContent=t(issue.key);field.after(note);}
     }
@@ -415,8 +446,15 @@ root.querySelectorAll('.ww-product').forEach((product,index)=>{
     }
     if(action==='lookup'){model.mode='lookup';model.lookupCode=model.confirmationCode||'';model.error='';render();return;}
     if(action==='edit'){model.mode='form';model.step=0;model.preScreen=model.acknowledgementVersion!==ACKNOWLEDGEMENT_VERSION;persist();render();return;}
-    if(action==='add-member'){if(model.values.members.length<40)model.values.members.push({name:'',alliance:'',server:''});persist();render();return;}
-    if(button.dataset.removeMember!==undefined){model.values.members.splice(Number(button.dataset.removeMember),1);persist();render();return;}
+    if(action==='add-member'||button.dataset.removeMember!==undefined){
+      const members=model.values.members;
+      const add=action==='add-member',index=add?members.length:Number(button.dataset.removeMember);
+      if(add&&index<40)members.push({name:'',alliance:'',server:''});
+      else if(!add)members.splice(index,1);
+      model.editRequestId='';model.issues=[];model.error='';persist();render();
+      const next=product.querySelector(`[data-member="${index}"][data-member-field="name"]`)||product.querySelector('[data-action="add-member"]');
+      next?.focus();next?.scrollIntoView({block:'nearest'});return;
+    }
     model.previous=model.preScreen?0:model.step+1;model.error='';model.issues=[];
     if(action==='start'){if(!requireAcknowledgement())return;if(!model.editing)window.frontierAnalytics?.track('application_start',{language:model.lang});model.preScreen=false;model.step=0;}
     else if(action==='intro'){model.preScreen=true;}
@@ -469,7 +507,7 @@ root.querySelectorAll('.ww-product').forEach((product,index)=>{
       persist();return;
     }
     if(event.target.dataset.action==='language'){model.lang=event.target.value;persist();render();}
-    else if(event.target.dataset.value==='withGroup'){model.values.withGroup=event.target.value;persist();render();}
+    else if(event.target.dataset.value==='withGroup'){model.values.withGroup=event.target.value;model.editRequestId='';model.issues=[];model.error='';persist();render();product.querySelector('[data-value=withGroup]:checked')?.focus({preventScroll:true});}
     else if(event.target.dataset.value){model.values[event.target.dataset.value]=event.target.value;model.editRequestId='';refreshReviewValues();persist();}
   });
   render();
