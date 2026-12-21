@@ -743,3 +743,9 @@ Each player card keeps Username, Alliance name, and Server number. Server number
 - The application force-saves its draft before opening History.
 - Form fields, radio choices, select values, group members, language, and current step restore when the applicant returns.
 - Changing the language on the Story page updates only the saved language and leaves all application data intact.
+
+## Alliance patrol artwork
+
+[Sapphire → Nova originals → Scenes](https://join1616.com/Sapphire/#directory/nova/scenes) offers two original 16∶9 illustrations. Select **Alliance patrol** and switch between light and dark in the preview. The light edition lives in [Season 5](S5/announcement-patrol.svg) and the night edition in [Sapphire](Sapphire/announcement-patrol.svg). Both can be saved as SVG or PNG.
+
+The announcement views use transparent, wide compositions drawn for Nova. The full scenes here have their own background and crop. They contain no message text, member data or external media.

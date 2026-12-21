@@ -137,6 +137,7 @@ const messages = {
   "wanted-crew":"Wanted monsters|Monstres recherchés|Monstruos buscados|Monstros procurados|Quái vật truy nã|현상수배 괴물|Gesuchte Monster",
   "mutant-boss":"Mutant boss|Boss mutant|Jefe mutante|Chefe mutante|Trùm đột biến|돌연변이 보스|Mutantenboss",
   "tank-commander":"Tank commander|Chef de char|Comandante de tanque|Comandante de tanque|Chỉ huy xe tăng|전차 지휘관|Panzerkommandant",
+  "announcement-patrol":"Alliance patrol|Patrouille de l’alliance|Patrulla de la alianza|Patrulha da aliança|Tuần tra liên minh|연맹 순찰|Allianzpatrouille",
   "frontline":"Front line|Front|Frente|Frente|Tiền tuyến|최전선|Frontlinie",
   "outbreak":"Outbreak|Épidémie|Brote|Surto|Dịch bệnh|감염 사태|Ausbruch",
   "jackpot":"Jackpot|Gros lot|Premio mayor|Grande prêmio|Giải độc đắc|대박|Jackpot",

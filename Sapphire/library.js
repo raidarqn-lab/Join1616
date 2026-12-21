@@ -20,7 +20,7 @@ const groups = {
     'cowboy-zombie','crystal-drill','coffee-recipe','victory-cup',
     ...portraitHeroes.slice(1).map(hero=>hero+'-portrait'),
     'glittering-market','overlord-training-pass','energy-loot-quest','zombie-siege','meteorite', 'radar-station', 'officer-shield', 'reward-cache','tank-commander','mutant-boss','field-crew','wanted-crew','season-legends','arcade-crew'],
-  scenes:['frontline','outbreak','jackpot'],
+  scenes:['announcement-patrol','frontline','outbreak','jackpot'],
   banners: ['nova-horizon','alliance-train', 'command-crew'],
   logos: ['nova-colour', 'nova-transparent', 'nova-blue'],
   icons: fieldIcons.ids
@@ -28,7 +28,7 @@ const groups = {
 const dimensions = {
   ...prints.dimensions,
   ...Object.fromEntries([...groups.objects,...groups.sketches].map(id=>[id,[1254,1254]])),
-  frontline:[1672,941],outbreak:[1672,941],jackpot:[1672,941],
+  'announcement-patrol':[1600,900],frontline:[1672,941],outbreak:[1672,941],jackpot:[1672,941],
   'zombie-rally':[1254,1254], 'overlord-training':[1254,1254], 'desert-storm':[1024,1536],
   'crystal-market':[1024,1536],
   'nova-colour':[2048,2048], 'nova-transparent':[1254,1254], 'nova-blue':[500,500]
@@ -52,6 +52,7 @@ const keywords = {
   'field-crew':'fishing zombie trophy pilot spy ghost ops thumbs up','season-legends':'samurai jaguar sandworm mammoth',
   'arcade-crew':'operation falcon helicopter special ops frontline breakthrough count master airship sky predator',
   'wanted-crew':'code 39 64 87 frankenstein mutant bulldog butcher kaiju','mutant-boss':'zombie',
+  'announcement-patrol':'announcements alliance hub messages patrol tank helicopter shield day night season 5 frontier',
   frontline:'desert storm battlefield', outbreak:'zombies city ruins', jackpot:'reward coins gold',
   'command-crew':'admin access leadership officers alliance hub zombies', 'alliance-train':'locomotive conductor engine rail gold',
   'overlord-training':'gorilla coach', 'crystal-market':'rewards inventory crystal event refresh',
@@ -80,6 +81,8 @@ const icons = {
 };
 const icon = name => `<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${icons[name]}</svg>`;
 // Resolve original media paths in the web release.
+// The Frontier edition is hosted with the Season 5 artwork.
+webMedia['art/announcement-patrol-light.svg']='../S5/announcement-patrol.svg';
 const asset = path => webMedia[path] || path.split('/').pop();
 const paired = group => group==='scenes' || group==='banners' || group==='templates';
 function iconFile(id,edition,style){
@@ -88,7 +91,7 @@ function iconFile(id,edition,style){
   webMedia[path]??='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(fieldIcons.svg(id,edition,style));
   return path;
 }
-const preview = (group,id,edition,mode=theme) => group === 'icons' ? iconFile(id,edition,iconStyle) : `art/${id}${paired(group)&&mode==="light"?"-light":""}.webp`;
+const preview = (group,id,edition,mode=theme) => group === 'icons' ? iconFile(id,edition,iconStyle) : `art/${id}${paired(group)&&mode==="light"?"-light":""}.${id==="announcement-patrol"?"svg":"webp"}`;
 const illustrated = group => ['west','objects','sketches','muses','places'].includes(group);
 const thumbnail = (group,id) => illustrated(group) ? 'small-'+id+'.webp' : asset(preview(group,id,colour));
 const source = (group,id,edition,mode=theme) => group === 'logos' ? `logos/${id}.png` : preview(group,id,edition,mode);
@@ -185,7 +188,8 @@ async function paintDetails() {
   const versions=portraitPairs.has(id)?options('version',['painted','sketch'],group==='sketches'?'sketch':'painted'):'';
   const backgrounds=paired(group)?['dark','light']:['dark','light','clear'];
   $('#options').innerHTML=versions+controls+(id==='nova-colour'||group==='sketches'||prints.byId.has(id)?'':options('surface',backgrounds,surface));
-  if(!vector&&!painting)return;
+  const sceneVector=group==='scenes'&&path.endsWith('.svg');
+  if(!vector&&!painting&&!sceneVector)return;
 
   // Rasterize the selected artwork alone. The preview surface is never exported.
   const png=document.createElement('button');
@@ -199,7 +203,7 @@ async function paintDetails() {
     const [w,h]=dimensions[id]||[512,512];
     sapphire.renderImage(canvas,full,shade,w,h);
     canvas.hidden=!tinted;
-    const name=vector?path.split('/').pop().slice(0,-4):id+(tinted?'-'+(shade==='novaInk'?'sapphire':shade):'');
+    const name=vector||sceneVector?path.split('/').pop().slice(0,-4):id+(tinted?'-'+(shade==='novaInk'?'sapphire':shade):'');
     const ready=await pngExport.prepare(canvas,name+'.png',()=>version===rendering);
     if(!ready)return;
     ready.className=png.className;
