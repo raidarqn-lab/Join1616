@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self' blob:; font-src 'self'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'">
+<title>Alliance Hub insignia · 1616</title>
+<style>
+@font-face{font-family:Source;src:url(../../S5bg/fonts/SourceSans3-Regular.ttf);font-display:swap}
+@font-face{font-family:Source;src:url(../../S5bg/fonts/SourceSans3-Semibold.ttf);font-display:swap;font-weight:600 900}
+@font-face{font-family:Bevan;src:url(../../S5bg/fonts/bevan-Bevan-Regular.ttf);font-display:swap}
+*{box-sizing:border-box}
+body{margin:0;background:#fff5df;color:#07565b;font:17px/1.4 Source,system-ui,sans-serif}
+main{max-width:1180px;margin:auto;padding:clamp(18px,4vw,52px)}
+nav,header{display:flex;align-items:center;justify-content:space-between;gap:15px;flex-wrap:wrap}
+header{padding-block:32px 20px}
+a{color:inherit;font-weight:650;text-underline-offset:4px}
+nav a:last-child{border:1px solid;border-radius:8px;padding:8px 14px;text-decoration:none}
+h1{font:400 clamp(28px,4vw,46px)/1.17 Bevan,Georgia,serif;margin:0}
+h2{font-size:23px;margin:0 0 18px}
+p{margin:6px 0}
+section{border:1px solid #d5c8a6;border-radius:20px;background:#fffdf7;padding:clamp(12px,2vw,26px);margin-bottom:18px}
+section+section{background:#0b1423;color:#e7f5ff;border-color:#082b50}
+section+section h2{color:#27dde8}
+.gallery{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:10px}
+button{font:600 15px/1.25 Source,system-ui;color:inherit;cursor:pointer;border-radius:14px;background:transparent;border:1px solid transparent;display:flex;flex-direction:column;align-items:center;gap:8px;padding:10px 3px 12px}
+button:focus-visible,button:hover{border-color:currentColor;background:color-mix(in srgb,currentColor 6%,transparent)}
+i{display:block;width:min(104px,100%);aspect-ratio:1;background:url(admin-insignia.svg) var(--x) var(--y,0%) / 700% 200% no-repeat}
+section+section i{--y:100%}
+@media(max-width:940px){.gallery{grid-template-columns:repeat(4,minmax(0,1fr))}}
+@media(max-width:540px){.gallery{grid-template-columns:repeat(2,minmax(0,1fr))}}
+</style>
+</head>
+<body><main>
+<nav><a href="../../S5bg/">← Season 5 artwork</a><a href="admin-insignia.svg" download="1616-Alliance-Hub-insignia.svg">Download SVG sheet</a></nav>
+<header><div><h1>Alliance Hub insignia</h1><p>Select an insignia to download a transparent 512 × 512 PNG.</p></div></header>
+<section><h2>Frontier</h2><div class="gallery"></div></section>
+<section><h2>Nova Sapphire</h2><div class="gallery"></div></section>
+<div role="status"></div>
+</main>
+<script>
+const labels=['Logins & passwords','Leadership & Access','Ownership Reconciliation','Tag Manager','Recruitment Waitlist','Portal Reminders','In-Game Reminders'];
+const sheet=new Image();
+sheet.src='admin-insignia.svg';
+const statusLine=document.querySelector('[role=status]');
+document.querySelectorAll('.gallery').forEach((row,y)=>{
+ labels.forEach((label,x)=>{
+  const button=document.createElement('button'),icon=document.createElement('i');
+  button.type='button';icon.style.setProperty('--x',100*x/6+'%');
+  button.append(icon,label);
+  button.onclick=async()=>{
+   statusLine.textContent='';
+   try{
+    await sheet.decode();
+    const canvas=document.createElement('canvas');
+    canvas.width=canvas.height=512;
+    canvas.getContext('2d').drawImage(sheet,x*224,y*224,224,224,0,0,512,512);
+    const file=await new Promise(resolve=>canvas.toBlob(resolve,'image/png'));
+    const link=document.createElement('a');
+    link.href=URL.createObjectURL(file);
+    link.download='1616-'+(y?'sapphire':'frontier')+'-'+label.toLowerCase().replace(/[^a-z]+/g,'-')+'.png';
+    link.click();setTimeout(()=>URL.revokeObjectURL(link.href),30000);
+   }catch{statusLine.textContent='PNG unavailable. Download the SVG sheet above.'}
+  };
+  row.append(button);
+ });
+});
+</script>
+</body>
+</html>
