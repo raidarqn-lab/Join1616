@@ -4,6 +4,47 @@
   const menu=document.querySelector('.jg');
   const feature=document.querySelector('.jg-feature');
   const card=document.querySelector('[data-guide="season-5-code-boss-lineups"]');
+  function localizeCoffeeCard(card){
+    const titles={
+      "en": "Coffee factories · Upgrade order",
+      "de": "Kaffeefabriken · Ausbaureihenfolge",
+      "es": "Fábricas de café · Orden de mejora",
+      "fr": "Usines de café · Ordre des améliorations",
+      "pt": "Fábricas de café · Ordem de melhoria",
+      "vi": "Xưởng cà phê · Thứ tự nâng cấp",
+      "ko": "커피 공장 · 업그레이드 순서",
+      "zh-CN": "咖啡工厂 · 升级顺序",
+      "zh-TW": "咖啡工廠 · 升級順序",
+      "ar": "مصانع القهوة · ترتيب الترقية",
+      "ja": "コーヒー工場 · レベルアップの順番",
+      "th": "โรงงานกาแฟ · ลำดับการอัปเกรด",
+      "it": "Fabbriche di caffè · Ordine di potenziamento",
+      "id": "Pabrik kopi · Urutan peningkatan",
+      "tr": "Kahve fabrikaları · Geliştirme sırası",
+      "pl": "Fabryki kawy · Kolejność ulepszeń",
+      "ru": "Кофейные фабрики · Порядок улучшения"
+};
+    const preferred=[new URLSearchParams(location.search).get('lang')];
+    try{
+      preferred.push(localStorage.getItem('nvsp-coffee-guide-language'),localStorage.getItem('nvsp-s5-lang'));
+    }catch{}
+    preferred.push(...(navigator.languages||[navigator.language]));
+    const lang=preferred.map(tag=>{
+      if(!tag)return;
+      const code=tag.toLowerCase().replaceAll('_','-').split('-')[0];
+      return code==='zh'?match(tag):code;
+    }).find(code=>Object.hasOwn(titles,code))||'en';
+    const heading=card.querySelector('h2 a');
+    heading.lang=lang;
+    heading.dir=lang==='ar'?'rtl':'ltr';
+    heading.textContent=titles[lang];
+    card.querySelector('.card-image').setAttribute('aria-label',titles[lang]);
+    for(const a of card.querySelectorAll('a[href="/S5/coffee-factories/"]')){
+      a.href='/S5/coffee-factories/?lang='+lang;
+    }
+  }
+  const factory=document.querySelector('[data-guide="season-5-coffee-factories"]');
+  if(factory)localizeCoffeeCard(factory);
   function localize(){
     const lang=menu ? match(document.documentElement.lang)||'en' : preference();
     const t=copy[lang], dir=lang==='ar'?'rtl':'ltr';

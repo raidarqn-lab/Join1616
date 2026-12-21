@@ -1,3 +1,9 @@
+## Season 5 coffee factories
+
+[Coffee factories](https://join1616.com/S5/coffee-factories/) compares upgrades with and without a Weekly Pass. Choose a language, download the matching PNG, print the current guide or open the 17-language PDF. The Academy menu, Guides, coffee letters and tips lead to the same page. The guide uses the light Frontier design and preserves the Academy theme on return.
+
+Run `node --test tests/s5-coffee.test.mjs` and, with Playwright and Chrome available, `node tests/s5-coffee-browser.cjs`.
+
 # Our History — October 20, 2026
 
 `story.html` now contains the approved Season 0–4 timeline, styled by `history.css`.
