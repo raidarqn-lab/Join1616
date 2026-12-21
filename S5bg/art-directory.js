@@ -10,6 +10,7 @@ function treeSections(sections){
  category.append(group);
 }
 const events=[
+ ['christmas-flight','Christmas Flight','Christmas Celebration 2026 sleigh Santa reindeer tree gifts winter holiday seasonal'],
  ['glittering-market','Glittering Market','Shop hot deals crystals market'],
  ['overlord-training-pass','Overlord Training Battle Pass','Shop hot deals gorilla pass'],
  ['energy-loot-quest','Energy Loot Quest','Shop hot deals crystals lightning'],
