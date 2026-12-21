@@ -27,7 +27,7 @@ const events=[
  return {id,name,group:'events',category:'Alliance events',collections:['season5'],searchTerms,
   description:'1616 Classic · Teal and ochre engraving on a transparent canvas.',
   poses:[{label:name,editions:[{key:'classic',id:id+'--classic',label:'1616 Classic',
-    preview:file+'-small.webp',exportImage:file+'.webp',download:file+'.webp',
+    preview:file+'-small.webp'+(id==='christmas-flight'?'?v=8c1d5adc':''),exportImage:file+'.webp',download:file+'.webp',
     downloadType:'webp',filename:id+'--classic.webp'}]}]};
 });
 function editionOptions(){
