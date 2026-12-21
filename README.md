@@ -1,10 +1,12 @@
 ## Season 5 applications
 
+At [Join 1616](https://join1616.com/), choose a language, then start a new application or use your confirmation code to view or edit an existing one.
+
 Open [the application](https://join1616.com/application.html). Enter your current server and the first two or more characters of your in-game name, then choose Search. Select your name and check the server and alliance. You can also type the full name yourself. A Discord username is optional.
 
 If you are transferring with others, choose Yes. Enter the number of other players if you know it. Use Add a player for each name you want to share. You can list some, all or none of the group. Each person can submit their own application. Keep your confirmation code private and use View status or edit to change your details later.
 
-Run `node --test tests/application-players.test.mjs tests/season5-*.test.mjs tests/application-status.test.mjs` and `node tests/application-players-browser.cjs` for the offline checks.
+Run `node --test tests/application-players.test.mjs tests/season5-*.test.mjs tests/application-status.test.mjs`, `node tests/loading-browser.cjs` and `node tests/application-players-browser.cjs` for the offline checks.
 
 ## Season 5 coffee factories
 
