@@ -25,14 +25,14 @@ section+section h2{color:#27dde8}
 .gallery{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:10px}
 button{font:600 15px/1.25 Source,system-ui;color:inherit;cursor:pointer;border-radius:14px;background:transparent;border:1px solid transparent;display:flex;flex-direction:column;align-items:center;gap:8px;padding:10px 3px 12px}
 button:focus-visible,button:hover{border-color:currentColor;background:color-mix(in srgb,currentColor 6%,transparent)}
-i{display:block;width:min(104px,100%);aspect-ratio:1;background:url(admin-insignia.svg) var(--x) var(--y,0%) / 700% 200% no-repeat}
+i{display:block;width:min(104px,100%);aspect-ratio:1;background:url(admin-insignia.svg?v=1) var(--x) var(--y,0%) / 700% 200% no-repeat}
 section+section i{--y:100%}
 @media(max-width:940px){.gallery{grid-template-columns:repeat(4,minmax(0,1fr))}}
 @media(max-width:540px){.gallery{grid-template-columns:repeat(2,minmax(0,1fr))}}
 </style>
 </head>
 <body><main>
-<nav><a href="../../S5bg/">← Season 5 artwork</a><a href="admin-insignia.svg" download="1616-Alliance-Hub-insignia.svg">Download SVG sheet</a></nav>
+<nav><a href="../../S5bg/">← Season 5 artwork</a><a href="admin-insignia.svg?v=1" download="1616-Alliance-Hub-insignia.svg">Download SVG sheet</a></nav>
 <header><div><h1>Alliance Hub insignia</h1><p>Select an insignia to download a transparent 512 × 512 PNG.</p></div></header>
 <section><h2>Frontier</h2><div class="gallery"></div></section>
 <section><h2>Nova Sapphire</h2><div class="gallery"></div></section>
@@ -41,7 +41,7 @@ section+section i{--y:100%}
 <script>
 const labels=['Logins & passwords','Leadership & Access','Ownership Reconciliation','Tag Manager','Recruitment Waitlist','Portal Reminders','In-Game Reminders'];
 const sheet=new Image();
-sheet.src='admin-insignia.svg';
+sheet.src='admin-insignia.svg?v=1';
 const statusLine=document.querySelector('[role=status]');
 document.querySelectorAll('.gallery').forEach((row,y)=>{
  labels.forEach((label,x)=>{
