@@ -15,7 +15,7 @@ return {serverKey};
 })();
 
 const module_3=(()=>{
-const APPLICATION_FIELDS = ['applicationId','confirmationCode','transferGroupName','language','currentServer','username','alliance','professionLevel','killCount','killCountDisplay','heroPower','buildingPower','technologyPower','dronePower','unitPower','overlordPower','decorationPower','t11Unlocked','reportedTransferScore','estimatedSeatColour','estimatedTransferScoreBand','seatColour','seatEvidenceVersion','transferWithGroup','expectedAdditionalPlayers','groupMembers','preferred1616Alliance','groupSameAlliance','referrerUsername','referrerAlliance','comments','clientTimestamp'];
+const APPLICATION_FIELDS = ['applicationId','confirmationCode','transferGroupName','language','currentServer','username','alliance','discordHandle','professionLevel','killCount','killCountDisplay','heroPower','buildingPower','technologyPower','dronePower','unitPower','overlordPower','decorationPower','t11Unlocked','reportedTransferScore','estimatedSeatColour','estimatedTransferScoreBand','seatColour','seatEvidenceVersion','transferWithGroup','expectedAdditionalPlayers','groupMembers','preferred1616Alliance','groupSameAlliance','referrerUsername','referrerAlliance','comments','clientTimestamp'];
 const QUESTION_FIELDS = ['username','currentServer','alliance','category','question','contactEmail','applicationStep','applicationStepLabel','language'];
 const CODE = /^S5-[1-9][0-9]{0,5}-[0-9]{4}-[0-9]{5}$/;
 function normalizeCode(value) { return String(value ?? '').trim().toUpperCase().replace(/\s/g, ''); }
@@ -33,6 +33,12 @@ function normalizeRequest(input, uuid = () => crypto.randomUUID()) {
   const requestType = input.requestType || 'application';
   const confirmationCode = normalizeCode(input.confirmationCode);
   if (requestType === 'chat.ready') return {requestType};
+  if (requestType === 'player.search') {
+    const term=input.term?.trim(),server=input.server??'';
+    check(typeof term==='string' && term.length<=120 && [...term].length>=2 && /[\p{L}\p{N}]/u.test(term));
+    check(typeof server==='string' && (!server || /^[1-9][0-9]{0,5}$/.test(server)));
+    return {requestType,term,server};
+  }
   if (requestType === 'question') {
     const payload = fields(input, QUESTION_FIELDS);
     check(payload.category.trim() && payload.question.trim());
@@ -46,6 +52,9 @@ function normalizeRequest(input, uuid = () => crypto.randomUUID()) {
   if (['application.lookup','application.status'].includes(requestType)) return {requestType, confirmationCode, transferWindow:5};
   const payload = fields(input, APPLICATION_FIELDS.filter(key => key !== 'groupMembers'));
   payload.confirmationCode = confirmationCode;
+  payload.discordHandle=payload.discordHandle.trim();
+  check(payload.discordHandle.length<=64 && !/[\u0000-\u001f\u007f]/.test(payload.discordHandle));
+  check(payload.transferGroupName.length<=200);
   check(/^[1-9][0-9]{0,5}$/.test(payload.currentServer));
   check(payload.username.trim().length<=200 && payload.alliance.trim().length>0 && payload.alliance.length<=200);
   for(const field of ['heroPower','killCount','professionLevel']) check(/^[0-9]+$/.test(payload[field]) && Number.isSafeInteger(Number(payload[field])));
@@ -62,9 +71,10 @@ function normalizeRequest(input, uuid = () => crypto.randomUUID()) {
       check(typeof member[key] === 'string' && member[key].length <= 200);
       next[key] = member[key];
     }
-    if (member.id != null) { check(typeof member.id === 'string' && member.id.length <= 200); next.id = member.id; }
+    check(next.name.trim() && (!next.server || /^[1-9][0-9]{0,5}$/.test(next.server)));
     return next;
   });
+  if(payload.transferWithGroup!=='yes')payload.groupMembers=[];
   const result = {requestType, confirmationCode, payload, transferWindow:5};
   if(requestType==='application') result.submissionToken=input.submissionToken;
   if(input.transferEvidence!=null){
@@ -119,6 +129,15 @@ function createIntakeHandler({rpc, stagingToken, allowedOrigins = [], uuid, body
     catch {return respond({ok:false,errorCode:'invalid',error:'Check your details and try again.'},400);}
     if(verifyPublic){try{if(!await verifyPublic(raw,origin))return respond({ok:false,errorCode:'verification',error:'Please complete verification and try again.'},403);}catch{return respond({ok:false,errorCode:'verification'},403);}}
     try {
+      if(payload.requestType==='player.search'){
+        const matches=await rpc('transfer_name_search',{term:payload.term,origin_server:payload.server});
+        if(matches?.ok!==true||!Array.isArray(matches.players))return respond({ok:false,errorCode:'unavailable'},503);
+        const players=matches.players.slice(0,6).map(({name,server,alliance})=>{
+          check([name,server,alliance].every(value=>typeof value==='string'));
+          return {name,server,alliance};
+        });
+        return respond({ok:true,players});
+      }
       const window=await rpc('transfer_window_state',{});
       if(window.transferWindow!==5) return respond({ok:false,errorCode:'season_closed'},409);
       // A staging-wide cap is deliberate until per-client abuse protection is verified.
@@ -127,7 +146,18 @@ function createIntakeHandler({rpc, stagingToken, allowedOrigins = [], uuid, body
       const result=await rpc(payload.requestType==='question'?'transfer_question':payload.requestType==='application.status'?'transfer_application_status':payload.requestType==='application'?'transfer_intake':'transfer_intake_with_evidence',{request:payload});
       if(payload.requestType==='application.lookup'&&result.ok===true){
         const summary=await rpc('transfer_application_status',{request:{requestType:'application.status',confirmationCode:payload.confirmationCode,transferWindow:5}});
-        return respond({...result,applicationStatus:summary.ok===true?summary.status:null});
+        // Return only the submitted fields. Never forward staff annotations or
+        // nested contact records, including from older receipt payloads.
+        const saved=result.application;
+        const application=fields(saved,APPLICATION_FIELDS.filter(k=>k!=='groupMembers'));
+        application.applicationSeason=saved.applicationSeason;
+        application.groupMembers=(saved.groupMembers??[]).map(m=>fields(m,['name','server','alliance']));
+        return respond({ok:true,application,editRevision:result.editRevision,
+          transferEvidence:result.transferEvidence,applicationStatus:summary.ok===true?summary.status:null});
+      }
+      if(['application','application.update'].includes(payload.requestType)&&result.ok===true){
+        const {applicationId,confirmationCode,editRevision,lastEditedAt}=result;
+        return respond({ok:true,applicationId,confirmationCode,editRevision,lastEditedAt});
       }
       return respond(result);
     } catch {

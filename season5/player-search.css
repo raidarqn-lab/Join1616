@@ -1,0 +1,48 @@
+#frontier-express-application .ww-find-control{
+ display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px;align-items:stretch;
+}
+#frontier-express-application .ww-find-control input{min-width:0;margin:0}
+#frontier-express-application .ww-find-control button,
+#frontier-express-application .ww-found button{
+ display:flex;align-items:center;gap:8px;min-height:46px;cursor:pointer;
+ font:600 16px/1.3 'Source Sans 3',sans-serif;text-align:start;
+}
+#frontier-express-application .ww-find-control button{
+ justify-content:center;padding:8px 16px;background:#15585b;color:#fff8e6;
+ border:1px solid #15585b;border-radius:6px;
+}
+#frontier-express-application .ww-find-control button:hover{background:#083e42}
+#frontier-express-application .ww-found{
+ border:1px solid #a69a72;border-radius:8px;background:#fffaf0;padding:3px;
+}
+#frontier-express-application .ww-found button{
+ width:100%;border:0;border-bottom:1px solid #e8d9bc;background:transparent;
+ justify-content:space-between;color:#104e50;flex-wrap:wrap;padding:10px 14px;overflow-wrap:anywhere;
+}
+#frontier-express-application .ww-found button:last-child{border-bottom:0}
+#frontier-express-application .ww-found button:hover,
+#frontier-express-application .ww-found button:focus-visible{background:#e5efdf;outline-offset:-3px}
+#frontier-express-application .ww-found bdi:last-child{font-size:14px;color:#585241;font-variant-numeric:tabular-nums}
+#frontier-express-application .ww-member{
+ min-inline-size:0;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;
+ border-color:#c4a46d;background:#fff9eb80;
+}
+#frontier-express-application .ww-member .ww-field{min-width:0}
+#frontier-express-application .ww-member label{display:block}
+#frontier-express-application .ww-member legend{
+ padding:0 8px;color:#16585c;font:600 18px 'Source Sans 3',sans-serif;
+}
+#frontier-express-application .ww-member .ww-revisit{
+ grid-column:1/-1;justify-self:end;min-height:44px;margin:0;color:#8b3823;
+}
+#frontier-express-application .ww-group-members [data-action="add-member"]{margin-top:12px}
+#frontier-express-application .ww-full.ww-find{grid-column:1/-1}
+#frontier-express-application .ww-review-editor .ww-group-members{min-width:0}
+@media(max-width:560px){
+ #frontier-express-application .ww-member{grid-template-columns:minmax(0,1fr);padding:12px}
+ #frontier-express-application .ww-find-control button{padding:8px 10px;gap:4px;font-size:15px}
+ #frontier-express-application .ww-found button{padding:9px}
+}
+@media(max-width:375px){
+ #frontier-express-application .ww-find-control button svg{display:none}
+}

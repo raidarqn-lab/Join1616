@@ -13,8 +13,8 @@ async function verify(sitekey,copy){
  if(!sitekey)throw Error('Application verification is not configured.');
  await loadTurnstile();
  return new Promise((resolve,reject)=>{
-  const dialog=document.createElement('dialog');dialog.setAttribute('aria-label',copy.verifyTitle);dialog.style.cssText='border:1px solid #d6bda5;border-radius:16px;padding:24px;background:#fffaf2;color:#272326;max-width:95vw';
-  const title=document.createElement('h2');title.textContent=copy.verifyTitle;const widget=document.createElement('div');const cancel=document.createElement('button');cancel.type='button';cancel.textContent=copy.cancel;dialog.append(title,widget,cancel);document.body.append(dialog);
+  const dialog=document.createElement('dialog');dialog.setAttribute('aria-label',copy.verifyTitle);dialog.style.cssText='border:1px solid #d6bda5;border-radius:16px;padding:16px clamp(6px,calc((100vw - 308px) / 2),24px);background:#fffaf2;color:#272326;box-sizing:border-box;max-width:calc(100vw - 4px)';
+  const title=document.createElement('h2');title.textContent=copy.verifyTitle;const widget=document.createElement('div');const cancel=document.createElement('button');cancel.type='button';cancel.style.minHeight='44px';cancel.textContent=copy.cancel;dialog.append(title,widget,cancel);document.body.append(dialog);
   let widgetId,settled=false;const timer=setTimeout(()=>finish(Error('Verification expired. Please try again.')),300000);
   function finish(error,token){if(settled)return;settled=true;clearTimeout(timer);if(widgetId!=null)window.turnstile.remove(widgetId);dialog.close();dialog.remove();if(error)reject(error);else resolve(token);}
   cancel.onclick=()=>finish(Error('Verification cancelled.'));dialog.addEventListener('cancel',event=>{event.preventDefault();finish(Error('Verification cancelled.'));});dialog.showModal();
