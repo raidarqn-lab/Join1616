@@ -564,6 +564,8 @@ dialog .icons img {padding:36px}
 .samples:is(.muses,.places) :is(img,.ink-preview) {object-fit:cover; object-position:center 38%}
 .tiles:is(.muses,.places) .tile .canvas {aspect-ratio:2/3}
 .tiles:is(.muses,.places) .tile img {padding:0}
+.tiles.places .tile.landscape {grid-column:1/-1}
+.tiles.places .tile.landscape .canvas {aspect-ratio:2/1}
 .tiles:is(.muses,.places) .tile-text {font-size:14px}
 .tiles:is(.muses,.places) .tile-text small {font-size:11px}
 #canvas:is(.muses,.places) {height:min(55dvh,610px)}

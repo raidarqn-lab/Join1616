@@ -130,7 +130,8 @@ function card(group,id) {
   const cutout=frontier.cutouts.has(id);
   const action=ink||cutout?'<button class="save" data-png-save="'+id+'" aria-label="'+t('download')+' · '+t(id)+' · '+(ink?'Sapphire ':'')+'PNG">'+icon('download')+'</button>':
     link(path,t('download')+' · '+t(id)+' · '+path.split('.').pop().toUpperCase(),'save');
-  return `<div class="tile">
+  const landscape=group==='places'&&dimensions[id][0]>dimensions[id][1];
+  return `<div class="tile${landscape?' landscape':''}">
     <button class="inspect" data-id="${id}">
       <span class="canvas ${group==='icons' ? iconSurface(colour) : ''}">
         ${artThumb(group,id)}

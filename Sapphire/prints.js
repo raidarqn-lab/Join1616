@@ -86,7 +86,7 @@ const prints=(()=>{
       ["scene-29","season5-134","Trade train terminal|Gare de marchandises|Terminal de comercio|Terminal de comércio|Ga tàu thương mại|무역 열차역|Güterbahnhof",1024,1536],
       ["scene-30","season5-160","Cowboy hat|Chapeau de cowboy|Sombrero de vaquero|Chapéu de caubói|Mũ cao bồi|카우보이 모자|Cowboyhut",1024,1536]
     ]],
-    ["print-fleet","Fleet & aircraft|Véhicules et avions|Vehículos y aviones|Veículos e aviões|Xe và máy bay|차량과 항공기|Fuhrpark und Flugzeuge",1.3,[
+    ["print-fleet","Fleet & aircraft|Véhicules et avions|Vehículos y aviones|Veículos e aviões|Xe và máy bay|차량과 항공기|Fuhrpark und Flugzeuge",1.7,[
       ["scene-31","event-street-rush","Street Rush|Course de rue|Carrera callejera|Corrida de rua|Đua phố|거리 질주|Straßenrennen",1024,1536],
       ["scene-32","building-recon-plane","Recon plane|Avion de reconnaissance|Avión de reconocimiento|Avião de reconhecimento|Máy bay trinh sát|정찰기|Aufklärer",1024,1536],
       ["scene-33","building-drone-center","Drone delivery|Livraison par drone|Entrega por dron|Entrega por drone|Drone giao hàng|드론 배송|Drohnenlieferung",1024,1536],
@@ -96,7 +96,8 @@ const prints=(()=>{
       ["scene-37","decoration-103403000-silver-destroyer","Silver Destroyer|Destroyer argenté|Destructor plateado|Contratorpedeiro prateado|Tàu khu trục bạc|은빛 구축함|Silberzerstörer",1024,1536],
       ["scene-38","building-radar-vehicle","Radar vehicle|Véhicule radar|Vehículo radar|Veículo de radar|Xe radar|레이더 차량|Radarfahrzeug",1024,1536],
       ["scene-39","building-falcon-rescue-team","Falcon Rescue Team|Secours Faucon|Rescate Halcón|Resgate Falcão|Đội cứu hộ Ưng|매 구조대|Falkenrettung",1024,1536],
-      ["scene-40","base-aerothrill","Aerothrill|Aérofrisson|Aeroemoción|Aeroaventura|Khí cầu kỳ thú|스릴 비행선|Luftschiff",1024,1536]
+      ["scene-40","base-aerothrill","Aerothrill|Aérofrisson|Aeroemoción|Aeroaventura|Khí cầu kỳ thú|스릴 비행선|Luftschiff",1024,1536],
+      ["scene-61","christmas-sleigh","Christmas Flight|Vol de Noël|Vuelo de Navidad|Voo de Natal|Chuyến bay Giáng sinh|크리스마스 비행|Weihnachtsflug",1774,887]
     ]],
     ["print-battles","Battlegrounds|Champs de bataille|Campos de batalla|Campos de batalha|Chiến trường|전장|Schlachtfelder",1.2,[
       ["scene-41","event-desert-storm","Desert Storm|Tempête du désert|Tormenta del desierto|Tempestade do deserto|Bão sa mạc|사막의 폭풍|Wüstensturm",1024,1536],
@@ -139,15 +140,17 @@ const prints=(()=>{
     }
   }
   // Mix themes, with the two versions of each hero separated in the gallery.
-  for(let i=0;i<10;i++){
-    for(const group of [0,2,3])muses.push(sets[group][3][i][0]);
-    for(const group of [5,6,4,7,8,9])places.push(sets[group][3][i][0]);
+  // The fleet also contains a landscape print. Include longer sets in the rotation.
+  for(let i=0;i<Math.max(...sets.map(set=>set[3].length));i++){
+    for(const group of [0,2,3])if(sets[group][3][i])muses.push(sets[group][3][i][0]);
+    for(const group of [5,6,4,7,8,9])if(sets[group][3][i])places.push(sets[group][3][i][0]);
   }
   muses.push(...sets[1][3].map(item=>item[0]));
   function feature(rows,ids){
     rows.unshift(...ids.map(id=>rows.splice(rows.indexOf(id),1)[0]));
   }
-  feature(places,['scene-17','scene-11','scene-51']);
+  byId.get('scene-61').tags+=' Christmas Celebration 2026 winter reindeer Santa Claus sleigh holiday';
+  feature(places,['scene-61','scene-17','scene-11','scene-51']);
   feature(muses,['hero-art-02','hero-art-03','hero-art-10']);
   return {muses,places,themes,dimensions,byId,byGame};
 })();

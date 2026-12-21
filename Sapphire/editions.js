@@ -42,6 +42,9 @@ const sapphire = (() => {
     canvas.width=width; canvas.height=height;
     const ctx=canvas.getContext('2d',{willReadFrequently:true});
     ctx.drawImage(img,0,0,width,height);
+    // Christmas Flight was painted in Sapphire ink. Keep that palette intact
+    // in the gallery, inspector, individual PNG and fleet pack.
+    if(tone==='novaInk'&&/^(small-)?scene-61[.]webp$/.test(img.src.split('/').pop()))return;
     if(Object.hasOwn(pigments,tone)){
       const pixels=ctx.getImageData(0,0,width,height);
       tint(pixels.data,tone);
