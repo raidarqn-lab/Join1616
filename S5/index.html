@@ -411,6 +411,28 @@ footer.wrap {font-size:14px;color:var(--mute);padding:19px 4px}
   .masthead,.destination {display:none!important}
   main.wrap {min-height:0;margin:0;width:100%}
 }
+
+.wave-layout{display:grid;grid-template-columns:minmax(0,1fr) minmax(300px,36%);gap:clamp(24px,4vw,64px);align-items:start}
+.wave-copy{line-height:1.55;font-size:clamp(17px,1.4vw,19px)}
+.wave-copy h3{font-size:1.16em;line-height:1.28;margin:0 0 .25em}
+.wave-copy ol{padding-inline-start:1.5em;margin:1.1em 0}
+.wave-copy li{padding-inline-start:.35em;margin-bottom:1em}
+.wave-copy li::marker{color:var(--green);font-weight:700}
+.wave-copy p{margin:0}
+.wave-late{background:var(--panel);border-inline-start:4px solid var(--green);padding:16px 19px;border-radius:6px}
+.wave-poster{display:block;text-align:center;max-width:456px;margin-inline:auto}
+.wave-poster img{display:block;width:100%;height:auto;border-radius:12px;margin-bottom:10px}
+.wave-poster span{text-decoration:underline;text-underline-offset:4px}
+#wave-page .section-head a{padding-block:10px}
+@media(max-width:800px){
+.wave-layout{grid-template-columns:1fr;gap:22px}
+.wave-copy{display:contents}
+.wave-intro{order:0}
+.wave-poster{order:1;width:min(100%,355px)}
+.wave-copy ol{order:2;margin-block:0}
+.wave-late{order:3}
+.wave-copy li:last-child{margin-bottom:0}
+}
 /* Keep the chevron visually joined to the guide link. */
 .guide-nav .library summary:hover,.guide-nav .library[open] summary {background:transparent;color:var(--gold)}
 .destination h2:focus {outline:none}
@@ -446,6 +468,10 @@ footer.wrap {font-size:14px;color:var(--mute);padding:19px 4px}
       </a>
       <div class="codes"></div>
       <div class="files"><span>English files</span><a href="./code-boss-lineups.pdf" download>PDF</a><a href="./code-boss-lineups.xlsx" download>XLSX</a></div>
+      <a class="wave-link" href="#/guides/wave-attacks">
+        <span class="art-icon"><svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="14" r="8"/><path d="M9 2h6m-3 0v4m6 2 2-2m-8 4v4l3 2"/></svg></span>
+        <span>Wave attacks</span>
+      </a>
       <a class="factory-link" href="./coffee-factories/">
         <img loading="lazy" src="./coffee-factories/thumbnail.webp" width="55" height="34" alt="">
         <span>Coffee factories · Upgrade order</span>
@@ -490,6 +516,10 @@ footer.wrap {font-size:14px;color:var(--mute);padding:19px 4px}
 <div id="view" tabindex="0"></div>
 <div class="go"><a id="prev"><svg class="arrow" viewBox="0 0 24 24"><use href="#chev"/></svg><b></b></a><span id="counter"></span><a id="next"><b></b><svg class="arrow" viewBox="0 0 24 24"><use href="#chev" transform="rotate(180 12 12)"/></svg></a></div><div id="notice" role="status" hidden></div></section>
 </main>
+<section id="wave-page" class="wrap destination" hidden aria-labelledby="wave-title">
+  <div class="section-head"><h2 id="wave-title" tabindex="-1"></h2><a id="wave-back" href="#/guides"></a></div>
+  <div class="wave-layout"></div>
+</section>
 <section id="guide-page" class="wrap destination" hidden aria-labelledby="guide-title">
   <div class="section-head"><h2 id="guide-title" tabindex="-1"></h2><a class="more" href="/guides/"></a></div>
   <div class="feature">
@@ -566,6 +596,7 @@ function updateMenu() {
   const lineup = code => './code-boss-lineups.html?lang='+language+'&view='+code+'&theme='+theme;
   label(trigger,t.title);
   $('#primary').setAttribute('aria-label',t.menu);
+  $('.library .wave-link > span:last-child').textContent=waveText[language].title;
   $('.boss').href = lineup('formations');
   $('.boss > span:last-child').textContent = t.boss;
   $('.codes').replaceChildren(...units.map(([code,unit]) => {
@@ -622,6 +653,7 @@ document.addEventListener('click',event=>{
   if (link || !menu.contains(event.target)) menu.open=false;
   if (link?.hash && link.hash === location.hash) {
     window.scrollTo(0,0);
+    if(link.classList.contains('wave-link')){ $('#wave-title').focus({preventScroll:true});return }
     view.scrollTop=0;
     view.focus({preventScroll:true});
   }
@@ -665,9 +697,361 @@ $('#compact').onclick=()=>{
 
 // Site sections share the original letters. The key after #/tips/ can be
 // copied directly. The original #letter links always open the mail reader.
+
+// The marker is shared. The March duration belongs to the selected squad.
+const waveText = {
+  "en": {
+    "title": "Wave attacks",
+    "goal": "Land together at zero",
+    "why": "A wave is a group of individual attacks on the same building. If we arrive one at a time, defenders can replace squads between hits. Landing together gives them less time to reinforce.",
+    "steps": [
+      [
+        "Find the target",
+        "Leadership places a 60-second Alliance Marker on a building. Check the building and the countdown. Use the timer above the target, not the server clock."
+      ],
+      [
+        "Check your march time",
+        "Tap the building, choose Attack and select your squad. Read the travel time on the blue March button. Keep the panel open without tapping March yet."
+      ],
+      [
+        "Wait for a match",
+        "The top timer counts down. The time on March stays fixed for your selected squad. If the marker shows 34 seconds and your march takes 13, wait 21 seconds."
+      ],
+      [
+        "Tap March once",
+        "When both show 13 seconds, tap March. Use your own time. A squad with a 25-second march leaves at 25, even if others are already moving."
+      ],
+      [
+        "Arrive at zero",
+        "Let your squad travel without speed-ups. When the marker reaches zero, the wave hits. Follow the next call and check your time again if you change squads or move your base."
+      ]
+    ],
+    "late": [
+      "Missed your time?",
+      "If the remaining countdown is shorter than your march, you can’t land on time. Hold for the next wave and tell leadership if you need more than 60 seconds."
+    ],
+    "open": "Open full-size image",
+    "alt": "Recreated game screens. Wait at 34 seconds, then tap March when both times show 13 seconds."
+  },
+  "es": {
+    "title": "Ataques en oleada",
+    "goal": "Lleguen juntos a cero",
+    "why": "En una oleada, cada jugador ataca el mismo edificio por su cuenta. Si llegamos de uno en uno, los defensores pueden reponer escuadrones entre golpes. Llegar juntos les deja menos tiempo para enviar refuerzos.",
+    "steps": [
+      [
+        "Localiza el objetivo",
+        "Los líderes colocan un Marcador de Alianza de 60 segundos sobre el edificio. Comprueba el objetivo y sigue la cuenta atrás del marcador, no la hora del servidor."
+      ],
+      [
+        "Consulta tu tiempo de marcha",
+        "Toca el edificio, elige Ataque y selecciona tu escuadrón. Lee el tiempo en el botón azul Marchar. Deja el panel abierto sin pulsarlo."
+      ],
+      [
+        "Espera a que coincidan",
+        "El contador superior baja. El tiempo de Marchar se mantiene fijo para ese escuadrón. Si quedan 34 segundos y tardas 13, espera 21 segundos."
+      ],
+      [
+        "Pulsa Marchar una vez",
+        "Cuando ambos indiquen 13 segundos, pulsa Marchar. Si tu escuadrón tarda 25 segundos, sal cuando queden 25, aunque otros ya estén en camino."
+      ],
+      [
+        "Llega cuando marque cero",
+        "No uses aceleradores de marcha. Al llegar a cero, todos atacamos juntos. Sigue la siguiente orden y vuelve a comprobar el tiempo si cambias de escuadrón o trasladas la base."
+      ]
+    ],
+    "late": [
+      "¿Se te pasó el momento?",
+      "Si queda menos tiempo del que necesitas, espera la próxima oleada. Avisa a los líderes si tardas más de 60 segundos."
+    ],
+    "open": "Abrir imagen a tamaño completo",
+    "alt": "Pantallas recreadas. Espera cuando queden 34 segundos y pulsa Marchar cuando ambos tiempos indiquen 13."
+  },
+  "pt": {
+    "title": "Ataques em onda",
+    "goal": "Cheguem juntos no zero",
+    "why": "Em uma onda, cada jogador ataca o mesmo prédio individualmente. Se chegarmos um de cada vez, os defensores podem repor os esquadrões entre os ataques. Chegar juntos reduz o tempo para enviar reforços.",
+    "steps": [
+      [
+        "Localize o alvo",
+        "A liderança coloca uma Marca da Aliança de 60 segundos no prédio. Confira o alvo e acompanhe a contagem acima dele, não o relógio do servidor."
+      ],
+      [
+        "Confira o tempo de marcha",
+        "Toque no prédio, escolha Ataque e selecione seu esquadrão. Veja o tempo no botão azul Marchar. Deixe o painel aberto sem tocar no botão."
+      ],
+      [
+        "Espere os tempos coincidirem",
+        "A contagem acima diminui. O tempo em Marchar fica fixo para o esquadrão escolhido. Se faltam 34 segundos e a marcha leva 13, espere 21 segundos."
+      ],
+      [
+        "Toque uma vez em Marchar",
+        "Quando os dois mostrarem 13 segundos, toque em Marchar. Se a marcha levar 25 segundos, saia quando faltarem 25, mesmo que outros já estejam a caminho."
+      ],
+      [
+        "Chegue no zero",
+        "Não use aceleradores de marcha. Quando a contagem zerar, todos atingirão o alvo. Aguarde a próxima ordem e confira o tempo de novo se trocar de esquadrão ou mudar a base de lugar."
+      ]
+    ],
+    "late": [
+      "Perdeu a hora?",
+      "Se faltar menos tempo do que a marcha exige, espere a próxima onda. Avise a liderança se precisar de mais de 60 segundos."
+    ],
+    "open": "Abrir imagem em tamanho real",
+    "alt": "Telas recriadas. Aguarde aos 34 segundos e toque em Marchar quando os dois tempos mostrarem 13."
+  },
+  "fr": {
+    "title": "Attaques en vague",
+    "goal": "Arrivez ensemble à zéro",
+    "why": "Chaque joueur lance une attaque individuelle sur le même bâtiment. Si nous arrivons un par un, les défenseurs peuvent remplacer leurs équipes entre les coups. En arrivant ensemble, nous leur laissons moins de temps pour envoyer des renforts.",
+    "steps": [
+      [
+        "Repérez la cible",
+        "Les responsables placent un Marqueur de l’Alliance de 60 secondes sur un bâtiment. Vérifiez la cible et suivez le compte à rebours au-dessus du bâtiment, pas l’heure du serveur."
+      ],
+      [
+        "Vérifiez le temps de marche",
+        "Touchez le bâtiment, puis Attaque. Choisissez votre équipe et lisez la durée sur le bouton bleu Marche. Gardez le panneau ouvert sans toucher ce bouton."
+      ],
+      [
+        "Attendez que les temps coïncident",
+        "Le compteur du haut diminue. La durée sur Marche reste fixe pour cette équipe. S’il reste 34 secondes et que votre marche dure 13 secondes, attendez 21 secondes."
+      ],
+      [
+        "Touchez Marche une seule fois",
+        "Lorsque les deux indiquent 13 secondes, touchez Marche. Si votre trajet dure 25 secondes, partez à 25, même si d’autres sont déjà en route."
+      ],
+      [
+        "Arrivez à zéro",
+        "N’accélérez pas la marche. À zéro, toute la vague frappe la cible. Attendez la prochaine consigne et vérifiez à nouveau la durée si vous changez d’équipe ou déplacez votre base."
+      ]
+    ],
+    "late": [
+      "Trop tard pour partir ?",
+      "Si le temps restant est inférieur au temps de marche, attendez la prochaine vague. Prévenez les responsables si le trajet dépasse 60 secondes."
+    ],
+    "open": "Ouvrir l’image en taille réelle",
+    "alt": "Écrans reconstitués. Attendez à 34 secondes et touchez Marche lorsque les deux temps indiquent 13 secondes."
+  },
+  "de": {
+    "title": "Wellenangriffe",
+    "goal": "Bei null gemeinsam eintreffen",
+    "why": "Bei einer Welle greift jeder dasselbe Gebäude einzeln an. Treffen wir nacheinander ein, kann der Gegner zwischen den Treffern Truppen ersetzen. Treffen wir gemeinsam ein, bleibt ihm weniger Zeit für Verstärkung.",
+    "steps": [
+      [
+        "Ziel finden",
+        "Die Allianzführung setzt eine Allianz-Markierung mit einem Countdown von 60 Sekunden auf das Gebäude. Prüfe das Ziel. Maßgeblich ist der Countdown darüber, nicht die Serverzeit."
+      ],
+      [
+        "Marschzeit ablesen",
+        "Tippe auf das Gebäude, wähle Angriff und dann deine Truppe. Auf der blauen Schaltfläche „Marschieren“ siehst du die Marschzeit. Lass das Fenster offen und warte."
+      ],
+      [
+        "Zeiten vergleichen",
+        "Der Countdown oben läuft weiter. Die Marschzeit deiner Truppe bleibt gleich. Sind noch 34 Sekunden übrig und brauchst du 13, warte 21 Sekunden."
+      ],
+      [
+        "Einmal auf „Marschieren“ tippen",
+        "Zeigen beide Zeiten 13 Sekunden an, tippe auf „Marschieren“. Braucht deine Truppe 25 Sekunden, starte bei 25, auch wenn andere schon unterwegs sind."
+      ],
+      [
+        "Bei null eintreffen",
+        "Beschleunige den Marsch nicht. Bei null trifft die Welle das Ziel. Warte auf die nächste Ansage. Prüfe die Zeit erneut, wenn du die Truppe wechselst oder deine Basis versetzt."
+      ]
+    ],
+    "late": [
+      "Zeitpunkt verpasst?",
+      "Ist die Restzeit kürzer als deine Marschzeit, warte auf die nächste Welle. Melde der Allianzführung, wenn du mehr als 60 Sekunden brauchst."
+    ],
+    "open": "Bild in voller Größe öffnen",
+    "alt": "Nachgebildete Spielansicht. Bei 34 Sekunden warten. Zeigen beide Zeiten 13 Sekunden an, auf „Marschieren“ tippen."
+  },
+  "vi": {
+    "title": "Tấn công đồng loạt",
+    "goal": "Cùng đến khi đồng hồ về 0",
+    "why": "Mỗi người tự điều đội của mình tấn công cùng một công trình. Nếu ta đến lần lượt, đối phương có thể bổ sung quân giữa các đợt đánh. Cùng đến một lúc sẽ khiến họ có ít thời gian tiếp viện hơn.",
+    "steps": [
+      [
+        "Xác định mục tiêu",
+        "Ban lãnh đạo đặt Dấu Liên Minh đếm ngược 60 giây trên công trình. Kiểm tra đúng mục tiêu và theo dõi đồng hồ phía trên, không dùng giờ máy chủ."
+      ],
+      [
+        "Xem thời gian hành quân",
+        "Chạm vào công trình, chọn Tấn Công rồi chọn đội. Đọc thời gian trên nút Xuất Chinh màu xanh. Giữ màn hình này và chưa nhấn nút."
+      ],
+      [
+        "Chờ hai thời gian trùng nhau",
+        "Đồng hồ phía trên đếm ngược, còn thời gian trên nút Xuất Chinh của đội đã chọn giữ nguyên. Nếu còn 34 giây và đội cần 13 giây, hãy chờ 21 giây."
+      ],
+      [
+        "Nhấn Xuất Chinh một lần",
+        "Khi cả hai cùng hiển thị 13 giây, nhấn Xuất Chinh. Nếu đội của bạn cần 25 giây, hãy đi khi còn 25 giây dù người khác đã đi trước."
+      ],
+      [
+        "Đến nơi khi đồng hồ về 0",
+        "Không tăng tốc hành quân. Khi đồng hồ về 0, các đội cùng đánh trúng mục tiêu. Chờ lệnh tiếp theo và xem lại thời gian nếu đổi đội hoặc di chuyển căn cứ."
+      ]
+    ],
+    "late": [
+      "Đã lỡ thời điểm xuất chinh?",
+      "Nếu thời gian còn lại ngắn hơn thời gian hành quân, hãy chờ đợt tiếp theo. Báo cho ban lãnh đạo nếu bạn cần hơn 60 giây."
+    ],
+    "open": "Mở ảnh kích thước đầy đủ",
+    "alt": "Giao diện mô phỏng. Chờ khi còn 34 giây và nhấn Xuất Chinh khi cả hai cùng hiển thị 13 giây."
+  },
+  "ko": {
+    "title": "동시 공격",
+    "goal": "0초에 함께 도착하세요",
+    "why": "각자 같은 건물을 공격하되 도착 시간을 맞춥니다. 한 부대씩 도착하면 상대가 공격 사이에 병력을 보충할 수 있습니다. 동시에 도착하면 적이 지원군을 보낼 시간이 줄어듭니다.",
+    "steps": [
+      [
+        "목표 확인",
+        "연맹 간부가 건물에 60초 타이머가 있는 연맹 마크를 설정합니다. 목표가 맞는지 확인하고 서버 시간이 아닌 건물 위의 남은 시간을 보세요."
+      ],
+      [
+        "행군 시간 확인",
+        "건물을 누르고 공격을 선택한 뒤 부대를 고르세요. 파란색 출정 버튼에 표시된 행군 시간을 확인하세요. 아직 누르지 말고 화면을 열어 두세요."
+      ],
+      [
+        "두 시간이 같아질 때까지 대기",
+        "위쪽 타이머는 줄어들지만 선택한 부대의 행군 시간은 그대로입니다. 남은 시간이 34초이고 행군 시간이 13초라면 21초 더 기다리세요."
+      ],
+      [
+        "출정 한 번 누르기",
+        "두 곳 모두 13초로 표시되면 출정을 누르세요. 내 부대의 행군 시간이 25초라면 다른 부대가 이미 출발했어도 25초가 남았을 때 출발하세요."
+      ],
+      [
+        "0초에 도착",
+        "행군을 가속하지 마세요. 타이머가 0초가 되면 모든 부대가 함께 공격합니다. 다음 지시를 기다리고 부대를 바꾸거나 기지를 옮기면 시간을 다시 확인하세요."
+      ]
+    ],
+    "late": [
+      "출정 시점을 놓쳤나요?",
+      "남은 시간이 행군 시간보다 짧다면 다음 공격을 기다리세요. 행군에 60초가 넘게 걸리면 연맹 간부에게 알려 주세요."
+    ],
+    "open": "원본 크기로 보기",
+    "alt": "재현한 게임 화면입니다. 34초에는 기다리고 두 곳 모두 13초가 되면 출정을 누릅니다."
+  },
+  "ar": {
+    "title": "الهجوم المتزامن",
+    "goal": "نصل معًا عند الصفر",
+    "why": "يهاجم كل لاعب المبنى نفسه بشكل فردي. إذا وصلنا واحدًا تلو الآخر، يستطيع المدافعون تعويض خسائرهم بين الضربات. وصولنا معًا يقلل الوقت المتاح لهم لإرسال التعزيزات.",
+    "steps": [
+      [
+        "حدّد الهدف",
+        "تضع قيادة التحالف علامة التحالف على المبنى مع عد تنازلي مدته 60 ثانية. تأكد من المبنى واتبع المؤقت فوقه، وليس ساعة الخادم."
+      ],
+      [
+        "تحقق من مدة المسير",
+        "اضغط على المبنى واختر «هجوم» ثم حدد فريقك. اقرأ المدة على زر «انطلاق» الأزرق. اترك النافذة مفتوحة دون الضغط على الزر."
+      ],
+      [
+        "انتظر حتى يتطابق الوقتان",
+        "يتناقص الوقت في الأعلى بينما تبقى مدة المسير على الزر ثابتة للفريق الذي اخترته. إذا بقيت 34 ثانية وتحتاج إلى 13 ثانية، فانتظر 21 ثانية أخرى."
+      ],
+      [
+        "اضغط على «انطلاق» مرة واحدة",
+        "عندما يظهر 13 ثانية في الموضعين، اضغط على «انطلاق». إذا احتاج فريقك إلى 25 ثانية، فانطلق عند بقاء 25 ثانية حتى لو تحرك الآخرون قبلك."
+      ],
+      [
+        "صل عند الصفر",
+        "لا تستخدم تسريع المسير. عندما يصل العداد إلى الصفر نضرب الهدف معًا. انتظر التعليمات التالية وتحقق من المدة مجددًا إذا غيرت فريقك أو نقلت قاعدتك."
+      ]
+    ],
+    "late": [
+      "هل فاتك موعد الانطلاق؟",
+      "إذا كان الوقت المتبقي أقصر من مدة المسير، فانتظر الموجة التالية. أخبر القيادة إذا كنت تحتاج إلى أكثر من 60 ثانية."
+    ],
+    "open": "فتح الصورة بالحجم الكامل",
+    "alt": "محاكاة لشاشة اللعبة. انتظر عند بقاء 34 ثانية واضغط على «انطلاق» عندما يظهر 13 ثانية في الموضعين."
+  },
+  "zh-CN": {
+    "title": "同步进攻",
+    "goal": "倒计时归零时一起抵达",
+    "why": "每个人单独攻击同一座建筑，约好同时抵达。如果我们陆续到达，守方就能在两次攻击之间补充兵力。一起抵达能缩短对方增援的时间。",
+    "steps": [
+      [
+        "确认目标",
+        "同盟管理人员会在目标建筑上设置倒计时60秒的同盟标记。确认建筑后，看上方的倒计时，不要看服务器时间。"
+      ],
+      [
+        "查看行军时间",
+        "点击建筑，选择「攻击」，再选择小队。查看蓝色「出征」按钮上的行军时间。保持界面开启，先别点「出征」。"
+      ],
+      [
+        "等待两个时间相同",
+        "上方的倒计时会减少，所选小队的行军时间不变。如果倒计时还剩34秒，行军需要13秒，就再等21秒。"
+      ],
+      [
+        "点击一次「出征」",
+        "当两处都显示13秒时，点击「出征」。如果你的小队需要25秒，就在还剩25秒时出发，即使其他人已经出发了。"
+      ],
+      [
+        "归零时抵达",
+        "不要使用行军加速。倒计时归零时，大家一起击中目标。等待下一条指令。更换小队或迁移基地后，重新确认行军时间。"
+      ]
+    ],
+    "late": [
+      "错过出发时间了？",
+      "如果剩余时间短于行军时间，请等待下一波。行军时间超过60秒时，请告知同盟管理人员。"
+    ],
+    "open": "查看原图",
+    "alt": "游戏界面示意。剩34秒时等待，两处都显示13秒时点击「出征」。"
+  },
+  "zh-TW": {
+    "title": "同步進攻",
+    "goal": "倒數歸零時一起抵達",
+    "why": "每個人單獨攻擊同一座建築，約好同時抵達。如果我們陸續到達，守方就能在兩次攻擊之間補充兵力。一起抵達能縮短對方增援的時間。",
+    "steps": [
+      [
+        "確認目標",
+        "同盟幹部會在目標建築上設定倒數60秒的同盟標記。確認建築後，看上方的倒數計時，不要看伺服器時間。"
+      ],
+      [
+        "查看行軍時間",
+        "點選建築，選擇「攻擊」，再選擇小隊。查看藍色「出征」按鈕上的行軍時間。保持畫面開啟，先別點「出征」。"
+      ],
+      [
+        "等待兩個時間相同",
+        "上方的倒數時間會減少，所選小隊的行軍時間不變。如果還剩34秒，行軍需要13秒，就再等21秒。"
+      ],
+      [
+        "點選一次「出征」",
+        "兩處都顯示13秒時，點選「出征」。如果你的小隊需要25秒，就在還剩25秒時出發，即使其他人已經出發了。"
+      ],
+      [
+        "歸零時抵達",
+        "不要使用行軍加速。倒數歸零時，大家一起擊中目標。等待下一道指令。更換小隊或遷移基地後，請重新確認行軍時間。"
+      ]
+    ],
+    "late": [
+      "錯過出發時間了嗎？",
+      "如果剩餘時間短於行軍時間，請等待下一波。行軍時間超過60秒時，請告知同盟幹部。"
+    ],
+    "open": "查看原圖",
+    "alt": "遊戲畫面示意。剩34秒時等待，兩處都顯示13秒時點選「出征」。"
+  }
+};
+function showWave(){
+  const copy=waveText[language];
+  $('#wave-title').textContent=copy.title;
+  $('#wave-back').textContent=packs[language].ui[9];
+  const section=([title,body],tag,cls)=>{
+    const el=make(tag,cls);
+    el.append(make('h3','',title),make('p','',body));
+    return el;
+  };
+  const copyBox=make('div','wave-copy'),steps=make('ol');
+  for(const step of copy.steps)steps.append(section(step,'li'));
+  copyBox.append(section([copy.goal,copy.why],'div','wave-intro'),steps,section(copy.late,'aside','wave-late'));
+  const poster=makeLink('./wave-'+language+'.webp', '', 'wave-poster');
+  const pic=make('img');
+  pic.width=1080;pic.height=1910;pic.alt=copy.alt;pic.src=poster.href;
+  poster.append(pic,make('span','',copy.open));
+  $('.wave-layout').replaceChildren(copyBox,poster);
+}
 function siteRoute() {
   const [, section, slug] = location.hash.split('/');
-  if (section === 'guides') return {page:'guides'};
+  if (section === 'guides') return {page:'guides',slug};
   if (section === 'tips') return {page:'tips', slug};
   return {page:'mail'};
 }
@@ -698,7 +1082,7 @@ function showGuides(t) {
   const links=$('.guide-links');
   const event=$('.event').cloneNode(true);
   event.className='';
-  links.replaceChildren($('.library .factory-link').cloneNode(true),event);
+  links.replaceChildren($('.library .wave-link').cloneNode(true),$('.library .factory-link').cloneNode(true),event);
   for(const a of copyLinks('#tip-links a')) {
     a.removeAttribute('aria-current');
     a.href='#/tips/'+a.hash.slice(1);
@@ -780,11 +1164,17 @@ function renderSection() {
   }
   document.body.classList.toggle('reading',page==='mail' && letters.some(m=>location.hash==='#'+m.slug));
   $('main').hidden=page!=='mail';
-  $('#guide-page').hidden=page!=='guides';
+  const wave=page==='guides' && slug==='wave-attacks';
+  $('#guide-page').hidden=page!=='guides'||wave;
+  $('#wave-page').hidden=!wave;
+  if(wave)showWave();
+  const marker=$('.library .wave-link');
+  if(wave)marker.setAttribute('aria-current','page');
+  else marker.removeAttribute('aria-current');
   $('#tips-page').hidden=page!=='tips';
-  if(page==='guides')showGuides(t);
+  if(page==='guides' && !wave)showGuides(t);
   if(page==='tips')showTips(t,slug);
-  if(page!=='mail')document.title=labels[page]+' · '+packs[language].ui[0]+' | Join 1616';
+  if(page!=='mail')document.title=(wave?waveText[language].title:labels[page])+' · '+packs[language].ui[0]+' | Join 1616';
   else if(!document.body.classList.contains('reading'))document.title=packs[language].ui[0]+' · '+t.season+' | Join 1616';
 }
 
@@ -867,7 +1257,7 @@ window.addEventListener('hashchange',event=>{
  draw();
  const section=siteRoute().page;
  if(section!=='mail'){
-   $(section==='tips'?'#tips-title':'#guide-title').focus({preventScroll:true});
+   $(section==='tips'?'#tips-title':$('#wave-page').hidden?'#guide-title':'#wave-title').focus({preventScroll:true});
  }else if(document.body.classList.contains('reading')){
    view.focus({preventScroll:true});
    if(!matchMedia('(max-width:780px)').matches){
